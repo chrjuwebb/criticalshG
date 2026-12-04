@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\av}[1]{\langle #1\rangle_t}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\title{A susceptibility deficit for the two-dimensional sinh--Gordon field}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed $b>0$ we prove a uniform deficit in the susceptibility
+of the lattice sinh--Gordon field at one physical scale. We use Wick
+normalization below $b=1$, Seneta--Heyde normalization at $b=1$, and
+extremal normalization above $b=1$. The argument compares the free
+and interacting variances of the field averaged over a square. The
+interacting variance bound follows from log-concavity in the block
+average and two probability bounds on the mass of Gaussian
+multiplicative chaos. In the supercritical case these bounds follow
+from the freezing theorem for a reference Gaussian field. Applying the
+argument of Abdelghani, Bauerschmidt, Bodineau and Dagallier (ABBD)
+gives a positive physical mass gap in each regime.
+\end{abstract}
+
+\section{The estimate}
+Let $\Lambda_\eps=\Lambda_{\eps,L}=(\eps\Z/L\Z)^2$, where $L/\eps$ is an
+integer and $0<\eps<1$. Use $\int f\dd x=\eps^2\sum_{x\in\Lambda_\eps}f(x)$
+and $(f,g)=\int fg\dd x$. Write $A=-(2\pi)^{-1}\Delta_\eps$, where
+$\Delta_\eps f(x)=\eps^{-2}\sum_{y\sim x}(f(y)-f(x))$.
+In the notation of ABBD \cite[Section~2]{ABBD}, the measure without
+external mass and its bare potential are
+\[
+ \nu(\dd\varphi)=\nu^{\mathrm{ShG}(b,\mu\mid L,\eps)}(\dd\varphi)
+ \propto e^{-(\varphi,A\varphi)/2-V(\varphi)}\dd\varphi,\qquad
+ V(\varphi)=\frac{\mu_\eps}{4b^2}\int_{\Lambda_\eps}\cosh(2b\varphi(x))\dd x .
+\]
+Fix $b,\mu>0$. Put $T_\eps=\log(1/\eps)$ and
+$\ell=(8b^2/\mu)^{1/d_b}$. The three choices of $\mu_\eps$ and their
+exponents, defined by $\mu_\eps=\mu\eps^{d_b-2}T_\eps^{p_b}$, are
+\[
+\begin{array}{c|l|c|c|c}
+ &\text{normalization}&\mu_\eps&d_b&p_b\\ \hline
+ 0<b<1&\text{Wick}&\mu\eps^{2b^2}&2+2b^2&0\\
+ b=1&\text{Seneta--Heyde}&\mu\eps^2 T_\eps^{1/2}&4&1/2\\
+ b>1&\text{extremal}&\mu\eps^{4b-2}T_\eps^{3b/2}&4b&3b/2
+\end{array}
+\]
+For $b>1$ the coefficient of each signed exponential in the lattice sum
+is $(\mu/8b^2)e^{-2b m_\eps}$ with $m_\eps=2T_\eps-\tfrac34\log T_\eps$.
+
+For $t>0$ put $C_t=(A+1/t)^{-1}$ and denote centred Gaussian
+expectation with covariance $C_t$ by $\mathsf E_{C_t}$. The
+expectation with external squared mass $1/t$ is
+\[
+ \av{F}=\frac{\mathsf E_{C_t}[F e^{-V}]}{\mathsf E_{C_t}[e^{-V}]} .
+\]
+Set $S_t(x)=\av{\varphi(0)\varphi(x)}$,
+$\chi_t=\int_{\Lambda_\eps}S_t(x)\dd x$, and write $C_t(x)$ for the
+translation-invariant covariance kernel. The free susceptibility is $t$,
+since $C_t1=t$. By field reflection the field is centred under both laws.
+\begin{theorem}\label{main}
+For every $b>0$ there exist $K_b>1$ and $0<\delta_b<1$ such that
+for each $\mu>0$ there is an $\eps_0(b,\mu)>0$ with the following
+property. At $t_0=K_b\ell^2$, for all $0<\eps\le\eps_0(b,\mu)$
+and $L\ge8\ell$,
+\[
+ 1-\chi_{t_0}/t_0\ge\delta_b .
+\]
+Equivalently, the ABBD susceptibility criterion
+\cite[Proposition~2.5, (2.12)]{ABBD} holds with
+\[
+ \dot\lambda_{t_0}=\frac1{t_0}-\frac{\chi_{t_0}}{t_0^2}
+ \ge m^2,\qquad m^2=\frac{\delta_b}{t_0}\asymp_b\mu^{2/d_b}.
+\]
+\end{theorem}
+
+\begin{corollary}[Mass gap via ABBD]\label{massgap}
+For every $b,\mu>0$, every subsequential infinite-volume continuum limit
+of $\nu^{\mathrm{ShG}(b,\mu\mid L,\eps)}$ as $\eps\downarrow0$ and $L\to\infty$
+has a physical mass gap bounded below by
+\[
+ m_{\rm phys}(b,\mu)\ \ge\ c_b\mu^{1/d_b}
+ =c_b\begin{cases}
+ \mu^{1/(2+2b^2)},&0<b<1,\\
+ \mu^{1/4},&b=1,\\
+ \mu^{1/(4b)},&b>1 .
+ \end{cases}
+\]
+Here $c_b>0$ is independent of the chosen limit. In particular, if
+$f\in C_c^\infty(\R^2)$ is real and $f_x(z)=f(z-x)$, then already
+on the torus, for $1\le |x-y|\ll L$ and with the cutoffs of
+Theorem~\ref{main},
+\[
+ \big|\E_\nu[(\varphi,f_x)(\varphi,f_y)]\big|
+ \le C_{b,\mu,f}\exp\{-c_b\mu^{1/d_b}|x-y|\}.
+\]
+\end{corollary}
+\begin{proof}
+ABBD prove their susceptibility input for $b^2<1/2$. Apply the
+implication from (2.12) to (2.33) in their proof of Theorem~2.1
+\cite[Section~2.2]{ABBD}, using Theorem~\ref{main} for (2.12).
+For every positive coefficient $\mu_\eps$, the cosh potential satisfies
+their Ding--Song--Sun inequality and is convex. These properties give
+the Hessian bound (2.22) and $\chi_s\le s$ by Brascamp--Lieb.
+Their entropy estimate therefore gives a log-Sobolev constant $\gamma$
+for $\nu$ satisfying
+\[
+ \gamma^{-1}\le m^{-2}+t_0=(1+\delta_b^{-1})t_0 .
+\]
+The spectral gap implied by this inequality and the propagation estimate
+for convex site potentials give decay at rate $c\sqrt\gamma$ by
+\cite[Corollary~2.2 and Appendix~B]{ABBD}. The same corollary gives
+tightness and uniform Gaussian integrability of smeared fields, so the
+two-point bound passes to each limit. Reflection positivity in a lattice
+coordinate direction passes to the limit as well. The FKG clustering
+argument of \cite[Appendix~C]{ABBD} extends the two-point rate to local
+observables and hence bounds the gap above the vacuum of the reconstructed
+time-translation Hamiltonian. Since $t_0^{-1/2}\asymp_b\mu^{1/d_b}$,
+this gives the stated lower bound.
+\end{proof}
+
+\section{From a block variance to susceptibility}
+Let $n=\lfloor\ell/\eps\rfloor$, $r=n\eps$ and let $B$ be the sites
+in a half-open square of side $r$ with a lattice corner. Take
+$\eps\le\ell/2$, so $\ell/2\le r\le\ell$. Set
+$\bar\varphi_B=r^{-2}\int_B\varphi(x)\dd x$.
+
+We use the Griffiths inequalities for real ferromagnetic spins with even
+single-site laws \cite{Ginibre}. In the present normalization each edge has
+coupling $1/(2\pi)>0$. The covariance of two spin monomials is
+nonnegative. Thus adding $a\cosh(2b\varphi(z))$ or $a\varphi(z)^2$ to the
+energy, $a\ge0$, decreases each $\av{\varphi(x)\varphi(y)}$.
+Indeed, differentiation in $a$ gives minus a covariance, and the
+power series of the cosh has nonnegative coefficients. Interpolation
+can first be performed at positive Gaussian mass, where all moments exist.
+
+\begin{lemma}\label{criterion}
+For each $t>0$,
+\[
+ t-\chi_t\ \ge\ r^2\bigl(\mathsf E_{C_t}[\bar\varphi_B^2]
+                         -\av{\bar\varphi_B^2}\bigr).
+\]
+Moreover $\mathsf E_{C_t}[\bar\varphi_B^2]\ge c\log(1+c't/r^2)$
+for universal $c,c'>0$.
+\end{lemma}
+\begin{proof}
+The remainder $E_t(x)=C_t(x)-S_t(x)$ is entrywise nonnegative by the preceding
+comparison. Thus $\int_{\Lambda_\eps}E_t(y-x)\dd y=t-\chi_t$ at every site $x$. Integrate over
+$x\in B$, restrict the $y$ integral to $B$, and divide by $r^2$.
+
+For the free lower bound, the torus resolvent is the periodisation of
+the positive infinite-lattice resolvent, as follows by integrating the
+periodised random-walk heat kernel against $e^{-s/t}\dd s$.
+It suffices to bound the block variance on the infinite lattice.
+With $p$ in $[-\pi/\eps,\pi/\eps]^2$ and
+$u_B(p)=r^{-2}\int_B e^{ip\cdot x}\dd x$, this variance is
+\[
+ \int\frac{|u_B(p)|^2}{t^{-1}+
+         \frac{2}{\pi\eps^2}\sum_{j=1}^2\sin^2(\eps p_j/2)}
+                  \frac{\dd p}{(2\pi)^2}.
+\]
+On $|p|\le 1/(4r)$ all phases, measured from a corner, have
+absolute value less than $1/2$, so $|u_B(p)|\ge1/2$.
+The denominator is at most $t^{-1}+|p|^2/(2\pi)$.
+Integration over this disk gives the stated logarithm.
+\end{proof}
+
+\begin{lemma}\label{block}
+For fixed $b>0$ there is a constant $M_b$ such that $\av{\bar\varphi_B^2}\le M_b$
+for all $t>0$, $L\ge8\ell$ and $\eps\le\eps_0(b,\mu)$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Lemma~\ref{block}]
+Choose $K_b>1$ so that $c\log(1+c'K_b)\ge M_b+1$. At $t_0=K_b\ell^2$ the free
+block variance then exceeds the interacting one by at least one.
+Lemma~\ref{criterion} gives $t_0-\chi_{t_0}\ge r^2\ge\ell^2/4$.
+Take $\delta_b=1/(4K_b)$.
+\end{proof}
+
+\section{The Gaussian field on a block}
+We give the Gaussian input and its application to Lemma~\ref{block}.
+Let $\psi$ be the mean-zero free field on $\Lambda_\eps$, with density
+proportional to $e^{-(\psi,A\psi)/2}$ on the mean-zero subspace. Set
+$X_x=\psi(x)-\bar\psi_B$ for $x\in B$, and identify $B/r$ with the
+mesh $\eta=1/n$ in $Q=[0,1)^2$. In rescaled coordinates,
+\begin{equation}\label{logcov}
+ \Cov(X_u,X_v)=\log\frac1{|u-v|\vee\eta}+O(1),\qquad u,v\in Q,
+\end{equation}
+with a universal error, including on the diagonal.
+
+Here are details of the uniformity in \eqref{logcov}. On the unit torus
+with $N=L/\eps$ sites per side, the covariance of $\psi$ has Fourier
+coefficients $\pi/(2N^2\sum_j\sin^2(\pi k_j/N))$ at nonzero centred
+frequencies. Uniformly on the frequency square these differ from
+$1/(2\pi |k|^2)$ by $O(N^{-2})$, by Taylor's formula and
+$|\sin(\pi k_j/N)|\ge 2|k_j|/N$. Replacing the square cutoff by the
+multiplier $e^{-|k|^2/N^2}$ on $\Z^2$ costs $O(1)$ in the sum of absolute
+errors (inside the square use $1-e^{-a}\le a$, outside sum Gaussian
+annuli). At displacement $z=(x-y)/L$ with $|z|\le1/4$, integrate the
+Fourier heat kernel from $N^{-2}$ to infinity, omitting the zero mode.
+Poisson summation on $[N^{-2},1]$ gives
+\[
+ \Cov(\psi(x),\psi(y))=\tfrac12\int_{N^{-2}}^1
+             e^{-\pi^2|z|^2/s}\,\frac{\dd s}{s}+O(1)
+       =\log\frac1{|z|\vee N^{-1}}+O(1).
+\]
+The nonzero spatial images have integrable bound $Cs^{-1}e^{-c/s}$,
+and the integral above time one is bounded by the Fourier series.
+On $B$ the logarithm equals $\log(L/r)+\log(1/(|u-v|\vee\eta))$.
+Subtracting the block average in each variable cancels the constant.
+The row averages of the second logarithm are uniformly bounded in
+absolute value, by summing dyadic annuli down to radius $\eta$.
+This proves \eqref{logcov}.
+
+\section{Bounds on the exponential masses}
+For $T=\log n$, define the dimensionless block masses
+\[
+ Y_\pm=T^{p_b}n^{-d_b}\sum_{u\in B/r} e^{\pm2b X_u}.
+\]
+We will use the following two bounds. For every $\rho>0$ there are
+$0<h<H<\infty$, depending on $b$ and $\rho$, such that for each sign
+\begin{equation}\label{quantiles}
+ \mathbb P(Y_\pm<h)+\mathbb P(Y_\pm>H)<\rho
+\end{equation}
+uniformly for sufficiently large $n$ and $L\ge8\ell$.
+
+\paragraph{The reference field.}
+Choose a nonnegative smooth positive definite function $k$ supported
+in the unit ball with $k(0)=1$, for instance the normalized
+autocorrelation of a nonnegative radial bump. Let $Z_T$ be the centred
+Gaussian field with covariance $\int_0^T k(e^s(u-v))\dd s$.
+This equals $\log(1/(|u-v|\vee e^{-T}))+O(1)$ on $Q$, by the support
+and Lipschitz bound on $k$. Define
+\[
+ a_b(T)=T^{p_b}e^{(2+2b^2-d_b)T},\qquad
+ H_T=a_b(T)\int_Q e^{2b Z_T(u)-2b^2T}\dd u .
+\]
+In all three regimes $H_T$ converges in law to a finite, strictly
+positive variable as $T\to\infty$. The applicable results are as follows.
+\begin{itemize}
+\item For $0<b<1$, $a_b(T)=1$ and the subcritical chaos converges
+in $L^1$ to a measure with full support \cite[Section~2]{RV}.
+\item For $b=1$, $a_1(T)=\sqrt T$. Seneta--Heyde convergence on the
+square gives a positive multiple of its critical derivative chaos mass
+\cite[Theorems~4 and~5]{DRSV}.
+\item For $b>1$, $a_b(T)=T^{3b/2}e^{2(b-1)^2T}$.
+The freezing theorem of Madaule, Rhodes and Vargas
+\cite[Theorem~2.2]{MRV}, applied to a constant test function on
+the unit square in dimension two, gives for $\lambda>0$
+\[
+ \lim_{T\to\infty}\E e^{-\lambda H_T}
+ =\E\exp\{-c_b\lambda^{1/b} M'(Q)\},
+\]
+where $c_b>0$ and the critical derivative chaos satisfies
+$0<M'(Q)<\infty$ almost surely. The limits as $\lambda\downarrow0$
+and $\lambda\uparrow\infty$ give finiteness and strict positivity.
+\end{itemize}
+In particular the reference masses are tight and bounded away from zero
+in probability, for each fixed $b$.
+
+\paragraph{Transfer to the lattice.}
+Extend $X$ constantly over its mesh cells and put
+\[ H_X=a_b(T)\int_Q e^{2b X(u)-2b^2\Var X(u)}\dd u . \]
+By \eqref{logcov} the diagonal variance is $T+O(1)$, so $Y_+/H_X$
+lies between positive constants depending only on $b$. Indeed the cell
+area $n^{-2}$ times $a_b(T)e^{-2b^2T}$ equals $T^{p_b}n^{-d_b}$.
+
+The covariance kernels of $X$ and $Z_T$ differ entrywise by at most
+a universal $a>0$, since rounding to cell corners changes the cutoff
+distance by a bounded factor. Adding an independent common $N(0,a)$
+variable to either field therefore makes its covariance dominate that
+of the other field. This multiplies its Wick-normalized mass by an
+independent $U=e^{2b\sqrt a\,N-2b^2a}$, $N$ standard normal.
+Kahane's inequality \cite{Kahane} compares convex functions of the
+masses in the direction of increasing covariance and reverses the order
+for concave functions. With $F_h(s)=\min(s/h,1)$, this gives
+\[
+ \mathbb P(U\ge1)\,\mathbb P(H_X\ge h)
+       \le \E F_h(UH_X)\le \E F_h(H_T).
+\]
+Tightness of $H_T$ makes the last expression uniformly small for large
+$h$. For the lower tail use the opposite covariance comparison and the
+convex function $s\mapsto e^{-\lambda s}$ to get
+\[
+ \mathbb P(H_X\le1/\lambda)\le e\,\E e^{-\lambda H_X}
+                   \le e\,\E e^{-\lambda U H_T}.
+\]
+The product $UH_T$ is bounded away from zero in probability, so the
+last expression is uniformly small for large $\lambda$. Both comparisons
+follow by applying Kahane's inequality on refined cell grids and passing
+to the limit with bounded continuous test functions. Field reflection
+now gives \eqref{quantiles} for both signs.
+
+\section{Confinement of the block average}
+\begin{proof}[Proof of Lemma~\ref{block}]
+By Griffiths comparison, the block second moment increases when we
+remove the interaction outside $B$ and decrease the Gaussian mass
+to zero. Let $V_B$ denote the bare potential with its integral restricted to $B$. The resulting density is proportional to
+$e^{-(\varphi,A\varphi)/2-V_B(\varphi)}$ on all fields. Write
+$\varphi=c+\psi$ and change the integration variable from the constant
+mode $c$ to $v=c+\bar\psi_B$. Then $v=\bar\varphi_B$ and
+\[
+ V_B=D_+e^{2bv}+D_-e^{-2bv},\qquad
+ D_\pm=\frac{\mu r^{d_b}}{8b^2}
+       \left(\frac{\log(1/\eps)}{\log(r/\eps)}\right)^{p_b}Y_\pm.
+\]
+For fixed $b,\mu$ the prefactor tends to one as $\eps\downarrow0$.
+Choose $\eps_0(b,\mu)$ so the prefactor lies in $[1/2,2]$. Thus
+\eqref{quantiles} also holds for $D_\pm$ after adjusting $h,H$.
+The unnormalized marginal density of $v$ is
+\[
+ g(v)=\E\exp\{-D_+e^{2bv}-D_-e^{-2bv}\},
+\]
+where the expectation is over the mean-zero free field. It is even.
+It is also log-concave by Pr\'ekopa's marginal theorem \cite{Prekopa}. The joint energy in $(v,\psi)$ is a positive quadratic form on the
+mean-zero field plus a sum of coshes of linear functions
+$v+\psi(x)-\bar\psi_B$, hence is convex.
+
+Choose $H=H(b)$ so that $\mathbb P(D_+\le H,D_-\le H)\ge1/2$ by the
+union bound. For $|v|\le1$ this gives
+$g(v)\ge c_0:=\tfrac12\exp(-2He^{2b})>0$.
+Next choose $h>0$ so $\mathbb P(D_+<h)\le c_0/4$. For $v\ge0$,
+\[
+ g(v)\le\mathbb P(D_+<h)+\exp(-he^{2bv}).
+\]
+Fix $v_0\ge1$, depending only on $b$, so that $g(v_0)\le c_0/2\le g(0)/2$.
+Concavity of $\log g$ between $0$ and $v\ge v_0$ then gives
+$g(v)\le g(0)[g(v_0)/g(0)]^{v/v_0}\le 2^{-v/v_0}$.
+Evenness gives the same tail on the other side. Since $g\le1$,
+\[
+ \frac{\int_\R v^2g(v)\dd v}{\int_\R g(v)\dd v}
+ \le \frac{2\int_0^{v_0} v^2\dd v+2\int_{v_0}^\infty v^2 2^{-v/v_0}\dd v}{2c_0}
+ =:M_b<\infty .
+\]
+These bounds also justify the mass removal. Inserting the quadratic
+mass term in the unnormalized integrals and letting its coefficient
+decrease to zero gives convergence of numerator and denominator by
+monotone convergence. This proves the claimed uniform variance bound.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ABBD} O.~Abdelghani, R.~Bauerschmidt, T.~Bodineau and
+B.~Dagallier, \emph{Log-Sobolev inequality for the sinh-Gordon model},
+\href{https://arxiv.org/abs/2609.28091v2}{arXiv:2609.28091v2}.
+\bibitem{DRSV} B.~Duplantier, R.~Rhodes, S.~Sheffield and V.~Vargas,
+\emph{Renormalization of critical Gaussian multiplicative chaos and KPZ relation},
+Comm. Math. Phys. \textbf{330} (2014), 283--330.
+\href{https://arxiv.org/abs/1212.0529}{arXiv:1212.0529}.
+\bibitem{Ginibre} J.~Ginibre, \emph{General formulation of Griffiths'
+inequalities}, Comm. Math. Phys. \textbf{16} (1970), 310--328.
+\bibitem{Kahane} J.-P.~Kahane, \emph{Sur le chaos multiplicatif},
+Ann. Sci. Math. Qu\'ebec \textbf{9} (1985), 105--150.
+\bibitem{RV} R.~Rhodes and V.~Vargas,
+\emph{Gaussian multiplicative chaos and applications: a review},
+Probab. Surv. \textbf{11} (2014), 315--392.
+\href{https://arxiv.org/abs/1305.6221}{arXiv:1305.6221}.
+\bibitem{MRV} T.~Madaule, R.~Rhodes and V.~Vargas,
+\emph{Glassy phase and freezing of log-correlated Gaussian potentials},
+Ann. Appl. Probab. \textbf{26} (2016), 643--690.
+\href{https://arxiv.org/abs/1310.5574}{arXiv:1310.5574}.
+\bibitem{Prekopa} A.~Pr\'ekopa, \emph{On logarithmic concave measures
+and functions}, Acta Sci. Math. (Szeged) \textbf{34} (1973), 335--343.
+\end{thebibliography}
+\end{document}
