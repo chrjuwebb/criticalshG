@@ -36,7 +36,10 @@ $(b-1)Q_b\to1/\sqrt{2\pi}$ as $b\downarrow1$ and give a free-field
 median formula at $b=2$. In the subcritical zero-boundary
 infinite-volume state, the physical mass tends to $\sqrt{2\pi\mu}$ as
 $b\downarrow0$. As $b\uparrow1$, its ratio to $[\mu(1-b^2)]^{1/4}$
-has a positive finite limit determined by the critical mass. A formal
+has a positive finite limit determined by the critical mass. At fixed
+coupling we prove a logarithmic modulus of continuity of the subcritical
+mass and a local Gevrey bound of order two for the supercritical mass.
+The gap on each fixed lattice strip is real analytic in $b$. A formal
 calculation of the pole mass agrees with the
 Fateev--Lukyanov--Zamolodchikov--Zamolodchikov formula through order $b^6$.
 \end{abstract}
@@ -1570,6 +1573,334 @@ gives uniform integrability at each field limit. This proves
 \eqref{plane-dual-source}. At $\beta=1/b$ the subcritical
 coefficient is $(b+b^{-1})/2>1$.
 \end{proof}
+
+\section{Regularity of the physical mass in the charge}\label{sec:mass-regularity}
+Fix the square-lattice coupling $\mu>0$ and use the canonical plane
+state of Theorem~\ref{masscont-thm}. Write $m(b)=m_{\rm phys}(b,\mu)$.
+
+\begin{theorem}[Supercritical derivatives]\label{mass-gevrey}
+For each compact interval $K\subset(1,\infty)$ there is $C=C(K,\mu)$
+such that $Q_b$ and $m(b)$ are infinitely differentiable on $K$ and
+\begin{equation}\label{mass-gevrey-bound}
+ \sup_{b\in K}\bigl(|\partial_b^n Q_b|+|\partial_b^n m(b)|\bigr)
+       \le C^{n+1}(n!)^2,\qquad n\ge0 .
+\end{equation}
+Real analyticity of $m$ on this interval is equivalent to real
+analyticity of $Q_b$.
+\end{theorem}
+\begin{proof}
+Choose $1<a<u<\min K$. Write $y_x=2Y_x$ and
+$\Theta_z=\sum_x e^{-zy_x}$. By \cite[(2.21)]{BL},
+$\E_\rho\Theta_a^{1/a}<\infty$, so this series is almost surely
+holomorphic on $\Re z>a$. The pinned site gives $\Theta_b\ge1$ for
+real $b>a$. With weights $p_x=e^{-by_x}/\Theta_b$ and $|h|<b-a$,
+concavity of the power $|h|/(b-a)$ gives
+\begin{equation}\label{cluster-complex-disk}
+ \left|\frac{\Theta_{b+h}}{\Theta_b}-1\right|
+ \le\sum_x p_x(e^{|h|y_x}-1)
+ \le\left(\frac{\Theta_a}{\Theta_b}\right)^{|h|/(b-a)}-1 .
+\end{equation}
+Put $L=1+\log\Theta_a$. Choose $c_K>0$ so that for every $b\in K$
+and $|h|\le c_K/L$ the last bound is at most $1/2$ and $\Re(b+h)>u$.
+On this disk define $\log\Theta_{b+h}$ by continuation from its real
+value at $b$. Since $\log(\Theta_{b+h}/\Theta_b)$ is bounded there,
+$|\exp((b+h)^{-1}\log\Theta_{b+h})|\le C_K\Theta_a^{1/u}$.
+Cauchy's estimate, with $\eta=1/a-1/u>0$, gives
+\begin{equation}\label{cluster-derivative-bound}
+ \big|\partial_b^n\Theta_b^{1/b}\big|
+ \le C_K n! (L/c_K)^n\Theta_a^{1/u}
+ \le C_K^{n+1}(n!)^2\Theta_a^{1/a}.
+\end{equation}
+The second bound uses $L^n\le n!\eta^{-n}e^{\eta L}$. It also
+justifies differentiating \eqref{cluster} under the expectation
+at every order. The mass relation \eqref{frozen-mass} is a positive
+real analytic factor times $Q_b^{1/4}$. Such products and compositions
+preserve \eqref{mass-gevrey-bound}. Indeed the chain rule for the
+coefficient of order $n$ divides the derivatives by $n!$, and in
+each composition $j_1+\cdots+j_k=n$ one has $\prod_i j_i!\le n!$.
+There are at most $2^n$ compositions. The converse analyticity
+implication follows by taking the fourth power in \eqref{frozen-mass}.
+\end{proof}
+
+The radius in \eqref{cluster-complex-disk} depends on the decoration.
+In fact, for every $b_0>1$ and every disk about $b_0$, the probability
+that $\Theta_z$ has a simple zero in that disk is positive. To see
+this, fix $1<a<b_0$, take $l$ large and $N=\lfloor e^{b_0l}\rfloor$.
+The function $1+Ne^{-lz}$ has one simple zero inside the circle
+of radius $1/(4l)$ centred at $(\log N+i\pi)/l$. Its modulus on the
+circle is at least $\min_{|w|=1/4}|1-e^{-w}|>0$. For large $l$ the
+closed circle and its interior lie in the prescribed disk and in
+$\Re z>a$. Choose a finite
+set $A$ off the pin with at least $N$ sites, large enough that
+$\sum_{x\notin A\cup\{0\}}e^{-ay_x}<\delta$ with positive probability.
+This follows from $\Theta_a<\infty$. Conditionally on the exterior,
+the heights in $A$ have a strictly positive density on the positive
+orthant. Indeed the finite-set Dirichlet Gaussian kernel conditioned
+to that orthant depends continuously on the boundary heights and
+passes to the limit defining $\rho$, as in the proof of
+Corollary~\ref{large-b}. Thus, with positive probability, $N$ of the
+variables $y_x=2Y_x$ in $A$ lie in $(l,l+\delta)$ and all the others are large enough that
+their total contribution is at most $\delta$ on the circle. There
+$\Theta_z$ differs from $1+Ne^{-lz}$ by at most $C_{b_0}\delta$.
+Rouch\'e's theorem proves the claim upon choosing $\delta$ small.
+The zero is nonreal, so the exponent $1/z$ there is nonintegral.
+It follows that a proof using a common holomorphic disk for the
+individual fractional powers would fail. Analyticity after averaging
+over $\rho$ remains a separate question.
+
+\begin{theorem}[Subcritical modulus of continuity]\label{mass-modulus}
+For each compact interval $K\subset(0,1)$ there is $C=C(K,\mu)$ such
+that, for $b,c\in K$ with $0<|b-c|<e^{-2}$,
+\begin{equation}\label{mass-modulus-bound}
+ |m(b)-m(c)|\le \frac{C}{\log(1/|b-c|)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Variation of a two-point function in a box.}
+Let $\Omega$ be the lattice disk of radius $2R$, $R>20$, at mesh
+$\eps<1/4$. Denote its free Dirichlet covariance by $G$. Set $q=b^2$
+and index the two signed exponential terms by $i=(x,\sigma)$. Write
+\begin{equation}
+ \begin{gathered}
+ X_i=2\sigma\varphi_x,\quad C_{ij}=\E[X_iX_j],\quad
+ d_x=2\bigl(G(x,x)-\log(1/\eps)\bigr),\\
+ v_i=\frac{\mu\eps^2}{8q}\,e^{q d_x}
+            e^{\sqrt q X_i-qC_{ii}/2},\qquad
+ V=\sum_i v_i,\qquad M=\sum_{i=(x,\sigma)}v_i\delta_x .
+ \end{gathered}
+\end{equation}
+Let $\nu$ denote the tilt by $e^{-V}$. Below, a polynomial bound means
+$C R^A$ with $C,A$ independent of $b\in K$, the mesh and the positions
+of the translates of the fixed test $f$ in \eqref{masscont-cap}.
+The potential-kernel bound gives
+$0\le G(x,y)\le C+\log_+(R/(|x-y|\vee\eps))$ and
+$d_x\le C+2\log R$. In particular $\E V\le C R^{2+2(\max K)^2}$.
+Jensen's inequality gives $Z^{-1}\le e^{C R^A}$. The resulting
+tail bound $\nu(V>v)\le\min(1,e^{C R^A-v})$ bounds every fixed
+moment of $V$ polynomially.
+
+We next show that the logarithmic singularities of $G$ and $d_x$ cost
+only a polynomial in the tilted measure. Choose
+$1<p<\min(2,(\max K)^{-2})$ and put
+$\xi_q(p)=2p-2qp(p-1)$. Then
+$\eta:=\min_{b\in K}(\xi_{b^2}(p)-2)>0$. For a square $B$ of
+side $rR$ with $\eps/R\le r\le1$,
+\begin{equation}\label{modulus-chaos-moment}
+ \E[M(B)^p]\le C R^A r^{\xi_q(p)} .
+\end{equation}
+For each sign, distribute each site's weight uniformly over its
+mesh cell and enlarge $B$ by one layer of cells. After rescaling $B$,
+the covariance of the piecewise constant field is bounded by the
+sum of $\log(1/r)+C$ and the covariance of a unit-scale log-correlated
+Gaussian field with a scale decomposition cut off at $\eps/(rR)$.
+Indeed both cutoff logarithms differ from the potential-kernel bound
+by bounded constants. Take as comparison covariance
+$\int_1^{rR/\eps}k(t(x-y))\dd t/t$ with $k$ a smooth nonnegative
+compactly supported positive definite function, $k(0)=1$. Kahane
+comparison for the convex power $p$ gives $r^{2p}$ from the area
+and $r^{-2qp(p-1)}$ from the common Gaussian. The unit-square
+Wick mass has bounded $p$-moment uniformly in the cutoff and $b\in K$
+by the subcritical moment bound
+\cite[Theorems~2.11 and 2.14]{RV}, using the nonnegative comparison
+covariance at $\max K$. The deterministic factor $e^{q d_x}$ and
+the area rescaling by $R$ contribute only a polynomial.
+
+Write $D_h=\iint_{|x-y|\le R e^{-h}}M(\dd x)M(\dd y)$.
+For $0\le h\le\log(R/\eps)$, cover $\Omega$ by $O(e^{2h})$ squares
+of side $R e^{-h}$. Each pair belongs to a concentric triple square.
+Since $e^{-V/2}M(B)^2\le C_p M(B)^p$, \eqref{modulus-chaos-moment}
+gives $\E[e^{-V/2}D_h]\le CR^A e^{-\eta h}$ (for bounded $h$
+use the disk moment bound). Consequently for every fixed $k\ge0$,
+\begin{equation}\label{modulus-damped-pairs}
+ \E_\nu[V^k D_h]\le
+ \min\{C_kR^{A_k},\,C_k R^A e^{C R^A-\eta h}\}.
+\end{equation}
+The first bound uses $D_h\le V^2$. Integrating against $1+h$ and
+splitting at a sufficiently large multiple of $1+R^A$ bounds the
+integral polynomially. This controls the squared logarithm in $G$,
+including its cutoff on the diagonal. For $d_x< -h$ use instead
+$\E[M(\{d_x<-h\})]\le CR^2 e^{-h\min_{b\in K}b^2}$. The same
+splitting and the upper bound for $d_x$ control its squared logarithmic
+divergence. Cauchy--Schwarz for the measures $M$ and $M\otimes M$
+now give
+\begin{equation}\label{modulus-log-energy}
+ \left\|\sum_{i=(x,\sigma)} |d_x|v_i\right\|_{L^2(\nu)}
+   +\left\|\sum_{i,j}|C_{ij}|v_iv_j\right\|_{L^2(\nu)}
+ \le C R^A .
+\end{equation}
+
+Take the two Gaussian linear observables $U_1=(\varphi,f)$,
+$U_2=(\varphi,f_z)$ with supports in $\Omega$, and let $F=U_1U_2$.
+Gaussian differentiation in $q$, followed by differentiation of $Z$,
+gives the exact finite-mesh identity
+\begin{equation}\label{modulus-interpolation}
+ \begin{aligned}
+ \partial_q\langle F\rangle
+ &=\Cov_\nu(F,H_q)
+   -\frac{1}{2\sqrt q}\sum_{a=1}^2
+       \left\langle\partial_a F\sum_i \E[U_a X_i]\,v_i\right\rangle,\\
+ H_q&=\tfrac12\sum_{i,j}C_{ij}v_iv_j-\sum_{i=(x,\sigma)}(d_x-1/q)v_i .
+ \end{aligned}
+\end{equation}
+Indeed the Gaussian log weights have covariance $qC_{ij}$ and cross
+covariance $\sqrt q\,\E[U_aX_i]$ with the smears. Differentiating
+$e^{-\sum_i v_i}$ produces a diagonal term which cancels the derivative
+of the Wick counterterm. The cross covariances and free smear variances
+are $O_f(1+\log R)$ by the Green bound. All fixed smear moments under
+$\nu$ are polynomially bounded, by the Gaussian tail together with
+$Z^{-1}\le e^{CR^A}$. Equations \eqref{modulus-log-energy} and
+\eqref{modulus-interpolation} therefore imply
+\begin{equation}\label{domain-charge-modulus}
+ |S_{b,\Omega,\eps}(f,f_z)-S_{c,\Omega,\eps}(f,f_z)|
+   \le C R^A |b-c| .
+\end{equation}
+
+\emph{The exit estimate in a square.}
+Use the square $B=[-R,R]^2$ in \eqref{masscont-SL}, and write
+$\theta^{\square}_{\eps,c}(R)$ for its exit sum. In the summation by
+parts giving \eqref{masscont-shell}, take
+$\chi(x)=1-\zeta_R(x_1)\zeta_R(x_2)$, where $\zeta_R$ is one on
+$[-R+9,R-9]$, zero for $|s|\ge R-7$, with uniformly bounded second
+derivative. The resulting inner boundary region consists of four
+strips of bounded width. As in \eqref{masscont-cap}, cover them by
+unit disks. Their centres can be chosen from a bounded number of
+rows $(t,j)$, $j\in\Z$, and their quarter turns, with $|t|=R-O(1)$.
+Only $O(R)$ centres are used.
+
+In the plane each whole row of $b$-correlations obeys
+\begin{equation}\label{modulus-row}
+ \sum_{j\in\Z} S_b^\infty(f,f_{(t,j)})\le C_K e^{-m(b)(|t|-6)}
+ \qquad (|t|>6).
+\end{equation}
+Apply time reflection positivity to
+$N^{-1/2}\sum_{j=1}^N f_{(0,j)}$ and its time translate, as in
+\eqref{masscont-test}. This test has uniformly bounded $L^2$ norm
+by finite overlap. Its variance is uniformly bounded on $K$ by
+\eqref{masscont-end} and a finite cover of the parameter neighborhoods
+in that proof. Translation invariance gives weights $(1-|j|/N)_+$
+in the row sum. Positivity permits passage to $N\to\infty$.
+Rotation invariance gives the estimate in the other direction.
+
+Compare the square at $c$ with the surrounding Dirichlet disk $\Omega$
+by Griffiths, apply \eqref{domain-charge-modulus} at the selected
+centres, and remove the mesh at fixed $R$. Bound the resulting
+$b$-correlations by their plane values and use \eqref{modulus-row}.
+Since $m$ is bounded on $K$ by Theorem~\ref{masscont-thm}, this gives
+\begin{equation}
+ \limsup_{\eps\downarrow0}\theta^{\square}_{\eps,c}(R)
+ \le C_K e^{-m(b)R}+C_K R^{A_K}|b-c| .
+\end{equation}
+Choose $R=\alpha\log(1/|b-c|)$ with $\alpha>0$ small enough that
+the second term is at most $e^{-R\max_K m}$ for small $|b-c|$.
+A square exit changes the time coordinate by at most $R+\eps$.
+Iterating \eqref{masscont-SL} using time separation, exactly as
+after \eqref{masscont-end}, and applying the same OS argument gives
+$m(c)\ge(Rm(b)-\log C_K)/(R+1)$. Interchange $b,c$ and enlarge the
+constant for the remaining separations to obtain
+\eqref{mass-modulus-bound}.
+\end{proof}
+
+The square exit argument also gives a finite-domain criterion for
+analyticity. At each integer $R>20$ fix the covering independently
+of the mesh and charge. Let $G_R(b)$ be the sum of the
+continuum Dirichlet correlations $S_{b,\Omega}(f,f_z)$ over the
+selected centres, with $\Omega$ now the continuum disk of radius $2R$.
+For $K\subset(0,1)$ as above and all sufficiently large $R$,
+\begin{equation}\label{mass-exit-complex-criterion}
+ C_K^{-1}e^{-(R+1)m(b)}\le G_R(b)\le C_K e^{-R m(b)},\qquad b\in K .
+\end{equation}
+Domain comparison and \eqref{modulus-row} give the upper bound.
+The same covering bounds the limsup of the lattice exit sum by
+$C G_R(b)$. The exit iteration gives $m(b)\ge a$ for each
+$a>0$ with $CG_R(b)< e^{-a(R+1)}$, which proves the assertion.
+In particular $-R^{-1}\log G_R$ approximates $m$ on $K$ with error
+$O_K(R^{-1})$. Suppose that, on a fixed complex disk about an interior
+point $b_0$ of $K$, the $G_R$ extend holomorphically without zeros and
+satisfy $|G_R(z)|\le e^{CR}$. Take $R^{-1}\log G_R$ real at $b_0$.
+Its real part is bounded above and its value at $b_0$ is bounded.
+The Borel--Carath\'eodory inequality gives a locally bounded family.
+Montel's theorem and \eqref{mass-exit-complex-criterion} then give a
+holomorphic extension of $m$ near $b_0$, by the identity theorem.
+
+\begin{lemma}[Analyticity of the lattice strip gap]\label{strip-analyticity}
+Fix $0<\eps<1$ and a periodic spatial slice of $w\ge1$ lattice sites,
+with infinite Euclidean time. The transfer-matrix mass in physical
+units is real analytic in $b$ on $(0,1)$ and on $(1,\infty)$ under
+the respective normalizations.
+\end{lemma}
+\begin{proof}
+In the transfer operator of \cite[Section~8.1]{Notes} change the
+slice variable to $x=b\varphi$. Up to a common scalar the kernel is
+\begin{equation}
+ \begin{gathered}
+ T_b(x,y)=\exp\{J_b x\cdot y-(U_b(x)+U_b(y))/2\},\qquad
+ J_b=(2\pi b^2)^{-1},\\
+ U_b(x)=J_b|x|^2+\tfrac12 J_b\sum_j(x_j-x_{j+1})^2
+                    +a_b\sum_j\cosh(2x_j),\qquad
+ a_b=\eps^2\mu_\eps/(4b^2).
+ \end{gathered}
+\end{equation}
+At fixed mesh $a_b$ is positive and real analytic on either
+interval. Near each real $b$ continue the coefficients to a complex
+disk with $\Re a_z>0$. The cosh term dominates all quadratic terms
+uniformly on a smaller disk, so the kernel is holomorphic there
+in Hilbert--Schmidt norm. Spin reflection splits the operator into
+even and odd parts. The largest eigenvalue $\lambda_0$ is simple
+with even eigenfunction $h>0$ by strict positivity of the real kernel.
+
+The largest odd eigenvalue $\lambda_{\rm o}$ is also simple. Expand
+$e^{J_b x\cdot y}$ into monomials to factor $T_b=LL^*$, with columns
+$g_\alpha(x)=(J_b^{|\alpha|}/\alpha!)^{1/2}x^\alpha e^{-U_b(x)/2}$,
+$\alpha\in\mathbb N_0^w$. Their squared norms sum to
+$\int e^{J_b|x|^2-U_b(x)}\dd x<\infty$. Each entry of the odd block
+of $L^*L$ is strictly positive. Its sign is that of the moment of
+$x^{\alpha+\beta}$ under $e^{-U_b}$, with $|\alpha|,|\beta|$ odd.
+Expand the ferromagnetic spatial edge factors $e^{J_b x_jx_{j+1}}$.
+Pair the vertices with $\alpha_j+\beta_j$ odd along paths in the
+connected spatial slice, choosing the powers of the edge factors so
+that all one-site powers become even. The corresponding term is
+strictly positive and all surviving terms are nonnegative. Absolute
+convergence follows from the confining cosh density. For $w=1$ the
+original power is already even. The compact positive-matrix
+Perron theorem applies on the odd multiindices, and the nonzero
+spectra of $L^*L$ and $LL^*$ agree there.
+
+To identify the full gap, normalize $\|h\|_2=1$. Every spin--spin
+covariance at time separation $n\eps$ is bounded in absolute value
+by $\|x_i h\|_2\|x_j h\|_2(\lambda_{\rm o}/\lambda_0)^n$, since
+$x_i h$ is odd. The norms are finite because $x_i T_b$ is
+Hilbert--Schmidt. For a bounded smooth Lipschitz slice observable
+$F$ put $F_0(x)=\sum_i\|\partial_iF\|_\infty x_i$. The FKG
+inequality applied to $F_0\pm F$ as in the proof of
+Theorem~\ref{masscont-thm} bounds the covariance of $F$ with its time
+translate by the covariance of $F_0$ with its translate. The strip
+law inherits FKG by taking finite time intervals to infinity using
+the simple ground state. Since $(F-\langle F\rangle)h$ are dense
+in $h^\perp$ and $T_b=LL^*\ge0$, such a bound excludes any
+vacuum-orthogonal eigenvalue larger than $\lambda_{\rm o}$. The strip
+mass is therefore
+\begin{equation}\label{strip-mass-analytic}
+ m_{\eps,w}(b)=\eps^{-1}\log\bigl(\lambda_0(b)/\lambda_{\rm o}(b)\bigr).
+\end{equation}
+The two positive simple eigenvalues are locally holomorphic in their
+respective parity spaces by the Riesz projection formula. This proves
+the assertion.
+\end{proof}
+
+For $0<b<1$ the FLZZ expression \eqref{subcritical} is real analytic
+because all its gamma-function arguments and its base are positive.
+Identifying it with the plane mass would prove subcritical analyticity.
+Lemma~\ref{strip-analyticity} supplies a complex neighborhood for
+each fixed mesh and width. Its proof gives no common neighborhood or
+uniform bound for the continued gaps in the two limits. Analyticity
+of finite-separation correlations alone also leaves this issue open.
+For example, the positive spectral measure with atoms of unit weight at
+$1+t$ and $1-t$, $|t|<1/2$, has time correlation
+$2e^{-s}\cosh(st)$ and decay rate $1-|t|$.
+For $b>1$, proving analyticity at fixed $\mu$ amounts to improving
+\eqref{mass-gevrey-bound} for $Q_b$ to a local bound $C^{n+1}n!$.
+At fixed derivative-chaos coupling $u$, Theorem~\ref{signed-freezing}
+gives the constant supercritical mass $m_*(1)u^{1/4}$.
 
 \begin{thebibliography}{99}
 \bibitem{ABBD} O.~Abdelghani, R.~Bauerschmidt, T.~Bodineau and
