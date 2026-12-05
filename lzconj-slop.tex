@@ -1,0 +1,1664 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\av}[1]{\langle #1\rangle_{\eps,D}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\title{The one-point function and the physical mass of the two-dimensional sinh--Gordon field}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $b>1$ with extremal normalization, we prove that the Wick exponential
+of charge $a$ has zero one-point function for $|a|>1$ in the iterated
+Dirichlet limit. For $1<|a|<(b+b^{-1})/2$, the same vertex at $1/b$
+has a strictly positive lower bound, and the Lukyanov--Zamolodchikov
+formula assigns a strictly positive value at every positive mass.
+On Dirichlet squares the supercritical field equals the critical field
+in law after an explicit change of coupling. This determines its
+infinite-volume mass in terms of the critical mass and a constant
+$Q_b$ of the pinned square-lattice Gaussian field. At every $b>1$
+the plane fields at $b$ and $1/b$ also give different large-source
+asymptotics for the same smeared field, even at matched mass. We prove that
+$(b-1)Q_b\to1/\sqrt{2\pi}$ as $b\downarrow1$ and give a free-field
+median formula at $b=2$. In the subcritical zero-boundary
+infinite-volume state, the physical mass tends to $\sqrt{2\pi\mu}$ as
+$b\downarrow0$. As $b\uparrow1$, its ratio to $[\mu(1-b^2)]^{1/4}$
+has a positive finite limit determined by the critical mass. A formal
+calculation of the pole mass agrees with the
+Fateev--Lukyanov--Zamolodchikov--Zamolodchikov formula through order $b^6$.
+\end{abstract}
+
+\section{The one-point function}
+Let $D$ be a fixed square and approximate it by $D_\eps=D\cap\eps\Z^2$,
+with zero boundary conditions. As in Abdelghani, Bauerschmidt, Bodineau
+and Dagallier (ABBD) \cite[Section~2]{ABBD}, put $A=-(2\pi)^{-1}\Delta_\eps$,
+where $\Delta_\eps$ is the nearest-neighbour lattice Laplacian, and write
+$\int f\dd x=\eps^2\sum_{x\in D_\eps}f(x)$. Let $\E_D$ denote expectation
+for the centred Gaussian field with covariance kernel $A^{-1}$ relative
+to this integral. The sinh--Gordon expectation is
+\begin{equation}
+ \begin{gathered}
+ \av{F}=\frac{\E_D[F e^{-V}]}{Z_{\eps,D}},\qquad
+ Z_{\eps,D}=\E_D[e^{-V}],\\
+ V(\varphi)=\frac{\mu_\eps}{4b^2}\int_{D_\eps}\cosh(2b\varphi(x))\dd x .
+ \end{gathered}
+\end{equation}
+Fix $b>1$ and $\mu>0$. Use the extremal normalization and centering
+\begin{equation}
+ T_\eps=\log(1/\eps),\qquad \mu_\eps=\mu\eps^{4b-2}T_\eps^{3b/2},
+ \qquad m_\eps=2T_\eps-\tfrac34\log T_\eps .
+\end{equation}
+Thus $V=\kappa(S_{\eps,+}+S_{\eps,-})$, where
+\begin{equation}\label{sums}
+ \kappa=\frac{\mu}{8b^2},\qquad
+ S_{\eps,\pm}=\sum_{y\in D_\eps} e^{2b(\pm\varphi(y)-m_\eps)} .
+\end{equation}
+For $x_\eps\in D_\eps$ tending to an interior point $x$, set
+\begin{equation}
+ G_{\eps,D}(a;x_\eps)=\eps^{2a^2}\av{e^{2a\varphi(x_\eps)}} .
+\end{equation}
+Matching this vertex to the continuum convention with singular covariance
+$-\log|x-y|$ multiplies it by $e^{-2a^2c_{\rm lat}}$, where
+$c_{\rm lat}=\gamma_{\rm E}+\tfrac32\log 2$ is the constant in the
+square-lattice potential kernel and $\gamma_{\rm E}$ is Euler's constant.
+
+\begin{theorem}\label{vanishing}
+For each real $a$ with $|a|>1$ and all sufficiently small $\eps$,
+\begin{equation}
+ 0<G_{\eps,D}(a;x_\eps)
+ \le C_{D,x,a,b,\mu}\,\eps^{2(|a|-1)^2} T_\eps^{-3(|a|-1)/2}.
+\end{equation}
+In particular the one-point function vanishes when $\eps\downarrow0$
+at fixed $D$, and also when this limit is followed by $D\uparrow\R^2$.
+\end{theorem}
+\begin{proof}
+By field reflection it suffices to take $a>1$. Under the free Dirichlet
+law each of $S_{\eps,+}$ and $S_{\eps,-}$ is tight by the one-sign
+extremal theorem \cite[Theorem~2.6]{BL}. For a fixed square of side $L$,
+centering at mesh size $\eps/L$ changes $m_\eps$ by a bounded amount.
+Choose $H<\infty$ so that both sums are at most $H$ with probability
+at least $1/2$, by the union bound. Then
+$Z_{\eps,D}\ge \tfrac12 e^{-2\kappa H}$.
+
+At the insertion site write $s=\kappa e^{2b(\varphi(x_\eps)-m_\eps)}$.
+Since $V\ge s$ and $s^{(a-1)/b}e^{-s}$ is bounded on $[0,\infty)$,
+\begin{equation}
+ e^{2a\varphi(x_\eps)-V}
+ \le C_{a,b,\mu}\,e^{2\varphi(x_\eps)}e^{2(a-1)m_\eps}.
+\end{equation}
+The diagonal Green function gives $\Var_D\varphi(x_\eps)=T_\eps+O_{D,x}(1)$,
+so $\E_D e^{2\varphi(x_\eps)}=\exp(2T_\eps+O_{D,x}(1))$.
+Multiplication by $\eps^{2a^2}$ gives the stated bound, since
+$-2a^2+2+4(a-1)=-2(a-1)^2$.
+\end{proof}
+
+Write $q=b^2$, $Q=b+b^{-1}$ and
+$P(q)=\Gamma(\tfrac1{2+2q})\Gamma(1+\tfrac q{2+2q})$.
+For a mass parameter $m>0$, the Lukyanov--Zamolodchikov (LZ) formula
+\cite{LZ}, in the sinh--Gordon form of \cite[(2.17)]{FLZZ}, reads
+\begin{equation}\label{lz}
+ \begin{split}
+ \log G^{\rm LZ}_{b,m}(a)
+ &=-2a^2\log\frac{mP(q)}{4\sqrt\pi}\\
+ &\quad+\int_0^\infty\left[
+ 2a^2e^{-2t}-
+ \frac{\sinh^2(2abt)}{2\sinh(qt)\sinh t\cosh((1+q)t)}
+ \right]\frac{\dd t}{t}.
+ \end{split}
+\end{equation}
+\begin{corollary}\label{counterexample}
+For $b>1$ and $1<|a|<Q/2$, the continuation \eqref{lz} is incompatible
+with the Wick one-point function of Theorem~\ref{vanishing} for every
+$m>0$. One example is $b=3/2$, $a=25/24$, for which $Q/2=13/12$.
+\end{corollary}
+\begin{proof}
+At zero the two terms in brackets have the same constant term $2a^2$.
+At infinity the quotient decays exponentially when $4|a|b<2(1+b^2)$.
+Thus $G^{\rm LZ}_{b,m}(a)>0$ throughout the indicated interval,
+which is nonempty for $b>1$. Theorem~\ref{vanishing} gives zero there.
+\end{proof}
+
+\section{A mass conjecture for the extremal normalization}
+Let $a_{\rm RW}$ be the potential kernel of simple random walk on $\Z^2$,
+with $a_{\rm RW}(0)=0$ and $a_{\rm RW}(1,0)=1$. Set
+$a_\square=(\pi/2)a_{\rm RW}$, so
+$a_\square(z)=\log|z|+c_{\rm lat}+o(1)$ as $|z|\to\infty$.
+Take a centred Gaussian field $X$ pinned at zero with
+\begin{equation}
+ \Cov(X_y,X_z)=a_\square(y)+a_\square(z)-a_\square(y-z).
+\end{equation}
+Write $Y_z=X_z+2a_\square(z)$, $B_R=\{z\in\Z^2:|z|\le R\}$, and
+$E_R=\{\min_{z\in B_R}Y_z\ge0\}$. Define the square-lattice constant
+\begin{equation}\label{amplitude}
+ Q_b=\lim_{r\to\infty}\lim_{R\to\infty}\sqrt{\log R}\,
+ \E\left[\mathbf 1_{E_R}
+       \left(\sum_{z\in B_r}e^{-2bY_z}\right)^{1/b}\right].
+\end{equation}
+\begin{conjecture}\label{mass}
+For the zero-boundary infinite-volume state with the extremal normalization
+\eqref{sums}, the physical mass is
+\begin{equation}\label{massformula}
+ m_{\rm phys}(b,\mu)=\frac{16\sqrt\pi}{\Gamma(1/4)^2}
+ \left[\frac{\pi e^{2c_{\rm lat}}}{4}\,
+       \Gamma(1-1/b)\,Q_b\right]^{1/4}
+ \left(\frac{\mu}{8b^2}\right)^{1/(4b)},\qquad b>1 .
+\end{equation}
+\end{conjecture}
+The definition \eqref{amplitude} uses only the free lattice field. Its
+iterated limits and their order follow from the cluster law of Biskup
+and Louidor \cite[Theorems~2.3, 2.4 and 2.6]{BL}. Indeed, let
+$p_\square=\lim_{R\to\infty}\sqrt{\log R}\,\mathbb P(E_R)\in(0,\infty)$
+and let $\rho$ be the limiting law of $Y$ given $E_R$. Under $\rho$,
+$Y_z$ is the height deficit at $z$ below a local maximum at the origin.
+To see that the norm used in \cite{BL} gives the same conditional
+limit, bound $B_R$ between two balls of radii $cR$ and $CR$ for that
+norm. Their conditioning probabilities are both asymptotic to
+$p_\square/\sqrt{\log R}$.
+Put $\Theta_b=\sum_{z\in\Z^2}e^{-2bY_z}$. At fixed $r$ the conditional
+integrand in \eqref{amplitude} is bounded by $|B_r|^{1/b}$ for $R\ge r$.
+Conditional convergence followed by monotone convergence gives
+\begin{equation}\label{cluster}
+ Q_b=p_\square\,\E_\rho[\Theta_b^{1/b}]\in(0,\infty).
+\end{equation}
+Finiteness is the fractional moment bound in \cite[(2.21)]{BL}.
+
+\paragraph{Critical coupling.}
+To specify the normalization, let $\varphi_{e^{-t}}$ be the circle
+average of the continuum Dirichlet free field at radius $e^{-t}$. Write
+$M'_\pm$ for the critical derivative measures normalized on compact
+subsets of $D$ by the weak limits in probability
+\begin{equation}
+ M'_\pm(\dd x)=\lim_{t\to\infty}\sqrt{\pi t/2}\,
+      e^{\pm2\varphi_{e^{-t}}(x)-2t}\dd x .
+\end{equation}
+This is the Seneta--Heyde relation of \cite{DRSV} in the Dirichlet
+circle-average convention of \cite[Theorem~2.6]{APS}, with the
+regular part of the covariance included in the measure. For each sign,
+the limiting intensity of cluster maxima at position $x$ and centered
+height $h$ is $c_\square M'_\pm(\dd x)e^{-2h}\dd h$, with
+$c_\square=e^{2c_{\rm lat}}p_\square$. In the random-walk normalization
+of \cite[(1.4)--(1.5)]{BGL}, the height is $\sqrt{2/\pi}\,h$ and the
+intensity coefficient relative to their critical measure $Z^D$ is
+$e^{2c_{\rm lat}}\sqrt{\pi/8}\,p_\square$ \cite[(2.31)]{BLsym}.
+For the positive field \cite[(2.6)]{BGL} gives $Z^D=2M'_+$, and field
+reflection gives the same factor for the negative field. The product
+of the three factors is $2\sqrt{2/\pi}\sqrt{\pi/8}=1$.
+
+For one sign, a cluster at height $h$ contributes $\Theta_b e^{2bh}$
+to its sum. Write $\alpha=1/b$. For $\theta>0$, substitution gives
+\begin{equation}
+ \begin{split}
+ \int_\R(1-e^{-\kappa\theta e^{2bh}})e^{-2h}\dd h
+ &=\frac{(\kappa\theta)^{1/b}}{2b}
+      \int_0^\infty (1-e^{-s})s^{-1-1/b}\dd s\\
+ &=\tfrac12\Gamma(1-1/b)(\kappa\theta)^{1/b}.
+ \end{split}
+\end{equation}
+Thus the one-sign stable Laplace exponent furnished by
+\cite[Theorem~2.6]{BL} has coefficient
+\begin{equation}\label{stable-constant}
+ k_b=\tfrac12 e^{2c_{\rm lat}}\Gamma(1-1/b)Q_b .
+\end{equation}
+
+\begin{theorem}[Freezing of the Dirichlet field]\label{signed-freezing}
+Let $b>1$, let $D$ be a square, and set $u=k_b(\mu/(8b^2))^{1/b}$.
+The extremally normalized lattice field on $D$ converges in law
+to the Dirichlet free field with probability density proportional to
+\begin{equation}\label{frozen-density}
+ \exp\{-u(M'_+(D)+M'_-(D))\}.
+\end{equation}
+In particular its canonical infinite-volume law, obtained by exhausting
+the plane with Dirichlet squares, is the critical law at coupling $u$.
+Writing $m_*(1)$ for the critical physical mass at derivative-chaos
+coupling one gives the exact relation
+\begin{equation}\label{frozen-mass}
+ m_{\rm phys}(b,\mu)=m_*(1)\,k_b^{1/4}
+                \left(\frac{\mu}{8b^2}\right)^{1/(4b)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $S_{\eps,\sigma}(\dd x)$ for the measures in \eqref{sums} before
+integration, for $\sigma\in\{+,-\}$. The one-sign theorem gives
+tightness on the closed square, including convergence of the total
+masses \cite[(2.20) and (2.23)]{BL}. In fact any limit of the total
+mass dominates the mass of the limiting measure on the open square,
+and (2.23) gives both the same law. Thus no mass escapes through the
+boundary. For axis-aligned squares the outer-row convention of
+\cite[(2.1)]{BL} amounts to reindexing at a mesh differing by a
+factor $1+O(\eps)$ and translating by $O(\eps)$. The centering
+changes by $o(1)$. Take any joint subsequential limit
+$(\varphi,S_+,S_-)$. For a measure $M$ put $M(v)=\int v\dd M$.
+We prove that for $v_\pm\ge0$ continuous on $\overline D$,
+\begin{equation}\label{signed-laplace}
+ \E\!\left[e^{-S_+(v_+)-S_-(v_-)}\mid\varphi\right]
+ =\exp\{-k_b[M'_+(v_+^\alpha)+M'_-(v_-^\alpha)]\}.
+\end{equation}
+Here both critical measures are constructed from this same $\varphi$.
+
+\emph{One sign on each of finitely many cells.}
+Partition $D$ into dyadic squares $C_i$. Choose deterministic signs
+$\sigma_i$ and nonnegative continuous tests $v_i$ supported compactly
+in $C_i$. Condition on the field on separating grid rows in the
+Gaussian domain Markov decomposition. In $C_i$ the field is the sum
+of a harmonic field $h_\eps$ and an independent Dirichlet field
+$\xi_{i,\eps}$, with the latter fields independent across cells.
+One may take the separating rows within one lattice step of the fixed
+grid. The harmonic parts converge jointly on the test supports in the
+uniform topology to the harmonic part $h$ of the continuum decomposition.
+Their covariances are the differences of Dirichlet Green functions and
+converge on compact interior sets by \cite[Proposition~3.5]{BLsym}.
+The Gaussian increment bound in the proof of Proposition~3.6
+there gives tightness in the uniform topology on these sets.
+
+Apply the one-sign theorem independently inside the cells with tests
+$v_i e^{2b\sigma_i h_\eps}$. The tests converge uniformly in a coupling
+of the harmonic fields, and the cell masses are tight. On integrating
+first the independent stable variables, the unconditional Laplace
+transform in the limit is
+\begin{equation}\label{signed-cell}
+ \E\exp\left[-k_b\sum_i
+       M_{\sigma_i}^{\prime\,C_i}(v_i^\alpha e^{2\sigma_i h})\right]
+ =\E\exp\left[-k_b\sum_i M'_{\sigma_i}(v_i^\alpha)\right].
+\end{equation}
+The equality follows by adding $h$ to the independent continuum
+Dirichlet fields in the circle-average definition of $M'$. The one-sign
+normalization is valid on every cell. Dilation by a factor $r$ multiplies
+the extremal sum in the limit by $r^{4b}$ and its critical control
+measure by $r^4$.
+
+To condition this identity on the full limiting field, take a real
+$w\in C_c^\infty(D)$ and tilt the lattice Gaussian by the normalized
+exponential of $(\varphi,A w)$. This translates the field exactly by
+the restriction of $w$ to the lattice and multiplies $v_i$ by
+$\exp(2b\sigma_i w)$. The Gaussian exponentials converge jointly with
+the field and are uniformly integrable, since the lattice Dirichlet
+energy of $w$ converges. Raising the multiplier to $\alpha$ gives
+$\exp(2\sigma_i w)$, exactly the change of $M'_{\sigma_i}$ under the
+continuum tilt. Such Gaussian exponentials are total in
+$L^2$ of the free field since $C_c^\infty(D)$ is dense in its
+Cameron--Martin space. This identifies the conditional expectation
+of the left-hand Laplace weight with the right-hand weight. The argument
+also gives the one-sign conditional identity on all of $D$ directly from
+\cite[Theorem~2.6]{BL}. The critical measures give zero mass to every
+deterministic grid line and to $\partial D$ \cite[Theorem~2.1]{BLsym}.
+By the one-sign identity the stable measures do also. Cutting tests off
+inside each open cell therefore extends the conditional identity to
+the restrictions of $v_\pm$ to entire cells.
+
+\emph{Combining the two signs.}
+The critical measures $M'_+$ and $M'_-$ are mutually singular. For a dyadic
+cell $C$ of side $r$ in a fixed compact subset of $D$, decompose the
+field on the concentric triple square $3C$ into a harmonic part $H$
+and its independent Dirichlet part. For $1/2<p<1$,
+\begin{equation}\label{signed-overlap}
+ \E\min(M'_+(C),M'_-(C))^p
+ \le \E e^{p\operatorname{osc}_C H}
+      \ \E\!\left[(M_+^{\prime\,3C}(C)M_-^{\prime\,3C}(C))^{p/2}\right]
+ \le C_{D,p} r^{4p}.
+\end{equation}
+For the first inequality bound the minimum by the geometric mean.
+The harmonic increments $H(x)-H(x_C)$ from the cell centre have
+bounded variance on $2C$, uniformly in $r$, by subtracting the two
+logarithmic Green kernels. The harmonic mean-value estimate bounds
+their supremum on $C$ by their root mean square on $2C$. Jensen's
+inequality and the Gaussian square exponential moment thus bound the
+first factor in \eqref{signed-overlap}. For the second, use
+Cauchy--Schwarz, critical scaling by $r^4$, and finiteness of every
+$p$-moment, $p<1$, of the critical mass of a square
+\cite[Corollary~2.7]{BLsym}. Summing over cells in the compact set
+costs $O(r^{-2})$. Since $4p>2$, subadditivity gives convergence to
+zero in probability of the sum of the minima there. The critical
+masses are finite and give no mass to the domain boundary. Exhausting
+$D$ and using that sums of minima decrease under refinement gives
+\begin{equation}\label{signed-minima}
+ \sum_{C_i}\min(M'_+(C_i),M'_-(C_i))\ \longrightarrow\ 0
+ \quad\text{almost surely}.
+\end{equation}
+
+In each cell keep the sign with the larger critical mass. This choice
+is measurable in $\varphi$. At each level there are finitely many
+sign assignments, so the conditional cell identity holds also for the
+chosen assignment. For either omitted sign, the one-sign conditional
+identity bounds the conditional expectation of one minus its Laplace
+weight by $k_b\max_\pm\|v_\pm\|_\infty^\alpha$ times the sum of its
+omitted critical masses. The loss from both signs is thus bounded by
+this constant times \eqref{signed-minima}. The same estimate controls
+the omitted terms on the right of \eqref{signed-cell}. Passing to the
+limit gives \eqref{signed-laplace} on every subsequence.
+
+Taking $v_+=v_-=\mu/(8b^2)$ and testing against bounded continuous
+functions of the field proves \eqref{frozen-density} after division by
+the strictly positive limiting partition function. Equality on squares
+passes to their common exhaustion. The existence of the critical plane
+state and $m_*(u)=u^{1/4}m_*(1)\in(0,\infty)$ are established in
+Theorem~\ref{masscont-thm}. This gives \eqref{frozen-mass}.
+\end{proof}
+Consequently Conjecture~\ref{mass} for the Dirichlet state reduces to the
+single critical amplitude \eqref{flzz-critical-amplitude}.
+
+\paragraph{The power of the coupling.}
+The susceptibility estimate and the mass-gap argument of ABBD give
+$m_{\rm phys}(b,\mu)\ge c_b\mu^{1/(4b)}$ for the supercritical limits
+in \cite[Corollary~1.2]{Sus}, with $c_b>0$ independent of $\mu$.
+Since $2+2b^2-4b=2(b-1)^2>0$, letting $\mu\to\infty$ rules out
+$F(b)\mu^{1/(2+2b^2)}$ with finite $F(b)$ for this normalization.
+
+\paragraph{A test of the prefactor.}
+Take a square of side $M$ and fix $\lambda=\mu M^{4b}/(4b^2)$. By
+\eqref{cluster}, $Q_b$ is nonincreasing for $b>1$, since
+$\Theta_b^{1/b}$ is the $\ell^b$ norm of $(e^{-2Y_z})_z$.
+Consequently \eqref{frozen-mass} implies that $R_b(\lambda)$ is
+nonincreasing in $b$, where
+\begin{equation}
+ R_b(\lambda)=\frac{m_{\rm phys}(b,\mu)M}
+      {[\Gamma(1-1/b)(\lambda/2)^{1/b}]^{1/4}}.
+\end{equation}
+Table~\ref{tab:inferred-masses} gives the ratios computed from the
+masses in \cite[Table~3]{Notes}.
+\begin{table}[htbp]
+ \centering
+ \caption{Inferred masses and ratios at $\lambda=0.10$.}
+ \label{tab:inferred-masses}
+ \begin{tabular}{l|ccc}
+ $b$&1.25&1.5&2\\ \hline
+ $mM$&3.52&3.63&3.81\\
+ $R_b(0.10)$&4.378&4.675&4.802
+ \end{tabular}
+\end{table}
+These values increase across the three couplings. They come from
+inverting the free-boson finite-volume defect at a single mesh with
+$64$ sites per side. Their ordering differs from the continuum
+inequality above. The lattice and inversion errors in these estimates
+have yet to be quantified.
+
+\section{Evaluation of the square-lattice constant}
+Let $\varphi$ be the free field on a unit Dirichlet square $D$ with mesh
+$1/N$. For $T=\log N$ put $m_N=2T-\tfrac34\log T$ and
+$H_N(s)=\sum_x e^{2s(\varphi(x)-m_N)}$, with the sum over the interior
+sites. For $b>1$ and $\alpha=1/b$, the ratio has the limit
+\begin{equation}\label{free-ratio}
+ V_{b,N}=\frac{\sum_x e^{2\varphi(x)}}
+                {T\bigl(\sum_x e^{2b\varphi(x)}\bigr)^{1/b}}
+ \ \xrightarrow[N\to\infty]{\rm law}\
+ \frac{2\sqrt{2/\pi}}{\Gamma(1-\alpha)Q_b}\,U_\alpha^{-\alpha},
+ \qquad \E e^{-sU_\alpha}=e^{-s^\alpha}\quad(s\ge0).
+\end{equation}
+Indeed, let $\mathcal D=M'_+(D)$. With $U_\alpha$ independent of
+$\mathcal D$, the two centered sums converge jointly as
+\begin{equation}\label{joint-one-sign}
+ \left(\frac{H_N(1)}{T},H_N(b)\right)
+ \ \xrightarrow[N\to\infty]{\rm law}\
+ \left(e^{2c_{\rm lat}}\sqrt{2/\pi}\,\mathcal D,\
+ \left[\tfrac12 e^{2c_{\rm lat}}\Gamma(1-\alpha)Q_b\mathcal D
+ \right]^{1/\alpha}U_\alpha\right).
+\end{equation}
+Under the critical weights the scaled height deficit
+$(m_N-\varphi(x))/\sqrt T$ has limiting density
+$y e^{-y^2/2}$ on $y>0$. Integrating this density in the joint
+near-maximum and extremal process theorem gives the first coordinate
+of \eqref{joint-one-sign} \cite[Theorem~2.3 and Corollary~2.5]{BGL}.
+For the second coordinate, the truncation in the proof of
+\cite[Theorem~2.6]{BL} restricts the sum to a bounded window around
+$m_N$, with error tending to zero in probability as the window grows.
+The same extremal process therefore gives the second coordinate, with
+the Poisson integral and cluster moment of \eqref{cluster}.
+Taking the ratio cancels both the centering and $\mathcal D$.
+
+At $b=2$, $U_{1/2}$ has the law of $1/(2Z^2)$ for a standard normal
+$Z$. Thus $V_{2,N}$ converges to $4|Z|/(\pi Q_2)$ in law. Its limiting
+distribution has a unique median, so with $\Phi$ the standard normal
+distribution function,
+\begin{equation}\label{median-q2}
+ Q_2=\lim_{N\to\infty}
+ \frac{4\Phi^{-1}(3/4)}{\pi\,\operatorname{median}(V_{2,N})}.
+\end{equation}
+Using sample medians of $3{,}200$ and $800$ independent Dirichlet fields
+gives $1.326$ at $N=256$ and $1.391$ at $N=1024$, respectively.
+
+The pinned-field calculation estimates $Q_2(r,R)$, the
+expectation in \eqref{amplitude} including its factor $\sqrt{\log R}$
+at finite radii. For Table~\ref{tab:pinned-q2}, we reflected the potential
+kernel on $[-2R,2R]^2$ to a periodic array of side $4R$ and sampled a
+Gaussian field by Fourier transform. Subtracting the field at the centre
+of each disk gives the pinned covariance, since every difference in $B_R$
+lies in $[-2R,2R]^2$. Each independent field contributes the average
+over four translated disks, with zero contribution from disks failing
+$E_R$. The reported errors measure Monte Carlo uncertainty at fixed
+cutoffs. The error from the two limits in \eqref{amplitude} is undetermined.
+\begin{table}[htbp]
+ \centering
+ \caption{Pinned-field estimates of $Q_2(r,R)$ with one Monte Carlo
+ standard error.}
+ \label{tab:pinned-q2}
+ \begin{tabular}{rrcc}
+ $R$ & Fields & $r=8$ & $r=32$\\ \hline
+ 32  & 3,600 & $1.242\pm0.008$ & $1.267\pm0.008$\\
+ 64  & 2,400 & $1.290\pm0.011$ & $1.310\pm0.011$\\
+ 128 & 1,500 & $1.330\pm0.015$ & $1.348\pm0.015$\\
+ 256 &   750 & $1.375\pm0.023$ & $1.396\pm0.023$
+ \end{tabular}
+\end{table}
+
+\begin{theorem}[The limit from above at criticality]\label{residue}
+For the square-lattice constant in \eqref{amplitude},
+\begin{equation}\label{near-critical-q}
+ \lim_{b\downarrow1}(b-1)Q_b=\frac{1}{\sqrt{2\pi}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use the random-walk height units of Biskup, Gufler and Louidor
+\cite{BGL}. Set $g=2/\pi$, $\beta_c=2/\sqrt g$,
+$\tau=\beta_c(b-1)$ and $s_x=\sqrt g\,(\varphi(x/N)-m_N)$ for
+$x\in ND\cap\Z^2$. Write $M_N=\max_x s_x$, and denote its limit in
+law by $M$. Fix $u\ge1$ and a nonzero, nonnegative continuous function
+$w$ supported in a sufficiently small interior disk. Put $Z=2M'_+$,
+$Z(w)=\int_D w\dd Z$ and $c_*=e^{2c_{\rm lat}}/(2\sqrt g)$.
+The cluster centres in these height units have conditional intensity
+$p_\square c_*Z(\dd x)e^{-\beta_c h}\dd h$.
+
+Consider the weighted sum $S_{\tau,N}=\sum_x w(x/N)e^{(\beta_c+\tau)s_x}$.
+For the first moment on $\{M_N\le u\}$ define the density
+\begin{equation}
+ K_{N,u}(s)\dd s
+ =\sum_x w(x/N)e^{\beta_c s}\,\mathbb P(s_x\in\dd s,\, M_N\le u).
+\end{equation}
+By the one-site ballot estimate \cite[Lemma~3.8]{BGL} and the Gaussian
+site density \cite[(5.11)--(5.13), (5.20)]{BGL},
+\begin{equation}\label{ballot-density}
+ \begin{aligned}
+ K_{N,u}(s)&\longrightarrow k_u R(u-s) &&(s\le0),\\
+ K_{N,u}(s)&\le C_{u,w}(1+\max\{-s,0\}) &&(s\le u).
+ \end{aligned}
+\end{equation}
+Here $R(v)/v\to1$ as $v\to\infty$. Multiplying the Gaussian density
+at fixed height by the conditional probability of $\{M_N\le u\}$
+and integrating over lattice cells gives the spatial factor
+\begin{equation}
+ k_u=\frac{2e^{2c_{\rm lat}}}{g\sqrt{2\pi g}}\int_D
+            w(z)r_D(z)^2 L^z(u)\dd z .
+\end{equation}
+Here $r_D$ is the conformal radius and $L^z$ is the outer-boundary
+function from the ballot estimate. The uniform upper bound follows
+by the same multiplication using the upper bounds on both factors.
+
+To identify $k_u$, take a continuous $F$ of compact support in
+$(0,\infty)$ with $\int_0^\infty F(y)y e^{-y^2/(2g)}\dd y=1$.
+Equation (5.23) of \cite{BGL} gives $k_u$ as the limit of the mean
+of $T^{-1}\sum_x w(x/N)e^{\beta_c s_x}F(-s_x/\sqrt T)$ on
+$\{M_N\le u\}$. The joint convergence in their Theorem~2.3 and the
+second-moment bound in their Proposition~5.2 identify the same mean as
+$c_*\E[Z(w)\mathbf1_{\{M\le u\}}]$. The distribution of $M$ is continuous.
+This expectation is finite and positive, since conditional on $Z$ the
+event $\{M\le u\}$ has probability
+$\exp[-p_\square c_*Z(D)e^{-\beta_c u}/\beta_c]$.
+
+Now integrate \eqref{ballot-density} against $\tau^2 e^{\tau s}$.
+The interval $0<s\le u$ contributes $O_u(\tau^2)$ uniformly in $N$.
+On $s\le0$ dominated convergence applies at fixed $\tau>0$, and
+$\tau^2\int_0^\infty e^{-\tau v}R(u+v)\dd v\to1$.
+Thus, on taking $N\to\infty$ and then $\tau\downarrow0$, the
+expectation of $\tau^2 S_{\tau,N}\mathbf1_{\{M_N\le u\}}$ tends to $k_u$.
+
+For passage to the cluster process we need the bound
+\begin{equation}\label{capped-second}
+ \sup_{0<\tau\le1,\,N\ge3}
+ \E\bigl[(\tau^2 S_{\tau,N})^2\mathbf1_{\{M_N\le u\}}\bigr]<\infty .
+\end{equation}
+For pairs at bounded lattice distance use $s_y\le u$ and the one-site
+bound in \eqref{ballot-density}. For the other pairs apply
+\cite[Lemma~5.7]{BGL}. Each height integral is bounded by
+$\int_{-\infty}^u e^{\tau s}(1+\max\{-s,0\})\dd s=O_u(\tau^{-2})$.
+Counting pairs in shells of log-distance $j$ leaves the sum
+$\sum_{1\le j\le T-p}[T/(j(T-j))]^{3/2}=O(1)$ as in
+\cite[(5.38)--(5.39)]{BGL}. We take the support of $w$ small enough
+that these shells cover its pairs, for the fixed $p$ of Lemma~5.7.
+This proves \eqref{capped-second}.
+
+At each fixed $\tau>0$, the extremal process and the height truncation
+of \cite[Theorem~2.6]{BL} give joint convergence of $(S_{\tau,N},M_N)$
+to $(S_\tau,M)$. A cluster centred at $(x,h)$ contributes
+$w(x)e^{(\beta_c+\tau)h}\Theta_b$ to $S_\tau$.
+Bound \eqref{capped-second} gives convergence of the truncated first
+moments and bounds the truncated second moment of the limit.
+Conditional on $Z$ and $M\le u$, the centres below $u$ still form a
+Poisson process with the stated intensity. Campbell's formula gives
+\begin{equation}\label{truncated-clusters}
+ \E[S_\tau\mathbf1_{\{M\le u\}}]
+ =p_\square c_*\,\E[Z(w)\mathbf1_{\{M\le u\}}]\,
+   \frac{e^{\tau u}}{\tau}\,\E_\rho\Theta_b .
+\end{equation}
+Multiplying by $\tau^2$ and using the value of $k_u$ gives
+$\tau p_\square\E_\rho\Theta_b\to1$. Squaring each individual cluster
+contribution gives the lower bound
+\begin{equation}
+ \E[S_\tau^2\mathbf1_{\{M\le u\}}]\ge
+ p_\square c_*\,\E[Z(w^2)\mathbf1_{\{M\le u\}}]\,
+ \frac{e^{(\beta_c+2\tau)u}}{\beta_c+2\tau}\,\E_\rho[\Theta_b^2].
+\end{equation}
+Thus \eqref{capped-second} gives $\E_\rho[\Theta_b^2]=O(\tau^{-4})$.
+
+Finally $\Theta_b\ge1$. Jensen's inequality under the probability
+measure with density $\Theta_b/\E_\rho\Theta_b$ relative to $\rho$ gives
+\begin{equation}
+ \left(\frac{\E_\rho\Theta_b}{\E_\rho[\Theta_b^2]}\right)^{1-1/b}
+ \le\frac{\E_\rho[\Theta_b^{1/b}]}{\E_\rho\Theta_b}\le1 .
+\end{equation}
+The first moment is of order $\tau^{-1}$ and $1-1/b=O(\tau)$, so
+the left side tends to one. By \eqref{cluster}, $\tau Q_b\to1$.
+Since $\beta_c=\sqrt{2\pi}$, this proves \eqref{near-critical-q}.
+\end{proof}
+
+At fixed $\mu>0$, Theorems~\ref{signed-freezing} and~\ref{residue}
+give the strong-side asymptotic
+\begin{equation}\label{strong-endpoint}
+ \lim_{b\downarrow1}(b-1)^{1/2}m_{\rm phys}(b,\mu)
+ =\left(\frac{e^{2c_{\rm lat}}\mu}{16\sqrt{2\pi}}\right)^{1/4}m_*(1),
+\end{equation}
+since $\Gamma(1-1/b)\sim(b-1)^{-1}$. The unknown critical mass
+cancels on comparison with the weak-side limit in \eqref{masscont-fixed},
+giving
+\begin{equation}\label{reciprocal-mass-ratio}
+ \lim_{b\downarrow1}(b-1)^{3/4}
+     \frac{m_{\rm phys}(b,\mu)}{m_{\rm phys}(1/b,\mu)}
+       =(8\sqrt{2\pi})^{-1/4}.
+\end{equation}
+Thus even at one fixed numerical value of the square-lattice coupling
+the two reciprocal masses have different asymptotics.
+
+\begin{corollary}[The limit as $b\to\infty$]\label{large-b}
+Let $f_z(0)$ be the right-hand density at zero of the height deficit
+$Y_z$ under the cluster law $\rho$, for $z\ne0$. Then
+\begin{equation}\label{large-b-cluster}
+ \frac{Q_b}{p_\square}
+   =1+\frac{\pi^2}{24b^2}\sum_{z\ne0} f_z(0)+o(b^{-2}),
+ \qquad 0<\sum_{z\ne0}f_z(0)<\infty .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Choose $b_0>1$ sufficiently close to one that
+$\E_\rho\Theta_{b_0}<\infty$, as proved in \eqref{truncated-clusters}.
+At a fixed $z\ne0$, conditional on the other heights, $Y_z$ has the
+$N(m,\pi/2)$ law restricted to $[0,\infty)$, where $m\ge0$ is the
+average of its four neighbours. This follows first under $E_R$ with
+$z$ and its neighbours in $B_R$, since $a_\square$ is harmonic off
+zero. The conditional kernel depends continuously on the neighbours,
+so the identity passes to $\rho$. Its density $f_m$ is bounded by
+$2/\pi$ and satisfies $f_m(t)\le e^{4/\pi}f_m(s)$ when
+$0\le t\le1\le s\le2$. Thus the marginal density $f_z$ is continuous
+from the right at zero, with $f_z(0)>0$, and
+\begin{equation}
+ \sum_{z\ne0}\ \sup_{0\le t\le1} f_z(t)
+ \le e^{4/\pi}\sum_{z\ne0}\rho(1\le Y_z\le2)
+ \le e^{4/\pi+4b_0}\E_\rho\Theta_{b_0}<\infty .
+\end{equation}
+For two distinct sites off the pin, the conditional Gaussian law has
+nonnegative means and nonnegative covariance. Restriction to the
+positive quadrant therefore increases its density by a factor at most
+four. The two-site marginal under $\rho$ consequently has a bounded density.
+
+Put $t_z=e^{-2bY_z}$ for $z\ne0$. On a finite set $A$ off the pin,
+the difference between $\sum_{z\in A}\log(1+t_z)$ and
+$\log(1+\sum_{z\in A}t_z)$ lies between zero and
+$\sum_{\{z,w\}\subset A}t_z t_w$. The expected difference is
+$O_A(b^{-2})$ by the two-site density bound. For $Y_z\le1$, the
+expectation of $bt_z$ restricted to this event is at most
+$\tfrac12\sup_{[0,1]} f_z$. For $Y_z>1$, use
+$bt_z\le b e^{-2(b-b_0)}e^{-2b_0Y_z}$. Both bounds are summable
+uniformly for $b\ge b_0+1$. Taking $b\to\infty$ and then exhausting
+the lattice by $A$, the substitution $v=bt$ in the one-site integrals gives
+\begin{equation}
+ \lim_{b\to\infty} b\,\E_\rho\log\Theta_b
+ =\sum_{z\ne0}f_z(0)\int_0^\infty\log(1+e^{-2v})\dd v
+ =\frac{\pi^2}{24}\sum_{z\ne0}f_z(0).
+\end{equation}
+Almost surely all $Y_z$ off the pin are strictly positive, so
+$\Theta_b\downarrow1$. Taylor's formula bounds
+$b^2(\Theta_b^{1/b}-1)-b\log\Theta_b$ between zero and
+$\tfrac12(\log\Theta_b)^2\Theta_b^{1/b}$. For large $b$ the latter
+is bounded by $C\Theta_{b_0}$ and tends to zero almost surely.
+Dominated convergence and \eqref{cluster} prove \eqref{large-b-cluster}.
+\end{proof}
+The leading constant $p_\square$ is the peak amplitude of Biskup and
+Louidor, whose explicit evaluation remains open
+\cite[discussion after (2.31)]{BLsym}.
+
+\section{The subcritical pole mass}
+For $0<b<1$ use the Wick normalization $\mu_\eps=\mu\eps^{2q}$,
+$q=b^2$. The FLZZ mass formula \cite[(2.18)]{FLZZ}, in the convention
+of Conjecture~2.4 of the local ABBD manuscript \cite{ABBD}, is
+\begin{equation}\label{subcritical}
+ m_{\rm FLZZ}=\frac{4\sqrt\pi}{P(q)}
+ \left[\frac{\pi\mu}{8}\,e^{2qc_{\rm lat}}
+             \frac{\Gamma(1+q)}{\Gamma(1-q)}\right]^{1/(2+2q)}.
+\end{equation}
+To compare with perturbation theory, put $\psi=\varphi/\sqrt{2\pi}$
+and $g=8\pi q$. The coefficient of each continuum vertex is
+$\mu e^{2qc_{\rm lat}}/(8q)$. The free covariance of $\varphi$ at mass
+$m$ is $K_0(m|x|)=-\log|x|+\log(2/m)-\gamma_{\rm E}+o(1)$.
+Normal ordering at the reference mass $m_0$ therefore writes the
+potential as $(m_0^2/g):\!\cosh(\sqrt g\,\psi)\!:_{m_0}$ if
+\begin{equation}
+ m_0^{2+2q}=2\pi\mu(4\sqrt2)^{2q}.
+\end{equation}
+In units $m_0=1$, the free propagator is $\Delta(x)=K_0(|x|)/(2\pi)$,
+and the coefficients of $:\!\psi^4\!:/4!$ and $:\!\psi^6\!:/6!$ are
+$g$ and $g^2$. Normal ordering removes contractions at the same vertex.
+
+Write the inverse propagator as $p^2+1+\Sigma(p)$ and put
+$B(k)=\widehat{\Delta^2}(k)$ with Fourier measure
+$\dd k/(2\pi)^2$. Define, at $p^2=-1$,
+\begin{equation}
+ \begin{gathered}
+ S=\int_{\R^2}\frac{B(k)}{1+(p-k)^2}\frac{\dd k}{(2\pi)^2},
+ \qquad I=\int_{\R^2}\frac{B(k)^2}{1+(p-k)^2}\frac{\dd k}{(2\pi)^2},\\
+ J=\int_{\R^2}\Delta(x)^4\dd x .
+ \end{gathered}
+\end{equation}
+The order-$g^2$ sunset graph contributes $-g^2S/6$. At order $g^3$,
+one quartic and one sextic vertex give $-g^3J/24$, with both external
+legs at the sextic vertex. For three quartic vertices the graphs with
+external legs at distinct vertices give $g^3 I/4$. With both external
+legs at one vertex the contribution is
+$g^3\int\Delta^3(\Delta*\Delta)\dd x/12=g^3J/48$. Indeed,
+$\Delta_m*\Delta_m=-\partial_{m^2}\Delta_m$ and
+$\int\Delta_m^4\dd x=J/m^2$ for $\Delta_m(x)=K_0(m|x|)/(2\pi)$.
+The symmetry factors count the parallel internal edges and, in the
+last graph, the interchange of its two internal vertices. This gives
+\begin{equation}
+ \Sigma\big|_{p^2=-1}=-\frac{g^2}{6}S+
+       g^3\left(\frac I4-\frac J{48}\right)+O_{\rm formal}(g^4).
+\end{equation}
+
+For $|k|=2\sinh v$, one Feynman parameter gives
+$B(k)=(4\pi)^{-1}\int_0^1[1+s(1-s)|k|^2]^{-1}\dd s
+      =v/(2\pi\sinh(2v))$.
+At $p=(i,0)$ the angular average of $[1+(p-k)^2]^{-1}$ is
+$1/(|k|\sqrt{|k|^2+4})$, obtained by continuation from $p=(it,0)$
+with $t<1$ tending to one.
+
+Polar integration and Parseval's identity give
+\begin{equation}
+ \begin{aligned}
+ S&=\frac1{4\pi^2}\int_0^\infty\frac{v}{\sinh(2v)}\dd v
+       =\frac1{64},\\
+ I&=\frac1{8\pi^3}\int_0^\infty\frac{v^2}{\sinh^2(2v)}\dd v
+       =\frac1{384\pi},\\
+ J&=\frac1{4\pi^3}\int_0^\infty\frac{v^2}{\sinh(2v)}\dd v
+       =\frac{7\zeta(3)}{64\pi^3}.
+ \end{aligned}
+\end{equation}
+The evaluations follow by expanding the hyperbolic denominators in
+$e^{-2v}$. The pole shifts by order $g^2$, so evaluating $\Sigma$ at
+the free pole suffices through order $g^3$. Restoring $m_0$ gives
+\begin{equation}\label{series}
+ \log\frac{m_{\rm pole}}{m_0}
+ =-\frac{\pi^2}{12}q^2+
+   \left(\frac{\pi^2}{6}-\frac{7\zeta(3)}{12}\right)q^3
+   +O_{\rm formal}(q^4).
+\end{equation}
+Expanding the gamma functions in \eqref{subcritical} gives the same
+coefficients for $\log(m_{\rm FLZZ}/m_0)$
+\cite[(2.28)]{KLM}. The remainder in \eqref{series} denotes higher
+terms of the formal pole expansion. An estimate for the physical mass
+would require uniform control near the first spectral singularity.
+
+\section{Continuity and endpoint limits of the physical mass}
+Use the infinite-volume state obtained by first taking the continuum
+limit in bounded domains with zero boundary conditions, and then
+increasing the domains to the plane. Write $m_*(u)$ for its physical
+mass when the continuum interaction is $u(M'_+(D)+M'_-(D))$, with the
+derivative measures normalized as above.
+
+\begin{theorem}\label{masscont-thm}
+For each $\mu>0$, the function $b\mapsto m_{\rm phys}(b,\mu)$ is
+continuous on $(0,1)$, and
+\begin{equation}\label{masscont-weak}
+ \lim_{b\downarrow0}m_{\rm phys}(b,\mu)=\sqrt{2\pi\mu}.
+\end{equation}
+At the other endpoint, for $u>0$ put
+$\mu_b=2b^2u e^{-2b^2c_{\rm lat}}/(1-b)$. Then
+\begin{equation}\label{masscont-tuned}
+ \lim_{b\uparrow1}m_{\rm phys}(b,\mu_b)=m_*(u)\in(0,\infty).
+\end{equation}
+In particular, at each fixed square-lattice coupling $\mu>0$,
+\begin{equation}\label{masscont-fixed}
+ \lim_{b\uparrow1}\frac{m_{\rm phys}(b,\mu)}
+                       {[\mu(1-b^2)]^{1/4}}
+ =\left(\frac{e^{2c_{\rm lat}}}{4}\right)^{1/4}m_*(1).
+\end{equation}
+\end{theorem}
+
+\begin{lemma}[The weak-coupling Dirichlet limit]\label{weak-dirichlet-tv}
+Fix $\mu>0$ and let $D$ be a bounded disk or square. In the lattice
+normalization $\mu_\eps=\mu\eps^{2b^2}$, the continuum
+Dirichlet sinh--Gordon measure converges, as $b\downarrow0$, to the
+centred Gaussian field with covariance $(A_D+\mu)^{-1}$, where
+$A_D=-\Delta_D/(2\pi)$. The densities with respect to the massless
+Dirichlet free field converge in every fixed $L^p$, $1\le p<\infty$.
+In particular the convergence is in total variation, and the limiting
+Gaussian mass in the convention $-\Delta_D+m^2$ is $\sqrt{2\pi\mu}$.
+\end{lemma}
+\begin{proof}
+Write $G=A_D^{-1}$ for the free covariance kernel, $r_D(x)$ for the
+conformal radius, $d(x)=c_{\rm lat}+\log r_D(x)$ and $w_b=e^{2b^2d}$.
+The square-lattice diagonal asymptotic
+$G_\eps(x,x)=\log(1/\eps)+d(x)+o(1)$ in the interior
+gives the continuum potential $\mu R_b$ up to an additive constant
+by the $L^2$ construction of Dirichlet chaos. The bound
+$G_\eps(x,x)\le\log(1/\eps)+C_D$ controls the expected
+mass of a boundary layer by its area. With Wick ordering relative to
+the Dirichlet field $\varphi$, the potential is given by
+\begin{equation}
+ R_b=\frac{1}{4b^2}\left(\int_D w_b(x):\!\cosh(2b\varphi(x))\!:\,dx-|D|\right).
+\end{equation}
+Here $d$ is bounded above and belongs to every finite $L^p(D)$, since
+$r_D$ is comparable to the distance to the boundary. The Wick series gives
+\begin{equation}
+ R_b\longrightarrow R_0=\tfrac12\int_D\bigl(:\!\varphi(x)^2\!:+d(x)\bigr)\,dx
+ \qquad\text{in }L^2 .
+\end{equation}
+Indeed, its terms of degree zero and two converge by dominated convergence.
+The squared $L^2$ norm of the remaining terms is bounded by
+\begin{equation}
+ C_D b^4\iint_{D^2}G(x,y)^4e^{4b^2G(x,y)}\,dx\,dy=O_D(b^4),
+\end{equation}
+since
+$0\le G(x,y)\le C_D+\log_+(1/|x-y|)$.
+
+Let $p_D(t,x,y)$ be the kernel of $e^{t\Delta_D}$ and put
+$G_T=2\pi\int_{e^{-2T}}^\infty p_D(t)\,dt$ for $T\ge0$.
+Realize the fields $\varphi_T$ of covariance $G_T$ with independent
+increments in $T$, and write $R_{b,T}$ for the conditional expectation
+of $R_b$ given the coarse field. Explicitly its integrand before
+subtracting $1$ is $e^{2b^2(d(x)-G_T(x,x))}\cosh(2b\varphi_T(x))$.
+The free heat kernel bounds $G_T(x,x)\le T+C_D$. Hence
+\begin{equation}
+ R_{b,T}\ge\tfrac12\int_D(d(x)-G_T(x,x))\,dx\ge-K_D(1+T)
+\end{equation}
+for some $K_D>0$, by $\cosh v\ge1$ and $e^v\ge1+v$.
+
+For $p\ge2$ let $a=4b^2(p-1)\le1$. Nelson's hypercontractivity
+inequality $\|\sum_{k\ge0}F_k\|_p^2\le
+\sum_{k\ge0}(p-1)^k\|F_k\|_2^2$ for the homogeneous Gaussian
+chaoses $F_k$ follows by applying the $L^2$ to $L^p$ contraction
+of the Ornstein--Uhlenbeck semigroup at time $\frac12\log(p-1)$
+\cite[Theorem~5.8]{Janson}. Orthogonality of
+conditional expectation and the Wick power covariance $k!G(x,y)^k$ give
+\begin{equation}
+ \begin{aligned}
+ \|R_b-R_{b,T}\|_p^2
+ &\le \frac{1}{16b^4}\iint_{D^2}w_b(x)w_b(y)
+       \bigl[\cosh(aG(x,y))-\cosh(aG_T(x,y))\bigr]\,dx\,dy\\
+ &\le C_Dp^2\iint_{D^2}(G-G_T)G e^{aG}\,dx\,dy
+ \le C_Dp^2(1+T)e^{-T}.
+ \end{aligned}
+\end{equation}
+For the last bound, at separation $r=|x-y|$ one has
+\begin{equation}
+ G-G_T\le\tfrac12\int_0^{e^{-2T}}e^{-r^2/(4t)}\,dt/t.
+\end{equation}
+The log bound on $G$ gives
+$G e^{aG}\le C_D(1+|\log r|)(1+r^{-1})$. Integration in polar
+coordinates, with $r=\sqrt t\,u$, gives the displayed estimate.
+For $x\ge4K_D$, take $T=x/(4K_D)$, so $R_{b,T}\ge-x/2$.
+Markov's inequality yields
+\begin{equation}
+ \mathbb P(R_b<-x)\le C_{D,p}e^{-px/(8K_D)}
+ \qquad\bigl(4b^2(p-1)\le1\bigr).
+\end{equation}
+For any $s>0$ choose $p>8K_Ds$. This bounds
+$\mathbb E[e^{-sR_b}]$ uniformly for all sufficiently small $b$.
+It follows from $R_b\to R_0$ in probability that $e^{-\mu R_b}$
+converges to $e^{-\mu R_0}$ in each fixed $L^p$, and the normalizing
+constants converge to a finite positive limit. In the Dirichlet
+eigenbasis the tilt by $\exp[-(\mu/2)\int_D:\!\varphi^2\!:]$
+replaces each Gaussian variance $\lambda_j^{-1}$ of a mode of $A_D$
+by $(\lambda_j+\mu)^{-1}$. The term containing $d$ cancels upon
+normalizing, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{masscont-thm}]
+\emph{Convergence in bounded domains.}
+Write $S_{b,D}(f,g)$ for the two-point function of the two smeared
+fields. We first specify the reference laws at both endpoints. In
+disks or squares $D$, the subcritical lattice Dirichlet measure
+at coupling $\mu_b$ converges to
+the continuum free field tilted by
+\begin{equation}\label{masscont-weight}
+ W_b=\exp\left[-\frac{u}{4(1-b)}
+   \left(\mathcal M^D_{2b,+}(D)+\mathcal M^D_{2b,-}(D)\right)\right].
+\end{equation}
+Here $\mathcal M^D_{\gamma,\pm}$ is the circle-average chaos with
+counterterm $\eta^{\gamma^2/2}$ at radius $\eta$. Indeed, the lattice
+diagonal Green function differs from its circle-average counterpart
+by $c_{\rm lat}+o(1)$ on compact sets. Convergence of one signed
+Wick-ordered lattice measure is
+the square-lattice case of \cite[Theorem~5.12 and Appendix~B]{RV}. The first moment of its translation-invariant
+normalization on a boundary strip of width $\delta$ is $O_D(\delta+\eps)$,
+by the diagonal Green-function upper bound. For joint convergence with
+the free field, Gaussian translation by the weight
+$e^{(\varphi,h)-\Var((\varphi,h))/2}$ multiplies the one-sign measure
+by $e^{\pm 2bG_Dh}$ in the limit, for every smooth compactly supported
+$h$. The discrete Green potentials converge uniformly on compact sets
+and are uniformly bounded. These identities determine the joint law.
+Each limiting chaos is measurable in the limiting field, so the two
+signs also converge jointly with that field.
+
+By \cite[Theorem~1.1 and Section~4]{APS}, $\mathcal M^D_{2b,\pm}(D)/(1-b)\to
+4M'_\pm(D)$ in probability under the same Dirichlet free law. The
+weights in \eqref{masscont-weight} are bounded by one and their
+expectations tend to a strictly positive limit. Thus the normalized
+finite-domain laws converge in total variation, and Gaussian
+integrability under the free field gives
+\begin{equation}\label{masscont-localcrit}
+ \lim_{b\uparrow1}S_{b,D}(f,g)=S_{*,D}(f,g).
+\end{equation}
+At $b\downarrow0$ with fixed $\mu$, Lemma~\ref{weak-dirichlet-tv}
+gives convergence to the Dirichlet Gaussian with covariance
+$(-\Delta_D/(2\pi)+\mu)^{-1}$. For a fixed $b_0\in(0,1)$ the two
+signed chaoses depend continuously in probability on $b$ at $b_0$
+when tested on smooth functions of compact support
+\cite[Theorem~6.1]{JSW}. Indeed the regular part of $G_D$ is smooth
+in the interior, and the factor $r_D^{2b^2}$ converting Wick ordering
+to the circle-average counterterm varies smoothly there.
+The expected mass of the boundary strip is $O_D(\delta)$ uniformly
+near $b_0$, since $r_D^{2b^2}$ is bounded. Thus the total masses
+converge in probability. The bounded Gibbs weights then yield the
+same convergence of the two-point functions at $b_0$.
+
+\emph{The infinite-volume reference states.}
+The critical reference state has a strictly positive physical mass by
+\cite[Corollary~1.2]{Sus} and Dirichlet comparison. To match it to
+the stipulated derivative normalization, use the canonical inner
+lattice approximations of \cite[(2.1)]{BGL}. By
+\cite[Theorem~2.3]{BGL} the measures with masses
+$\sqrt{\log(1/\eps)}\,\eps^4\sum_x e^{\pm2\varphi_x}$ converge jointly
+with the field to $\sqrt{2/\pi}\,e^{2c_{\rm lat}}M'_\pm(D)$.
+Indeed integration of (2.9) there in its height coordinate gives
+$gc_\star Z^D$, where $g=2/\pi$, $c_\star=e^{2c_{\rm lat}}/(2\sqrt g)$,
+and in these conventions $Z^D=2M'_\pm$. Joint convergence of both
+signs follows from measurability in the limit field. Thus the critical
+lattice coupling is $8u\sqrt{\pi/2}e^{-2c_{\rm lat}}$. At each fixed
+parameter the Gaussian moment bounds and exponential two-point bound on the
+torus from \cite{Sus} transfer to Dirichlet domains by Griffiths
+comparison, since adding the missing edges preserves the on-site
+quadratic terms. As in \cite[Appendix~C]{ABBD}, the monotone moments,
+moment determinacy, and exhaustion give the canonical Euclidean
+invariant Osterwalder--Schrader states. Reflection positivity passes
+from lattice domains symmetric about the reflection plane.
+To see that the critical and subcritical masses are finite, take a nonzero
+nonnegative smooth spatial test. Its time-zero smear in a fixed disk
+has strictly positive variance since each finite-domain density is strictly
+positive under the free field. Smooth positive and negative time
+approximations to this smear converge in $L^2$ since the free logarithmic
+kernel is integrable on the spatial line and the density is bounded.
+For some pair of such approximations supported at strictly separated
+times the covariance is positive, hence also in the plane by domain
+monotonicity. The reconstructed Hamiltonian has a nonzero
+vacuum-orthogonal spectral subspace. This proves finiteness.
+The massive Gaussian reference has gap $\sqrt{2\pi\mu}$, by its
+Fourier covariance. In the rest of the proof write
+$b\to b_{\rm e}$ for either endpoint limit or for $b\to b_0\in(0,1)$
+at fixed $\mu$,
+$S_{{\rm e},D}$ for the limiting Dirichlet two-point function, and
+$m_{\rm e}$ for the physical gap of the corresponding plane state.
+
+\emph{A finite-volume criterion for the mass.}
+Let $B$ be the lattice disk of radius $R>20$ about zero inside a large
+torus, let $S_B$ be its zero-boundary two-point function extended by
+zero when an argument lies outside, let $S$ be the torus two-point
+function, and put $J=(2\pi)^{-1}$. For $x\in B$ and every torus
+site $y$, the continuous-spin Simon--Lieb inequality here reads
+\begin{equation}\label{masscont-SL}
+ S(x,y)\le S_B(x,y)+
+     J\sum_{\substack{z\in B,\ z'\notin B\\z\sim z'}}
+            S_B(x,z)S(z',y).
+\end{equation}
+In fact, conditionally on the exterior the interior field has source
+$h_z=J\sum_{z'\sim z,\ z'\notin B}\varphi_{z'}$. The difference
+$\langle\varphi_x\rangle_{B,h}-\sum_z S_B(x,z)h_z$ is decreasing
+in every $h_z$, since the mixed-field covariance is bounded by the
+zero-field covariance entrywise by the Ding--Song--Sun inequality
+\cite[Theorem~1.1 and (1.6)]{DSS}. Its hypotheses hold since the
+Dirichlet quadratic form is positive definite and ferromagnetic and
+the derivative of the even cosh potential is convex on the positive
+half-line. The difference is
+therefore decreasing in the exterior spins. Its covariance with
+$\varphi_y$ is nonpositive by FKG, also for $y\in B$. For such $y$,
+the conditional covariance of $\varphi_x,\varphi_y$ is at most
+$S_B(x,y)$ by the same inequality. For exterior $y$ the conditional
+covariance vanishes. The conditional covariance identity gives
+\eqref{masscont-SL}.
+
+Write $n_z$ for the number of neighbours of $z\in B$ outside $B$.
+Let $\chi$ be a smooth radial function with $0\le\chi\le1$, equal to
+zero up to radius $R-8$ and to one from radius $R-7$ on, translating a
+fixed smooth profile. Write $V_z(s)=\eps^2\mu_\eps\cosh(2bs)/(4b^2)$
+for the single-site term. Integration by parts and FKG give, for
+$z\ne x$,
+\begin{equation}\label{masscont-subharm}
+ J\eps^2\Delta_\eps^D S_B(x,z)=
+     \langle\varphi_x V'_z(\varphi_z)\rangle_B\ge0.
+\end{equation}
+In particular $\sum_{z\in B}\chi(z)(-\Delta_\eps^DS_B)(0,z)\le0$.
+On the other hand, $-\Delta_\eps^D\chi(z)=
+-\Delta_\eps\chi(z)+\eps^{-2}n_z$, because $\chi=1$ on the exterior
+neighbours. Summation by parts gives
+\begin{align}
+ \theta_{\eps,b}(R)
+   &:=J\sum_{z\in B}n_zS_B(0,z)
+      \le J\eps^2\sum_{z\in B}S_B(0,z)\Delta_\eps\chi(z)
+      \label{masscont-flux}\\
+   &\le C\eps^2\sum_{R-9<|z|<R-6} S_B(0,z).
+      \label{masscont-shell}
+\end{align}
+Here $\|\Delta_\eps\chi\|_\infty\le C$ uniformly in $R$ and
+$\eps<1/4$.
+
+For completeness, a nonnegative lattice subharmonic function $h$ on
+the disk of radius two satisfies
+\begin{equation}\label{masscont-mean}
+ h(0)\le C\eps^2\sum_{|w|<2}h(w).
+\end{equation}
+Stop the simple random walk on the boundary of each square of half-side
+$k$ lattice steps, $(2\eps)^{-1}\le k\le\eps^{-1}$. The exit
+probability of a single boundary site is at most $C/k$. Indeed,
+stopping on the line containing that side only increases the hit
+probability. The hitting distribution on that line has Fourier
+transform $e^{-k\operatorname{arcosh}(2-\cos t)}$ by the one-step
+recurrence. Fourier inversion gives the bound since
+$\operatorname{arcosh}(2-\cos t)\ge c|t|$ for $|t|\le\pi$.
+Averaging the resulting inequalities over $k$ gives
+\eqref{masscont-mean}, since the square boundaries are disjoint.
+
+Fix a radial nonnegative $f\in C_c^\infty(B_3)$, at least one on
+$B_2$, and write $f_z=f(\cdot-z)$. Cover the shell in
+\eqref{masscont-shell} by unit disks centred at $z_1,\ldots,z_N$ in
+that shell, with $N\le C(1+R)$. All translates are supported inside
+$B$. Applying \eqref{masscont-mean} in the source variable yields
+\begin{equation}\label{masscont-cap}
+ \theta_{\eps,b}(R)\le C\sum_{j=1}^N S_{b,B,\eps}(f,f_{z_j}).
+\end{equation}
+By Griffiths comparison the right-hand side is at most the analogous
+sum in the fixed surrounding square $(-R-1,R+1)^2$. Take the mesh
+to zero, then $b\to b_{\rm e}$, using the fixed-domain convergence
+above. By domain monotonicity each limiting two-point function is
+at most that of the reference plane state. By rotation invariance and
+reflection positivity a radial pair at separation $s>6$ is an OS
+matrix element of $e^{-(s-6)H}$ between two centred vectors of norm
+at most $\E_{\rm e}[(\varphi,f)^2]^{1/2}$. Consequently,
+\begin{equation}\label{masscont-test}
+ \limsup_{b\to b_{\rm e}}\limsup_{\eps\downarrow0}\theta_{\eps,b}(R)
+       \le C_{\rm e}(1+R)e^{-m_{\rm e}(R-15)} .
+\end{equation}
+Fix $0<a<m_{\rm e}$ and choose $R$ such that the last bound is strictly
+less than $e^{-a(R+1)}$. For every $b$ sufficiently close to $b_{\rm e}$ and then all
+sufficiently small $\eps$, the exit sum is at most
+$\theta=e^{-a(R+1)}$. Set $\chi_\Lambda=\eps^2\sum_yS(0,y)$. Summing
+\eqref{masscont-SL} over $y$ and using translation invariance gives
+\begin{equation}\label{masscont-end}
+ \chi_\Lambda\le
+ \frac{\eps^2\sum_{y\in B}S_B(0,y)}{1-\theta}
+ \le\frac{(R+\eps)^2}{4J(1-\theta)}=:C_R(\eps).
+\end{equation}
+Indeed Griffiths comparison with the free Dirichlet Green function
+bounds its numerator by $\eps^2\E_0\tau_B/(4J)$, where $\tau_B$ is
+the exit time in lattice steps. Stopping the martingale
+$|X_n|^2-n\eps^2$ gives $\eps^2\E_0\tau_B\le(R+\eps)^2$. Positivity
+and translation invariance now give
+$\E[(\varphi,h)^2]\le\chi_\Lambda\|h\|_2^2$, which transfers to
+Dirichlet domains for nonnegative $h$. At torus separation exceeding
+three, \eqref{masscont-subharm} and \eqref{masscont-mean} in one
+variable bound the pointwise two-point function by $C\chi_\Lambda$.
+
+Each exit step moves the source by at most
+$R+\eps$. For points at torus distance $d>R+10$, iterate
+$\lfloor(d-R-10)/(R+1)\rfloor$ times. The sites at the end remain
+separated by more than six, so the uniform torus bound gives
+$S(x,y)\le C_R e^{-ad}$. Dirichlet comparison, smearing, and the
+continuum and infinite-volume limits give the same rate in the
+canonical state.
+
+The FKG argument of \cite[Appendix~C]{ABBD} gives the same rate for
+the full Hamiltonian gap. Explicitly, for a real Lipschitz cylinder
+$F=F(U_1,\ldots,U_k)$ of nonnegatively smeared fields write
+$F_0=\sum_i\|\partial_iF\|_\infty U_i$. The functions $F_0\pm F$ are
+increasing. Applied twice to these and to $G_0\pm G$, FKG gives
+$|\Cov(F,G)|\le\Cov(F_0,G_0)$. These positive-time cylinders span a
+dense OS subspace (signed tests are differences of smooth nonnegative
+tests). The spectral theorem now gives
+$\liminf_{b\to b_{\rm e}}m_{\rm phys}\ge m_{\rm e}$.
+
+For the reverse inequality choose a sequence with masses tending to
+$L=\limsup_{b\to b_{\rm e}}m_{\rm phys}$ in $[0,\infty]$. At
+each fixed separation $|z|>6$, use finite-domain convergence and domain
+monotonicity, first in a fixed disk and then in its exhaustion. The
+subcritical OS bound for the same radial smear has prefactor bounded
+uniformly by \eqref{masscont-end}. Thus
+\begin{equation}\label{masscont-reverse}
+ S_{\rm e}^\infty(f,f_z)\le\liminf_n S_{b_n}^\infty(f,f_z)
+       \le C_R\|f\|_2^2e^{-L(|z|-6)}.
+\end{equation}
+Any fixed nonnegative compactly supported smear is bounded by a
+finite sum of translates of $f$. Positivity of the two-point kernel
+and the same FKG and spectral argument give $m_{\rm e}\ge L$, including
+if $L=\infty$. This proves continuity on $(0,1)$ and the limits \eqref{masscont-weak}
+and \eqref{masscont-tuned}.
+
+Finally the circle-average scaling law gives
+$m_{\rm phys}(b,\mu)=\mu^{1/(2+2b^2)}m_{\rm phys}(b,1)$ as in
+\cite[Corollary~2.3]{ABBD}, and $m_*(u)=u^{1/4}m_*(1)$ by the
+same dilation of derivative chaos. Substituting $\mu_b$ in the first
+identity proves \eqref{masscont-fixed}, since
+$(1-b)^{1/(2+2b^2)-1/4}\to1$.
+\end{proof}
+
+Formula \eqref{subcritical} gives the value in \eqref{masscont-weak}
+and the exponent in \eqref{masscont-fixed}. Matching the leading
+coefficient at $b=1$ is equivalent to proving
+\begin{equation}\label{flzz-critical-amplitude}
+ m_*(1)=\frac{16\sqrt\pi}{\Gamma(1/4)^2}
+               \left(\frac\pi2\right)^{1/4}.
+\end{equation}
+For $0<b<1$ the remaining unknown in \eqref{subcritical} is
+$m_{\rm phys}(b,1)$. Teschner obtains this gamma-function expression by
+matching two finite-volume quantization conditions
+\cite[(5.33)]{Teschner}. To apply that calculation to the Euclidean
+measure one still needs to identify its physical gap with the scattering
+mass appearing in those conditions at the specified bare coupling.
+
+\paragraph{The explicit law at $b=2$.}
+Put $m_2=m_{\rm phys}(2,32)$ in the canonical Dirichlet plane state,
+so that the coefficient $\kappa$ in \eqref{sums} is one.
+Let $v_2=\lim_{N\to\infty}\operatorname{median}(V_{2,N})$ and
+$z=\Phi^{-1}(3/4)$. Equation~\eqref{median-q2} gives
+$Q_2=4z/(\pi v_2)$. Substituting this into \eqref{stable-constant}
+and using $m_2^4=k_2m_*(1)^4$ from \eqref{frozen-mass} yields
+\begin{equation}\label{b2-mass-median}
+ v_2m_2^4=\frac{2e^{2c_{\rm lat}}z}{\sqrt\pi}\,m_*(1)^4 .
+\end{equation}
+Thus \eqref{flzz-critical-amplitude} is equivalent to the spectral identity
+\begin{equation}\label{b2-mass-target}
+ v_2m_2^4=
+ \frac{2^{16}\pi^{5/2}e^{2c_{\rm lat}}z}{\Gamma(1/4)^8}.
+\end{equation}
+Conditionally on the free field, \eqref{signed-laplace} represents
+the two limiting totals as $(k_2 M'_\pm(D))^2 U_\pm$, with independent
+copies $U_\pm$ of $U=1/(2Z^2)$ for a standard normal $Z$. In the ratio
+\eqref{free-ratio} the factor $M'_+(D)$ cancels. In the Gibbs weight,
+integrating the two copies using $\E e^{-tU}=e^{-\sqrt t}$ leaves
+$\exp[-k_2(M'_+(D)+M'_-(D))]$. The quarter moment
+$\E U^{1/4}=\Gamma(1/4)/\sqrt{2\pi}$ likewise follows from a
+one-dimensional Gaussian integral. To establish \eqref{b2-mass-target}
+one still needs to relate the decay rate $m_2$ of the interacting
+two-point function under this Gibbs weight to the free-field median $v_2$.
+
+\section{Strong coupling in the physics literature}\label{strong-literature}
+
+\paragraph{A massive freezing regime.}
+Carpentier and Le Doussal considered both exponentials of the same
+log-correlated Gaussian field. Their equations (85)--(86) identify
+the Laplace transform of $Z[V]+Z[-V]$ with the Euclidean sinh--Gordon
+partition function, and they expected the theory to be massive on both
+sides of $b=1$ \cite[Section~V.A]{CLD}. The extremal normalization
+in \eqref{sums} has a direct precedent in their calculation. In our
+notation their prediction (136c) for either one-sign sum at $b>1$ is
+\begin{equation}\label{cld-centering}
+ \log\sum_{x} e^{2b\varphi_x}
+   =4b\log N-\tfrac32 b\log\log N+O_{\mathbb P}(1),
+ \qquad N=1/\eps
+\end{equation}
+on a unit square. Its centering is precisely $2bm_\eps$. For the
+square-lattice Dirichlet field this follows from \cite[Theorem~2.6]{BL}.
+In their renormalization group calculation $z$ is a small bare fugacity
+at fixed microscopic cutoff. Their erratum gives the strong-coupling
+bulk free-energy exponent $1/(2b)$ and corrects equations (96c) and
+(120) \cite{CLDerr}. Their relation between the free-energy density and
+the inverse correlation area, equation (113), then predicts the power
+$1/(4b)$ for the inverse correlation length, up to logarithmic
+corrections in $z$. This anticipates the power in \eqref{massformula}.
+Its square-lattice amplitude involves the additional constant $Q_b$.
+
+Afferrante simulated the nearest-neighbour square-lattice cosh
+action at six couplings from $b=1.2$ to $b=3$. Fits of the mass in
+lattice units to a power of the bare coupling departed from the
+continued exponent $1/(2+2b^2)$
+\cite[Appendix~C.5.1, Figures~C.2--C.3]{Afferrante}.
+At fixed physical coupling the reciprocal of the one-sign growth in
+\eqref{cld-centering} gives $z\propto\eps^{4b}(\log(1/\eps))^{3b/2}$.
+Thus, if $m_{\rm lat}/\eps$ tends to a finite positive physical mass,
+eliminating $\eps$ gives a factor $(\log(1/z))^{-3/8}$ multiplying
+$z^{1/(4b)}$. This logarithm matters when interpreting a pure power fit.
+
+\paragraph{The two massless proposals.}
+Konik, L\'ajer and Mussardo use a vertex normal-ordered relative to a
+Gaussian field. Keeping their dimensionful $\mu_{\rm ShG}$ fixed gives
+a coefficient of the bare cosh density proportional to $\eps^{2b^2}$
+\cite[(2.17)--(2.18)]{KLM}. They use a vanishing form factor in a
+subcritical basis to argue that the strong-coupling Hamiltonian reduces
+to a free massless boson \cite[Section~8.4]{KLM}. The distinction
+between that prescription and \eqref{sums} can be seen directly. With
+$g_\eps$ denoting the bare coupling constant per signed lattice
+exponential and $\kappa=\mu/(8b^2)$, one has
+\begin{equation}\label{two-strong-normalizations}
+ g_\eps^{\rm Wick}=\kappa\eps^{2+2b^2},\qquad
+ g_\eps^{\rm ext}=\kappa\eps^{4b}T_\eps^{3b/2},\qquad
+ \frac{g_\eps^{\rm Wick}}{g_\eps^{\rm ext}}
+     =\eps^{2(b-1)^2}T_\eps^{-3b/2}\longrightarrow0 .
+\end{equation}
+On each fixed Dirichlet square $V^{\rm ext}$ is tight under the free
+field by the one-sign extremal theorem and a union bound. Hence
+$V^{\rm Wick}\to0$ in probability. Its Gibbs weight, bounded by one,
+tends to one in $L^1$, so the lattice Gibbs law approaches the free
+lattice law in total variation. Subsequent exhaustion gives the
+whole-plane massless free field modulo constants. On a test $f$ of
+nonzero integral its free Dirichlet variance grows as
+$(\int f)^2\log R+O_f(1)$ in a disk of radius $R$.
+For the extremal coupling every full-plane limit in
+\cite[Corollary~1.2 and Theorem~1.3]{Sus} is massive and non-Gaussian.
+
+Bernard and LeClair instead propose a massless flow between two
+different conformal field theories. They introduce a background charge
+at infinity $Q_\infty=b+b^{-1}-2$ and assign scaling dimensions $4b$
+and $4(b^2-b+1)$ to the positive and negative couplings, respectively
+\cite[arXiv equations (17)--(20) and Section~IV.D]{BeLe}.
+Their effective coupling dimension $4b$ agrees with the power of
+$\eps$ in $g_\eps^{\rm ext}$. In the square-lattice measure field
+reflection exchanges the two vertices exactly at each cutoff, and
+their bare couplings have the same normalization. The positive gap
+$m_{\rm phys}\ge c_b\mu^{1/(4b)}$ rules out the proposed massless
+infrared flow for this measure at every $\mu>0$. Identifying a
+separately prescribed background-charge theory would require specifying
+its boundary condition and its ultraviolet limit. The corresponding
+masslessness question for a hierarchical model with a supercritical
+chaos counterterm is posed in \cite[Appendix~B, Question~4]{ABHZ}.
+
+\begin{corollary}[Positive scalar couplings]\label{scalar-couplings}
+Fix $b>1$. On tori with $\eps_n\downarrow0$ and $L_n\to\infty$,
+allow an arbitrary positive coefficient $\mu_{\eps_n}$ in the
+common cosh potential. Every subsequential limit of the full field
+other than the point mass at zero is a limit at a fixed positive
+extremal coupling. In particular it is non-Gaussian and has positive
+physical mass.
+\end{corollary}
+\begin{proof}
+Put $p=3b/2$, $T_n=\log(1/\eps_n)$ and
+$\lambda_n=\mu_{\eps_n}/(\eps_n^{4b-2}T_n^p)$, and consider a
+convergent subsequence. If $\lambda_n\to0$ on a further subsequence,
+the interaction tends to zero in probability under the free field
+on each fixed Dirichlet square, by the same tightness argument as
+in \eqref{two-strong-normalizations}. The corresponding densities
+are uniformly bounded and tend to one in $L^1$.
+Choose $f\ge0$ smooth and compactly supported, with $\int f=1$.
+By Griffiths comparison, the torus variance of $(\varphi,f)$ has
+liminf at least its free Dirichlet variance on every square containing
+the support. This grows as $\log R+O_f(1)$ with the side $R$.
+On the other hand, tight symmetric log-concave real random variables
+have uniformly bounded variance. Indeed their upper tails are
+log-concave, so a common bound $\mathbb P(X\ge K)\le1/4$ gives
+$\mathbb P(X\ge kK)\le 2^{-k-1}$. The torus marginals are log-concave
+by convexity of the action. This excludes the subsequence.
+
+If $\lambda_n\to\infty$, compare with any fixed coupling $A>0$.
+Griffiths comparison decreases the susceptibility at every scale as
+the coefficient of the cosh increases. The proof of
+\cite[Corollary~1.2]{Sus} therefore gives the same Poincar\'e
+bound as at coupling $A$. For every real test $f$, eventually
+\begin{equation}
+ \Var((\varphi,f))\le C_b A^{-1/(2b)}\|f\|_{L^2(\Lambda_{\eps_n})}^2 .
+\end{equation}
+Sending $A\to\infty$ forces the zero field. For a nonzero limit
+we may consequently pass to $\lambda_n\to\lambda\in(0,\infty)$.
+Choose $s_n\to1$ to satisfy
+\begin{equation}\label{coupling-dilation}
+ \lambda=\lambda_n s_n^{4b}
+                 \left(\frac{T_n}{T_n+\log s_n}\right)^p .
+\end{equation}
+The right side is strictly increasing near one for all large $n$
+and converges there uniformly to $\lambda s^{4b}$ as a function
+of $s$. In coordinates $x=s_n y$ the same lattice law has exactly
+the fixed coupling $\lambda$, mesh $\eps_n/s_n$ and side $L_n/s_n$.
+Its test function is $s_n^2 f(s_n\,\cdot)$, which can be replaced
+by $f$ in the limit by the fixed-coupling Poincar\'e bound.
+The claim follows from \cite[Corollary~1.2 and Theorem~1.3]{Sus}.
+\end{proof}
+
+\paragraph{Scattering and local observables.}
+Niedermaier already distinguished conjectured triviality of a
+Wick-ordered functional integral from duality of the massive scattering
+theory \cite[Section~2]{Niedermaier}. With rapidity difference
+$\theta$, the proposed two-particle amplitude is
+\begin{equation}\label{scattering-duality}
+ S_b(\theta)=\frac{\sinh\theta-i\sin(\pi B)}
+                   {\sinh\theta+i\sin(\pi B)},\qquad
+ B=\frac{b^2}{1+b^2},\qquad S_b(\theta)=S_{1/b}(\theta).
+\end{equation}
+Indeed $b\mapsto1/b$ takes $B$ to $1-B$
+\cite[Section~2.2.5]{KLM}. The amplitude is stated at a given
+particle mass. For the canonical Dirichlet states,
+Theorem~\ref{signed-freezing} has a further consequence at matched
+physical mass. Since $m_*(u)=u^{1/4}m_*(1)$, fixing the mass fixes
+$u$. The plane field law is then identical for all $b>1$.
+The scattering amplitude in a given particle channel, if it exists,
+must likewise be independent of $b$. At fixed real $\theta\ne0$ the
+expression \eqref{scattering-duality} is injective in $\sin(\pi B)$,
+which decreases strictly for $b>1$. Thus this family of amplitudes cannot
+describe these lattice limits for more than one $b>1$. Computing
+the scattering data of the critical field would determine whether
+even one such coincidence occurs.
+
+Bytsko and Teschner obtain self-dual Baxter
+$Q$-operators for an integrable lattice regularization
+\cite[Section~4.3]{BT}. Lechner constructs a massive local quantum
+field theory from such a prescribed scattering function
+\cite{Lechner}. Fitzpatrick, Katz and Xin test the duality by
+lightcone conformal truncation. With the particle mass set to one,
+they find agreement of stress-tensor spectral moments at $b=1/2$ and
+$b=2$ \cite[Section~3.4, Table~2]{FKX}. Those data concern observables
+at matched mass. Identifying the ultraviolet coupling and the local
+field with those of the Euclidean lattice action requires a further
+argument.
+
+Even matching dimensions depends on the choice in
+\eqref{two-strong-normalizations}. If a duality matches masses by a
+change of coupling $\lambda=\lambda(\mu)$ with no additional length
+scale, then dimensions $4b$ at $b$ and $2+2/b^2$ at $1/b$ require
+$\lambda=C_b\mu^{(2+2/b^2)/(4b)}$. Using the continued Wick dimension
+$2+2b^2$ on the strong side would instead give $\lambda=C_b\mu^{1/b^2}$.
+A one-point function tests a stronger assertion without prescribing
+any relation between the positive couplings.
+
+\begin{lemma}[A one-point test of $b\leftrightarrow1/b$]\label{dual-vertex}
+For $0<\beta<1$ and $\lambda>0$, denote by $G^{(\beta,\lambda)}_{\eps,D}$
+the one-point function with square-lattice coupling
+$\mu_\eps=\lambda\eps^{2\beta^2}$. If $x_\eps\to x\in D$ and
+$2|a|<\beta+\beta^{-1}$, then
+\begin{equation}\label{dual-vertex-positive}
+ \liminf_{\eps\downarrow0}G^{(\beta,\lambda)}_{\eps,D}(a;x_\eps)>0.
+\end{equation}
+The same lower bound holds under subsequent exhaustion by Dirichlet
+squares. Consequently for every $b>1$, every $1<|a|<(b+b^{-1})/2$,
+and any positive couplings at $b$ and $1/b$, the one-point function
+at $b$ tends to zero and the one at $1/b$ stays bounded away from
+zero in the iterated Dirichlet limit.
+\end{lemma}
+\begin{proof}
+By symmetry take $a\ge0$. Let $C_\eps$ be the free covariance kernel,
+$V$ the interaction at $(\beta,\lambda)$, and
+$V_a=V(\varphi+2aC_\eps(\cdot,x_\eps))$. Gaussian translation gives
+\begin{equation}\label{dual-vertex-shift}
+ G^{(\beta,\lambda)}_{\eps,D}(a;x_\eps)=
+    \exp\{2a^2(C_\eps(x_\eps,x_\eps)-\log(1/\eps))\}
+         \frac{\E_D e^{-V_a}}{\E_D e^{-V}} .
+\end{equation}
+The first factor tends to a strictly positive constant by the
+diagonal Green asymptotic \cite[Lemma~3.1]{BGL}. We bound a fractional
+moment of $V_a$ uniformly in $\eps$. On an interior ball about $x$,
+the potential-kernel representation gives
+\begin{equation}\label{dual-vertex-covariance}
+ C_\eps(y,z)=\log\frac1{|y-z|\vee\eps}+O_{D,x}(1).
+\end{equation}
+Indeed the lattice potential kernel at the exit site relative to $z$
+is $\log(1/\eps)+O_{D,x}(1)$, and one subtracts the kernel at
+$(y-z)/\eps$. On all of $D$ one has
+$0\le C_\eps(y,y)\le\log(1/\eps)+C_D$.
+
+Write $M_\eps(A)=\eps^2\sum_{y\in A}
+e^{2\beta\varphi_y-2\beta^2C_\eps(y,y)}$ and fix $0<p<1$.
+For a ball of radius $\eps\le r\le r_0$ about $x_\eps$, every
+covariance there is at least $t_r=\log(1/r)-C\ge0$ for a fixed
+sufficiently small $r_0$. Kahane's concave comparison with a common
+$N(0,t_r)$ variable yields
+\begin{equation}\label{dual-vertex-annulus}
+ \E_D[M_\eps(B_r)^p]\le
+   (\eps^2\#B_r)^p e^{-2\beta^2p(1-p)t_r}
+   \le C r^{(2+2\beta^2)p-2\beta^2p^2}.
+\end{equation}
+The positive exponential in $V_a$ adds the weight
+$e^{4a\beta C_\eps(y,x_\eps)}\le Cr^{-4a\beta}$ on
+$r/2\le |y-x_\eps|\le r$, with the same bound on the final ball
+of radius $r\in[\eps,2\eps)$. Passage from $M_\eps$ to the lattice
+normalization multiplies its summand by
+$\eps^{2\beta^2}e^{2\beta^2 C_\eps(y,y)}\le C_D$.
+Choose $p>0$ small enough that
+$\delta=p(2+2\beta^2-4a\beta-2\beta^2p)>0$.
+By \eqref{dual-vertex-annulus} the shifted $p$-moment on each dyadic
+annulus is at most $Cr^\delta$, a summable bound. Away from the ball
+the shift is bounded by the Green function estimate with pole $x_\eps$,
+and the negative exponential has shift factor at most one everywhere.
+Their first moments are uniformly bounded. Subadditivity of the
+$p$-th power now gives $\sup_\eps\E_D V_a^p<\infty$.
+There is a fixed $K$ with $\mathbb P_D(V_a\le K)\ge1/2$, and hence
+$\E_D e^{-V_a}\ge e^{-K}/2$. Since $\E_D e^{-V}\le1$,
+\eqref{dual-vertex-shift} proves \eqref{dual-vertex-positive}.
+
+At finite mesh, reflection symmetry replaces $e^{2a\varphi_{x_\eps}}$
+in its expectation by $\cosh(2a\varphi_{x_\eps})$. Its power series
+and Griffiths inequalities show that the expectation increases under
+Dirichlet domain enlargement, since this restores ferromagnetic edges.
+Thus any one fixed interior square gives the required lower bound
+along the exhaustion. For $\beta=1/b$, Theorem~\ref{vanishing}
+gives zero on the strong-coupling side in the indicated charge range.
+\end{proof}
+
+This discrepancy persists under finite positive vertex and coupling
+renormalizations. Formula \eqref{lz} itself obeys
+$G^{\rm LZ}_{b,m}(a)=G^{\rm LZ}_{1/b,m}(a)$ at fixed $m$.
+The gamma recurrence gives $P(1/q)=P(q)/q$, and the substitution
+$t\mapsto qt$ in the reciprocal-coupling integral changes its
+subtraction by $-2a^2\log q$. At $|a|>1$ the distinction concerns
+expectations with the prescribed ultraviolet insertion. For
+$1/a^2<p<1$ and bounded nonnegative $f$, subadditivity and the free
+diagonal bound give
+\begin{equation}\label{dual-vertex-nonui}
+ \E_D\left[\left(\eps^{2+2a^2}\sum_y f(y)e^{2a\varphi_y}\right)^p\right]
+     \le C_{D,f,p,a}\,\eps^{2(1-p)(a^2p-1)} .
+\end{equation}
+The finite-domain Gibbs densities are uniformly bounded in both
+regularizations, by Jensen's inequality for the subcritical
+interaction and the partition-function estimate in the proof of
+Theorem~\ref{vanishing} for the extremal one. Thus the smeared Wick
+measures converge to zero in probability in both models. A test of the
+finite-domain field laws themselves can also use a bounded observable.
+
+\begin{theorem}[A bounded observable on small Dirichlet squares]\label{bounded-dual}
+Let $b>1$, $\beta=1/b$, and fix positive couplings at $b$ and $\beta$.
+Let $D$ be the unit square. There is a real test $f\in C_c^\infty(D)$
+with $\int f=0$ such that, for $f_r(x)=r^{-2}f(x/r)$,
+$F_r=\cos((\varphi,f_r))$ and $g_f=\E_D F_1$ under the free field,
+\begin{align}
+ \big|\langle F_r\rangle^{\rm ext}_{b,rD}-g_f\big|
+ &\le C r^4\log(1/r),\label{bounded-dual-strong}\\
+ \langle F_r\rangle^{\rm Wick}_{\beta,rD}-g_f
+ &=c\,r^{2+2\beta^2}+o(r^{2+2\beta^2}),\qquad c>0,
+ \label{bounded-dual-weak}
+\end{align}
+as $r\downarrow0$, with the continuum limit already taken on each
+square. In particular the two zero-boundary field laws differ for
+all sufficiently small $r$.
+\end{theorem}
+\begin{proof}
+Rescale $rD$ to $D$. The free law is invariant under this change
+of coordinates. By Theorem~\ref{signed-freezing} the strong Gibbs
+weight becomes $W_r=\exp[-ur^4(M'_+(D)+M'_-(D))]$. For either sign
+$1-\E_D e^{-sM'_\pm(D)}=O_D(s\log(1/s))$ as $s\downarrow0$
+\cite[Corollary~2.7, applied to the entire square]{BLsym}.
+Splitting $1-W_r$ into its two one-sign bounds gives
+$\E_D(1-W_r)=O(r^4\log(1/r))$. Tilting by $W_r$ changes the
+expectation of any $|F|\le1$ by at most
+$2\E_D(1-W_r)/\E_D W_r$. This gives \eqref{bounded-dual-strong}.
+
+At $\beta$ write $Y$ for the sum of the two circle-average chaos
+masses on $D$. The corresponding Gibbs weight is $e^{-t_rY}$ with
+$t_r=\lambda e^{2\beta^2c_{\rm lat}}r^{2+2\beta^2}/(8\beta^2)$
+at square-lattice coupling $\lambda$. Its first-order effect on
+$\E_D F_1$ is $-t_r\Cov_D(F_1,Y)+o(t_r)$ by integrability of $Y$.
+Gaussian translation at the insertion point gives
+\begin{equation}\label{bounded-dual-coeff}
+ -\Cov_D(F_1,Y)=2g_f\int_D r_D(z)^{2\beta^2}
+       [1-\cos(2\beta(G_D f)(z))]\dd z .
+\end{equation}
+Choose a nonzero $h\in C_c^\infty(D)$ with $2\|h\|_\infty<\pi$ and
+put $f=-\Delta h/(2\pi)$. Then $\int f=0$, $G_D f=h$, and the
+integral is strictly positive. Since $2+2\beta^2<4$, the leading
+term in \eqref{bounded-dual-weak} exceeds the bound in
+\eqref{bounded-dual-strong} for small $r$.
+\end{proof}
+This test survives a fixed rescaling of physical length and a change
+of either positive coupling. It compares field differences with the
+same Dirichlet boundary condition.
+
+\begin{theorem}[A plane-field test of reciprocal duality]\label{plane-dual}
+Let $f\in C_c^\infty(\R^2)$ be nonnegative with $\int f\dd x=1$, and
+put $K_c(s)=\log\langle e^{s(\varphi,f)}\rangle$ in an infinite-volume
+limit at parameter $c$ with its nontrivial normalization and any fixed
+positive coupling. For the Dirichlet exhaustion and every subsequential
+periodic limit,
+\begin{equation}\label{plane-dual-source}
+ \lim_{s\to\infty}\frac{K_c(s)}{s\log s}
+   =\begin{cases}
+       (c+c^{-1})/2,&0<c<1,\\
+       1,&c\ge1.
+     \end{cases}
+\end{equation}
+In particular, for every $b>1$ the plane fields at $b$ and $1/b$
+have different laws, including when their physical masses agree.
+\end{theorem}
+\begin{proof}
+\emph{The block upper bound.}
+Write $d_c=2+2c^2$ for $c<1$ and $d_c=4c$ for $c\ge1$.
+For a lattice block $B$ approximating a fixed square of side $h$,
+let $\bar\varphi_B$ be its spatial average. Keep the leading coefficient
+in \cite[(5.1) and (5.6)]{Sus}. With $q=t/(2c)$ and a number of cells
+$n=j^2\asymp 1+q$, these estimates give, for $t\ge2c$,
+\begin{equation}\label{source-block}
+ \log\langle e^{t\bar\varphi_B}\rangle
+ \le \log\Gamma(q)+(d_c/2-1)q\log n+O_{c,\mu,h}(1+q+q^2/n)
+ \le \frac{d_c}{4c}\,t\log t+O_{c,\mu,h}(1+t).
+\end{equation}
+The mesh may depend on $t$ since we take the field limit at fixed $t$.
+The estimates are uniform in the corner of the block. The same upper
+bound holds with zero boundary conditions by Griffiths comparison.
+
+Cover the support of $f$ by finitely many grid squares $C_i$ of side
+$h$. For $\delta>0$, enclose each $C_i$ in a lattice block $B_i$ of
+the type in \eqref{source-block}, with side tending to $h+\delta$
+from below. Set $w_i=(h+\delta)^2\sup_{C_i}f$, $W=\sum_i w_i$.
+Then $\sum_i w_i\mathbf1_{B_i}/|B_i|$ dominates $f$ on the lattice.
+By field reflection, Griffiths nonnegativity of the even spin moments,
+and H\"older's inequality,
+\begin{equation}\label{source-tiling}
+ \langle e^{s(\varphi,f)}\rangle
+ \le \prod_{i:w_i>0}\langle e^{sW\bar\varphi_{B_i}}\rangle^{w_i/W}.
+\end{equation}
+Use \eqref{source-block} at $t=sW$ and pass to the field limit on the
+left. Dividing by $s\log s$ and then taking $s\to\infty$ bounds the
+limsup by $Wd_c/(4c)$. Sending first $\delta\downarrow0$ and then
+$h\downarrow0$ gives $W\to\int f\dd x=1$.
+
+\emph{The subcritical lower bound.}
+Fix $0<\beta<1$ and a Dirichlet square $D$ containing the support of
+$f$ in its interior. Write $P$ for its free field law, $G=A_D^{-1}$,
+and $V$ for the sum of the two subcritical chaos potentials, including
+their positive coupling. Put $a=(\beta+\beta^{-1})/2$, and choose
+$h_0\in C_c^\infty(D)$ with $0\le h_0\le1$ and $h_0=1$ on the support
+of $f$. For $s\ge2$ let $P_s$ be the Gaussian law with mean
+$h_s=a(\log s)h_0$ and covariance $G_s=(A_D+s)^{-1}$. These laws are
+equivalent to $P$. Indeed in the Dirichlet eigenbasis the ratios of
+the variances are $r_j=\lambda_j/(\lambda_j+s)$, where $\lambda_j$
+are the eigenvalues of $A_D$. The Gaussian relative entropy is
+\begin{equation}\label{source-entropy}
+ H(P_s\mid P)=\tfrac12(h_s,A_Dh_s)+
+    \tfrac12\sum_j[r_j-1-\log r_j]=O_D(s+(\log s)^2).
+\end{equation}
+The square eigenvalue count satisfies $\#\{j:\lambda_j\le t\}\le C_Dt$.
+For $\lambda_j\le s$ bound the summand by $\log(1+s/\lambda_j)$
+and sum by parts. For $\lambda_j>s$ the bound $C(s/\lambda_j)^2$
+is summable with total $O_D(s)$. The same eigenbasis justifies
+equivalence since $\sum_j(1-r_j)^2<\infty$ at each fixed $s$ and
+$h_s$ has finite Dirichlet energy.
+
+On the compact set $K=\operatorname{supp}h_0$, the continuous
+covariance difference on the diagonal satisfies uniformly
+\begin{equation}\label{source-diagonal}
+ (G-G_s)(x,x)=2\pi\int_0^\infty(1-e^{-2\pi st})p_D(t,x,x)\dd t
+     =\tfrac12\log s+O_{D,K}(1).
+\end{equation}
+Here $p_D$ is the heat kernel of $\Delta_D$. On $K$ its difference
+from $(4\pi t)^{-1}$ is $O_K(t^{-1}e^{-c_K/t})$ for $0<t\le1$,
+by the reflected heat kernel on the square. Under $P_s$ the expected
+chaos measure of either sign has density bounded above by
+$r_D(x)^{2\beta^2}
+\exp(\pm2\beta h_s(x)-2\beta^2(G-G_s)(x,x))$.
+This follows by taking the Gaussian exponential moment before removing
+the circle cutoff and applying Fatou's lemma to the total mass.
+Equivalently one can first exhaust $D$ by compact sets, where the diagonal
+asymptotics are uniform. The factor $r_D^{2\beta^2}$ is bounded on $D$.
+Off $K$ the shift vanishes and the covariance difference is nonnegative.
+Consequently
+\begin{equation}\label{source-cost}
+ \E_{P_s}V\le C_{D,\beta,\mu}(1+s^{2\beta a-\beta^2})=O_{D,\beta,\mu}(s).
+\end{equation}
+Jensen's inequality after changing measure from $P$ to $P_s$,
+together with $\E_P e^{-V}\le1$, now gives
+\begin{equation}\label{source-lower}
+ \log\langle e^{s(\varphi,f)}\rangle_D
+ \ge s(h_s,f)-\E_{P_s}V-H(P_s\mid P)
+ \ge a\,s\log s-O_{D,\beta,\mu,f}(s).
+\end{equation}
+
+\emph{The critical and supercritical lower bound.}
+By Theorem~\ref{signed-freezing}, at every $c\ge1$ the continuum
+Dirichlet law on $D$ has potential $V=u(M'_+(D)+M'_-(D))$ for some
+$u>0$. Use the same Gaussian trial law $P_s$, now with
+$h_s=a(\log s)h_0$ for fixed $0<a<1$. For the centred field of
+covariance $G_s$, let $M'_{D,s}$ denote the critical measure of either
+sign with the same circle-average counterterm. For $0<p<1$ we claim
+\begin{equation}\label{source-critical-moment}
+ \E[M'_{D,s}(D)^p]\le C_{D,p}\,s^{1-2p},\qquad s\ge2.
+\end{equation}
+Indeed cover $D$ by $O_D(s)$ squares of side $r=s^{-1/2}$.
+The whole-plane massive field with covariance $(A+s)^{-1}$ restricts
+to $D$ as the massive Dirichlet field plus an independent centred
+field $H$ smooth inside $D$, by the Gaussian domain Markov property.
+Conditionally on the Dirichlet field, the whole-plane critical measure
+in $D$ is $e^{\pm2H}M'_{D,s}$. On a compact set of positive mass,
+normalize $M'_{D,s}$ there to a probability $\rho$. Jensen's inequality
+gives $(\int e^{\pm2H}\dd\rho)^p\ge e^{\pm2p\int H\dd\rho}$,
+whose conditional expectation is at least one. Exhausting $D$ from
+within therefore bounds each cell's $p$-moment by its whole-plane
+counterpart. Dilation by $r$ changes the whole-plane massive field to
+the field with parameter one. The area and the circle-average
+counterterm each contribute $r^2$, so the mass of one cell has the
+law of $r^4 M'_{\R^2,1}([0,1]^2)$. Its unit-square $p$-moment is finite
+by \cite[Corollary~6 and Section~6.2]{DRSV}. Subadditivity over the
+cells gives \eqref{source-critical-moment}.
+
+Adding $h_s$ multiplies either chaos measure by at most $s^{2a}$.
+Choose $p<1$ close enough to one that $1-(3-2a)p<0$. Markov's
+inequality and \eqref{source-critical-moment} give
+\begin{equation}\label{source-critical-event}
+ P_s(V>s)\le C_{D,p,u}\,s^{1-(3-2a)p}=o(1).
+\end{equation}
+Also $\Var_{P_s}((\varphi,f))\le s^{-1}\|f\|_2^2$. Thus the event
+$E_s=\{V\le s,\ |(\varphi-h_s,f)|\le1\}$ has $P_s$-probability
+tending to one. The law $P_s(\,\cdot\mid E_s)$ has relative entropy
+with respect to $P$ bounded by $(H(P_s\mid P)+\log2)/P_s(E_s)$,
+by the entropy decomposition over $E_s$ and its complement. This is
+$O(s)$ by \eqref{source-entropy}. Under the conditioned law,
+$s(\varphi,f)-V\ge a s\log s-2s$. The same variational inequality
+as in \eqref{source-lower} bounds the Dirichlet liminf coefficient
+below by $a$. Letting $a\uparrow1$ gives the lower bound one.
+
+At fixed $s$, Griffiths comparison transfers the Dirichlet lower bounds
+in both regimes to the plane. The even moments for $f\ge0$ increase
+when the cut edges at $\partial D$ are restored, and the bound at $2s$
+gives uniform integrability at each field limit. This proves
+\eqref{plane-dual-source}. At $\beta=1/b$ the subcritical
+coefficient is $(b+b^{-1})/2>1$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{ABBD} O.~Abdelghani, R.~Bauerschmidt, T.~Bodineau and
+B.~Dagallier, \emph{Log-Sobolev inequality for the sinh-Gordon model},
+\href{https://arxiv.org/abs/2609.28091v2}{arXiv:2609.28091v2}.
+Conjecture~2.4 is quoted from the manuscript \nolinkurl{../lsicosh/lsicosh.tex}.
+\bibitem{ABHZ} O.~Abdelghani, R.~Bauerschmidt, M.~Hofstetter and
+O.~Zeitouni, \emph{Mass gap for the hierarchical sinh-Gordon model},
+\href{https://arxiv.org/abs/2609.17461}{arXiv:2609.17461}.
+\bibitem{Afferrante} V.~Afferrante, \emph{Gauge invariant spectra of
+theories with BEH effect}, PhD thesis, University of Graz, 2021,
+\href{https://static.uni-graz.at/fileadmin/_Persoenliche_Webseite/maas_axel/Dissertation_Afferrante_v2.pdf\#page=107}{Appendix~C}.
+\bibitem{APS} J.~Aru, E.~Powell and A.~Sep\'ulveda,
+\emph{Critical Liouville measure as a limit of subcritical measures},
+Electron. Commun. Probab. \textbf{24} (2019), paper no.~18.
+\href{https://arxiv.org/abs/1802.08433}{arXiv:1802.08433}.
+\bibitem{BeLe} D.~Bernard and A.~LeClair, \emph{The sinh-Gordon
+model beyond the self dual point and the freezing transition in
+disordered systems}, J. High Energy Phys. \textbf{05} (2022), 022.
+\href{https://arxiv.org/abs/2112.05490}{arXiv:2112.05490}.
+\bibitem{BGL} M.~Biskup, S.~Gufler and O.~Louidor,
+\emph{Near-maxima of the two-dimensional discrete Gaussian free field},
+\href{https://arxiv.org/abs/2010.13939}{arXiv:2010.13939}.
+\bibitem{BLsym} M.~Biskup and O.~Louidor, \emph{Conformal symmetries
+in the extremal process of two-dimensional discrete Gaussian free field},
+\href{https://arxiv.org/abs/1410.4676}{arXiv:1410.4676}.
+\bibitem{BL} M.~Biskup and O.~Louidor, \emph{Full extremal process,
+cluster law and freezing for the two-dimensional discrete Gaussian free
+field}, Adv. Math. \textbf{330} (2018), 589--687.
+\href{https://arxiv.org/abs/1606.00510}{arXiv:1606.00510}.
+\bibitem{BT} A.~G.~Bytsko and J.~Teschner, \emph{Quantization of
+models with non-compact quantum group symmetry: modular XXZ magnet
+and lattice sinh-Gordon model},
+\href{https://arxiv.org/abs/hep-th/0602093}{arXiv:hep-th/0602093}.
+\bibitem{CLD} D.~Carpentier and P.~Le Doussal, \emph{Glass transition
+of a particle in a random potential, front selection in nonlinear
+renormalization group, and entropic phenomena in Liouville and
+sinh-Gordon models}, Phys. Rev. E \textbf{63} (2001), 026110.
+\href{https://arxiv.org/abs/cond-mat/0003281}{arXiv:cond-mat/0003281}.
+\bibitem{CLDerr} D.~Carpentier and P.~Le Doussal,
+\href{https://doi.org/10.1103/PhysRevE.73.019910}{\emph{Erratum}},
+Phys. Rev. E \textbf{73} (2006), 019910.
+\bibitem{DRSV} B.~Duplantier, R.~Rhodes, S.~Sheffield and V.~Vargas,
+\emph{Renormalization of critical Gaussian multiplicative chaos and KPZ
+relation}, Comm. Math. Phys. \textbf{330} (2014), 283--330.
+\href{https://arxiv.org/abs/1212.0529}{arXiv:1212.0529}.
+\bibitem{DSS} O.~Abdelghani, R.~Bauerschmidt, T.~Bodineau and
+B.~Dagallier, \emph{The Ding--Song--Sun inequality for a class of even
+ferromagnets}, \href{https://arxiv.org/abs/2609.08980}{arXiv:2609.08980}.
+\bibitem{FLZZ} V.~Fateev, S.~Lukyanov, A.~Zamolodchikov and
+Al.~Zamolodchikov, \emph{Expectation values of local fields in
+Bullough--Dodd model and integrable perturbed conformal field theories},
+Nucl. Phys. B \textbf{516} (1998), 652--674.
+\href{https://arxiv.org/abs/hep-th/9709034}{arXiv:hep-th/9709034}.
+\bibitem{FKX} A.~L.~Fitzpatrick, E.~Katz and Y.~Xin, \emph{Toolkit
+for general 2d scalar potential in LCT},
+\href{https://arxiv.org/abs/2412.12255}{arXiv:2412.12255}.
+\bibitem{Janson} S.~Janson, \emph{Gaussian Hilbert Spaces}, Cambridge
+University Press, 1997.
+\bibitem{JSW} J.~Junnila, E.~Saksman and C.~Webb, \emph{Decompositions
+of log-correlated fields with applications}, Ann. Appl. Probab.
+\textbf{29} (2019), 3786--3820.
+\href{https://arxiv.org/abs/1808.06838}{arXiv:1808.06838}.
+\bibitem{KLM} R.~Konik, M.~L\'ajer and G.~Mussardo, \emph{Approaching
+the self-dual point of the sinh-Gordon model}, J. High Energy Phys.
+\textbf{01} (2021), 014.
+\href{https://arxiv.org/abs/2007.00154}{arXiv:2007.00154}.
+\bibitem{Lechner} G.~Lechner, \emph{Construction of quantum field
+theories with factorizing S-matrices}, Comm. Math. Phys. \textbf{277}
+(2008), 821--860.
+\href{https://arxiv.org/abs/math-ph/0601022}{arXiv:math-ph/0601022}.
+\bibitem{LZ} S.~Lukyanov and A.~Zamolodchikov, \emph{Exact expectation
+values of local fields in quantum sine-Gordon model}, Nucl. Phys. B
+\textbf{493} (1997), 571--587.
+\href{https://arxiv.org/abs/hep-th/9611238}{arXiv:hep-th/9611238}.
+\bibitem{Niedermaier} M.~Niedermaier, \emph{Parametric holomorphy?
+Triviality versus duality in sinh-Gordon},
+\href{https://arxiv.org/abs/hep-th/9909170}{arXiv:hep-th/9909170}.
+\bibitem{RV} R.~Rhodes and V.~Vargas, \emph{Gaussian multiplicative
+chaos and applications: a review}, Probab. Surv. \textbf{11} (2014),
+315--392. \href{https://arxiv.org/abs/1305.6221}{arXiv:1305.6221}.
+\bibitem{Sus} \emph{A susceptibility deficit for the two-dimensional
+sinh--Gordon field}, working note, \nolinkurl{shgcrit.tex}.
+\bibitem{Teschner} J.~Teschner, \emph{On the spectrum of the
+Sinh-Gordon model in finite volume}, Nucl. Phys. B \textbf{799}
+(2008), 403--429.
+\href{https://arxiv.org/abs/hep-th/0702214}{arXiv:hep-th/0702214}.
+\bibitem{Notes} \emph{The sinh-Gordon model at $b=1$: triviality, a
+renormalised non-trivial model, and the mass gap}, working notes,
+\nolinkurl{sgmass-slop.tex}.
+\end{thebibliography}
+\end{document}
