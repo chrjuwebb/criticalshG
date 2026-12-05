@@ -1,0 +1,1645 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The sinh-Gordon model at b=1: triviality, a renormalised non-trivial model, and the mass gap}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Y}{\mathsf Y}
+\newcommand{\Lr}{\mathsf L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\ABBD}{\textup{[ABBD]}}
+\newcommand{\M}{\textup{[M]}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Numerical observation}
+\numberwithin{equation}{section}
+\emergencystretch=3em
+
+\title{The sinh-Gordon model at $b=1$:\\ triviality, a renormalised non-trivial model,\\ and the mass gap}
+\author{Working notes}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the two-dimensional sinh-Gordon model in the normalisation of
+Abdelghani--Bauerschmidt--Bodineau--Dagallier \ABBD\ at the critical coupling $b=1$, where
+the associated Gaussian multiplicative chaos is critical, and for $b>1$.
+(1) With the Wick counterterm $\mu_\eps=\mu\eps^{2b^2}$ of \ABBD\ the continuum limit is
+trivial for every $b\ge1$: the interaction disappears, one is left with a free field, and the
+susceptibility of the massless model diverges.
+(2) At $b=1$ the further multiplicative renormalisation
+$\mu_\eps=\mu\,\eps^{2}(\log\frac1\eps)^{1/2}$ gives a non-Gaussian model. In finite volume it is the free
+field tilted by the critical chaos of $\pm\varphi$, and $\mu$ has dimension exactly $4$. In infinite
+volume we prove bounds uniform in the lattice spacing and the volume, for the field itself and
+not only for its gradient; all limit points are translation invariant, reflection positive and not
+Gaussian.
+(3) The renormalised model has a mass gap: the two-point function decays exponentially,
+uniformly in the cutoff and the volume, with rate at least $c\,\mu^{1/4}$, and the susceptibility
+is of order $\mu^{-1/2}$. The proof combines the Simon--Lieb inequality with a finite-volume
+estimate which uses the $1/u$ tail of critical chaos. No other multiplicative renormalisation of
+the coupling gives a non-trivial limit, so there is no massless non-free model in this family.
+A uniform log-Sobolev inequality follows from the criterion of \ABBD. The same proof gives
+exponential decay for all $b<1$.
+(4) The finite-volume criterion of the manuscript \M\ applies to the lattice sinh-Gordon model.
+Its hypothesis is verified numerically at $b=1$; the data agree with the self-dual-point values
+$m=3.05\,\mu^{1/4}$ and $\mathcal E=m^2/8$ within a few percent.
+(5) For $b>1$ the extremal normalisation should give back the $b=1$ model (freezing). We derive
+this from the Poisson structure of the extremal process and test it numerically.
+The status of every statement (proved here, conditional, numerical, conjectural) is stated
+explicitly.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and summary}
+
+\subsection{The model and the question}
+Following \ABBD, let $\Lambda=\Lambda_{\eps,L}=(\eps\Z/L\Z)^2$ be the discrete torus of mesh $\eps$ and
+side $L$, write $\int_\Lambda f\dd x=\eps^2\sum_{x\in\Lambda}f(x)$, $(f,g)=\int_\Lambda fg\dd x$, and let
+$\Delta_\eps$ be the lattice Laplacian. The sinh-Gordon measure of \ABBD\ is
+\begin{equation}\label{eq:model}
+ \nu(d\varphi)\ \propto\ \exp\Big[\frac1{4\pi}(\varphi,\Delta_\eps\varphi)
+   -\frac{\mu_\eps}{4b^2}\int_\Lambda\cosh(2b\varphi(x))\dd x\Big]\,d\varphi ,
+ \qquad \mu_\eps=\mu\,\eps^{2b^2}.
+\end{equation}
+The Gaussian part has covariance $-\log|x-y|$ at short distances, so $\eps^{2b^2}e^{\pm2b\varphi}$
+is a Gaussian multiplicative chaos (GMC) with parameter $\gamma=2b$. It is subcritical for $b<1$,
+has second moments for $b^2<1/2$, and is critical at $b=1$. \ABBD\ prove a log-Sobolev
+inequality, uniform in $\eps$ and $L$, for $b^2<1/2$, and hence the existence of infinite-volume
+measures with a mass of order $\mu^{1/(2+2b^2)}$. The companion paper \cite{ABHZ} treats a
+hierarchical model for all $b^2<1$. The conjectured value of the mass \cite{FLZZ,Zam06} is
+$F(b)\mu^{1/(2+2b^2)}$ with $F(b)$ vanishing like $(1-b)^{1/4}$ as $b\uparrow1$.
+
+The question addressed here is what happens at $b=1$: whether a non-trivial model exists
+there, possibly after a further renormalisation, and whether it is massless. We also discuss
+$b>1$.
+
+\subsection{Results and their status}
+``Proved'' means proved in these notes from published theorems on critical GMC, classical
+correlation inequalities and standard lattice potential theory; the inputs are listed in
+Section~\ref{sec:inputs}. The proofs are written at the level of detail of working notes and
+have not been refereed.
+
+\begin{enumerate}
+\item[(A)] \textbf{Triviality without further renormalisation} (Theorem~\ref{th:trivial}; proved).
+For every $b\ge1$ and with the counterterm $\mu_\eps=\mu\eps^{2b^2}$ of \eqref{eq:model}, the
+interaction vanishes as $\eps\to0$. With a mass, in finite or infinite volume, the measures
+converge to the massive free field. For the massless model the susceptibility diverges, and on
+a torus the field modulo constants converges to the free field while the zero mode escapes.
+
+\item[(B)] \textbf{The renormalised model in finite volume} (Theorem~\ref{th:finite}; proved).
+At $b=1$ replace the counterterm by
+\begin{equation}\label{eq:SH}
+  \mu_\eps=\mu\,\eps^{2}\,\big(\log\tfrac1\eps\big)^{1/2}.
+\end{equation}
+In finite volume the limit is the free field with density proportional to
+$\exp[-\mu'(M'_+(\Lambda)+M'_-(\Lambda))]$, where $M'_\pm$ are the critical chaos measures of
+$\pm\varphi$. This measure is equivalent to the free field and not Gaussian. The coupling $\mu'$ has
+dimension exactly $4$. The measure is also the limit of the subcritical models as $b\uparrow1$ with
+$\mu(1-b)$ fixed, and its partition function is not analytic in $\mu'$ at $0$.
+
+\item[(C)] \textbf{Infinite volume, uniform bounds} (Theorem~\ref{th:soft}; proved).
+For the lattice model with \eqref{eq:SH}, block averages of the field have variances bounded above
+and below uniformly in $\eps$, in $L$, and in an additional mass. Their exponential moments grow
+more slowly than any Gaussian. Hence the measures are tight as random fields, and every limit point is
+translation invariant, reflection positive and not Gaussian.
+
+\item[(D)] \textbf{Mass gap} (Theorem~\ref{th:gap}; proved). For the lattice model with
+\eqref{eq:SH}, uniformly in $\eps$, $L$ and an additional mass,
+\[
+  \la\varphi(x)\varphi(y)\ra\le C\,e^{-m_*|x-y|},\qquad m_*=c_*\,\mu^{1/4},\qquad
+  c\,\mu^{-1/2}\le\chi\le C\mu^{-1/2},
+\]
+with universal constants, the first bound for $|x-y|\ge10(8/\mu)^{1/4}$. All limit points cluster
+exponentially. The proof uses the
+Simon--Lieb inequality (Lemma~\ref{lem:SL}), an exact formula for the exit weight of a box
+(Lemma~\ref{lem:exit}), and an estimate (Lemma~\ref{lem:ht}) which exploits the heavy tail of
+critical chaos. It does not use \ABBD.
+
+\item[(E)] \textbf{Trichotomy} (Corollary~\ref{cor:tri}; proved). At $b=1$, a coupling smaller
+than \eqref{eq:SH} gives a free field, a coupling of that order gives the massive model, and a
+larger coupling gives the zero field. So within multiplicative renormalisations of the
+coupling there is no limit that is massless and not free.
+
+\item[(F)] \textbf{Log-Sobolev inequality and $b<1$} (Corollary~\ref{cor:lsi}: conditional on
+\ABBD; Theorem~\ref{th:sub}: proved). The susceptibility bound in (D) is the hypothesis of the
+Polchinski-flow criterion of \ABBD, which then gives a uniform log-Sobolev inequality with
+constant of order $\mu^{1/2}$. The proof of (D) also gives exponential decay, and the hypothesis
+of that criterion, for all $b<1$ with the Wick counterterm.
+
+\item[(G)] \textbf{Finite-volume criterion} (Proposition~\ref{pr:criterion}, from \M; numerical
+verification). The transfer matrices of the lattice sinh-Gordon model are positive and trace
+class, so the periodic gap criterion of \M\ applies: if
+$4\log Z(T)-\log Z(2T)<\log(5/4)$ on a square torus $T$ of side $M$ at all fine meshes, the mass
+is at least $1/(8M)$. A Monte Carlo evaluation at $\mu M^4=4$ gives $0.11$, stable in the mesh,
+against the threshold $0.223$. The data follow the finite-size formula of a single massive
+particle with $m\approx3.0\,\mu^{1/4}$ and bulk energy $\mathcal E\approx m^2/8$.
+
+\item[(H)] \textbf{$b>1$} (Theorem~\ref{th:trivial}: proved; Proposition~\ref{pr:freezing}:
+conditional; numerics). With the Wick counterterm the model is trivial. With the extremal
+normalisation $\mu_\eps=\mu\eps^{4b-2}(\log\frac1\eps)^{3b/2}$ the finite-volume limit should be
+the $b=1$ model with coupling proportional to $\mu^{1/b}$. This follows from the Poisson
+structure of the extremal process, under a joint convergence statement which is known in closely
+related forms. Numerics at $b=1.25,1.5,2$ agree, and disagree with a duality $b\to1/b$.
+
+\item[(I)] \textbf{Conjectures} (Section~\ref{sec:open}). The $b=1$ model should be the
+sinh-Gordon theory at its self-dual point, with
+$m=\frac{16\sqrt\pi}{\Gamma(1/4)^2}(\pi\mu'/2)^{1/4}=3.046\,\mu^{1/4}$ and bulk energy $m^2/8$.
+\end{enumerate}
+
+\subsection{Relation to expectations in the literature}
+One expectation is that the model at $b=1$ is massless but not conformal. The appendix of
+\cite{ABHZ} asks whether the model defined with critical or supercritical chaos normalisation is
+massless. Physics papers argue that the Lagrangian theory becomes massless at the self-dual
+point and beyond \cite{KLM,BL}; as I understand it, \cite{BL} proposes a massless flow between two
+conformal theories for $b>1$. The results here give a sharper picture for the lattice
+definition. With the counterterm of \ABBD\ the model
+at $b\ge1$ is indeed massless, because it is free, and in that case it is conformal (A). With the
+only normalisation that gives a non-trivial limit, the model is massive (D), (E). The mass
+vanishes like $\mu^{1/4}$ as $\mu\to0$, which is the lattice counterpart of the vanishing of
+$F(b)$ as $b\uparrow1$ at fixed $\mu$. A model that is massless and not free does not arise from a multiplicative renormalisation
+of the coupling; whether a different definition realises the proposal of \cite{BL} is not
+addressed here.
+The free energy of the massless sinh-Gordon model in finite volume is studied in \cite{BOW} by
+small deviations of chaos; the role played there by negative moments is played here by
+Proposition~\ref{pr:chaos}.
+
+\subsection{Inputs}\label{sec:inputs}
+The proofs use the following results, which are not reproved.
+\begin{itemize}
+\item Critical chaos for $\star$-scale invariant fields \cite{DRSV1,DRSV2}: convergence of the
+derivative martingale and the Seneta--Heyde normalisation; the tail of the total mass
+\cite{Won}. For Theorem~\ref{th:finite} also uniqueness for other regularisations \cite{JS,Pow}
+and the limit of subcritical measures \cite{APS}.
+\item Kahane's convexity inequality \cite{Kah,RV}.
+\item Griffiths inequalities in Ginibre's form \cite{Gin}, the FKG inequality \cite{Pitt},
+Newman's inequality \cite{New80}, the Brascamp--Lieb inequality \cite{BraLi}, and the
+random-walk representation \cite{BFS}.
+\item Standard asymptotics of lattice Green functions and harmonic measure \cite{LL}, collected
+in Lemma~\ref{lem:lattice} without detailed proofs.
+\item For Corollary~\ref{cor:lsi} only: the Polchinski-flow criterion of \ABBD\ and the
+Ding--Song--Sun inequality for sinh-Gordon measures \cite{ABBDdss,Ho}. I read these papers
+through extracted summaries and re-derived only the convexity step.
+\item For (G): the doubling argument of \M. For (H): the extremal process of the discrete free
+field \cite{BDG,BDZ,BL18,BGL} and the glassy phase of chaos \cite{MRV}.
+\end{itemize}
+The numerical statements are Monte Carlo results with statistical errors; they are not proofs.
+
+\section{Setting, normalisations and classical inequalities}\label{sec:setting}
+
+\subsection{Lattice measures}
+Let $A=-\frac1{2\pi}\Delta_\eps$, so that
+$\frac12(\varphi,A\varphi)=\frac1{4\pi}\sum_{x\sim y}(\varphi_x-\varphi_y)^2$, the sum running over
+nearest-neighbour bonds. For $t\in(0,\infty)$ let $C_t=(A+1/t)^{-1}$ and let $P_t$ be the centred
+Gaussian measure on $\R^\Lambda$ with covariance kernel $C_t(x,y)$ with respect to $dx$, so that
+$\int_\Lambda C_t(x,y)\dd y=t$. For a coupling $g>0$, $b>0$ and $S\subset\Lambda$ put
+\[
+  W_S(\varphi)=g\int_S\cosh(2b\varphi(x))\dd x ,\qquad
+  \nu_{t,S}(d\varphi)=\frac{e^{-W_S(\varphi)}}{\E_{P_t}[e^{-W_S}]}P_t(d\varphi),\qquad \nu_t=\nu_{t,\Lambda}.
+\]
+The massless measure $\nu=\nu_\infty$ has density proportional to
+$\exp[-\frac12(\varphi,A\varphi)-W_\Lambda(\varphi)]$ with respect to Lebesgue measure on
+$\R^\Lambda$; it is the measure \eqref{eq:model} when $g=\mu_\eps/(4b^2)$. Expectations are
+written $\la\cdot\ra_{t,S}$, $\la\cdot\ra_t$, $\la\cdot\ra$. The susceptibility is
+$\chi_t=\int_\Lambda\la\varphi(0)\varphi(x)\ra_t\dd x$. Zero boundary conditions on a subset
+$\Lambda'\subset\Lambda$ mean $\varphi=0$ outside $\Lambda'$.
+
+We write $T_\eps=\log(1/\eps)$ and consider three choices of the coupling:
+\begin{align}
+ \text{(W)}\quad& g_\eps=\frac{\mu}{4b^2}\,\eps^{2b^2} &&\text{Wick ordering, as in \ABBD, any }b; \label{eq:W}\\
+ \text{(SH)}\quad& g_\eps=\frac{\mu}{4}\,\eps^{2}\,T_\eps^{1/2} &&\text{Seneta--Heyde},\ b=1; \label{eq:SHg}\\
+ \text{(E)}\quad& g_\eps=\frac{\mu}{4b^2}\,\eps^{4b-2}\,T_\eps^{3b/2} &&\text{extremal},\ b>1. \label{eq:E}
+\end{align}
+For a set $B$ of lattice sites and $b=1$ we use the Seneta--Heyde normalised sums
+\begin{equation}\label{eq:Y}
+  \Y^\eps_\pm(B)=T_\eps^{1/2}\,\eps^2\!\int_B e^{\pm2\varphi(x)}\dd x
+        =T_\eps^{1/2}\,\eps^4\sum_{x\in B}e^{\pm2\varphi_x},
+\end{equation}
+so that under (SH) one has $W_B=\frac\mu8(\Y^\eps_+(B)+\Y^\eps_-(B))$.
+
+\paragraph{Scaling.} The Dirichlet form is scale invariant in two dimensions. Dilating lengths
+by $\ell$ maps $(\eps,L,t)$ to $(\eps/\ell,L/\ell,t/\ell^2)$ and leaves the field unchanged. For a
+block $B$ of side $\ell$, with $\eta=\eps/\ell$ and $B_1$ the unit block,
+\begin{equation}\label{eq:scaling}
+  \Y^\eps_\pm(B)\ \overset{d}{=}\ \ell^4\,\big(T_\eps/T_\eta\big)^{1/2}\ \Y^{\eta}_\pm(B_1),
+\end{equation}
+where the right-hand side refers to the rescaled field. The factor $(T_\eps/T_\eta)^{1/2}$ tends
+to $1$ as $\eps\to0$ at fixed $\ell$, so in the limit $\mu$ has dimension exactly $4$.
+
+\subsection{Correlation inequalities}
+The measures $\nu_{t,S}$ and their versions with zero boundary conditions are of the form
+$\exp(\sum_{x\ne y}J_{xy}\varphi_x\varphi_y)\prod_x\rho_x(d\varphi_x)$ with $J_{xy}\ge0$ and even
+single-site measures $\rho_x$. The following facts are used throughout.
+
+\begin{itemize}
+\item[\textbf{(GKS)}] \cite{Gin} For monomials $\varphi^A=\prod_x\varphi_x^{a_x}$ one has
+$\la\varphi^A\ra\ge0$ and $\la\varphi^A\varphi^B\ra\ge\la\varphi^A\ra\la\varphi^B\ra$.
+Consequently, for $f,f'\ge0$ and $s\in\R$, the quantities $\la\varphi(f)\varphi(f')\ra$ and
+$\la\cosh(s\varphi(f))\ra$ do not increase when the coupling $g$ is increased at any site, when
+the mass $1/t$ is increased, or when zero boundary conditions are imposed on a smaller set. In particular
+\begin{equation}\label{eq:gks}
+  0\le\la\varphi(x)\varphi(y)\ra_{t}\le\la\varphi(x)\varphi(y)\ra_{t,S}\le C_t(x,y)
+  \qquad(S\subset\Lambda).
+\end{equation}
+\item[\textbf{(FKG)}] \cite{Pitt} Under the measures above, and under Gaussian fields with
+non-negative covariances, non-decreasing functions of $\varphi$ are positively correlated.
+\item[\textbf{($|\varphi|$-FKG)}] The law of $(|\varphi_x|)_x$ satisfies the FKG lattice
+condition. Hence functions that are monotone in every $|\varphi_x|$ in the same direction are
+positively correlated, and the expectation of a function that is non-increasing in every
+$|\varphi_x|$ does not decrease when zero boundary conditions are imposed on a subset. For
+example
+$\E_{P_t}[e^{-W_S}e^{-W_{S'}}]\ge\E_{P_t}[e^{-W_S}]\,\E_{P_t}[e^{-W_{S'}}]$.
+
+\emph{Proof.} Write $\varphi_x=\sigma_xr_x$ with $r_x=|\varphi_x|$. Summing over the signs, the
+density of $r$ with respect to a product measure is the Ising partition function
+$Z_{\rm Is}(K)$ with couplings $K_{xy}=J_{xy}r_xr_y\ge0$. For $x\ne z$,
+\[
+ \partial_{r_x}\partial_{r_z}\log Z_{\rm Is}=J_{xz}\la\sigma_x\sigma_z\ra
+   +\sum_{y,w}J_{xy}J_{zw}r_yr_w\big(\la\sigma_x\sigma_y\sigma_z\sigma_w\ra
+      -\la\sigma_x\sigma_y\ra\la\sigma_z\sigma_w\ra\big)\ \ge0
+\]
+by the Griffiths inequalities for the Ising model. \qed
+\item[\textbf{(L)}] The single-site potentials $V(\varphi)=g\cosh(2b\varphi)+a\varphi^2$ are
+even with $V'$ convex on $[0,\infty)$, so the GHS inequality holds \cite{EMN}, and with it the
+Lebowitz inequality: at zero field the fourth Ursell function is non-positive.
+\item[\textbf{(BL)}] \cite{BraLi} If $\nu=e^{-U}P/Z$ with $P$ Gaussian with covariance $C$ and $U$
+convex, then $\Var_\nu(\varphi(f))\le(f,Cf)$ for every $f$.
+\item[\textbf{(CR)}] If $\nu\propto e^{-H}d\varphi$ with $H$ smooth, then for every $F$ and
+every vector $u$,
+$\Var_\nu(F)\ge(\E_\nu\nabla F,u)^2/(u,\E_\nu[\operatorname{Hess}H]u)$. This follows from
+$\Cov_\nu(F,\partial_uH)=\E_\nu\partial_uF$ and $\Var_\nu(\partial_uH)=\E_\nu\partial_u^2H$.
+\end{itemize}
+
+\subsection{The zero mode}
+Two elementary integrals are used repeatedly: for $a,a'>0$, $b>0$ and $s>0$,
+\begin{equation}\label{eq:zeromode}
+  \int_\R e^{-a e^{2bc}-a'e^{-2bc}}\dd c=\frac1b\,K_0\big(2\sqrt{aa'}\big),\qquad
+  \int_\R e^{sc-ae^{2bc}}\dd c=\frac1{2b}\,\Gamma\Big(\frac s{2b}\Big)\,a^{-s/(2b)},
+\end{equation}
+where $K_0$ is the modified Bessel function. On the massless torus write
+$\varphi=c+\psi$ with $c$ the mean of $\varphi$ and $\psi$ of mean zero. Let $P^\perp$ be the
+mean-zero Gaussian field with covariance $A^{-1}$ on mean-zero functions. Then for the
+measure with interaction in $S$,
+\begin{equation}\label{eq:zm}
+ \la F\ra_{\infty,S}=\frac{\E^\perp\big[\int_\R F(c+\psi)\,e^{-W_S(c+\psi)}\dd c\big]}
+                         {\E^\perp\big[\int_\R e^{-W_S(c+\psi)}\dd c\big]},\qquad
+ \int_\R e^{-W_S(c+\psi)}\dd c=\frac1b K_0\Big(g\Big(\int_Se^{2b\psi}\int_Se^{-2b\psi}\Big)^{1/2}\Big).
+\end{equation}
+The constant mode is confined only by the interaction, and any non-empty $S$ suffices.
+
+\section{Gaussian estimates for lattice critical chaos}\label{sec:gauss}
+
+All probabilistic input on the critical chaos is collected here. The point is that the estimates
+needed later concern concave or convex functionals of total masses, and these can be transferred
+from a convenient continuum field to the lattice fields by Kahane's inequality. No convergence
+theorem for lattice critical chaos is needed.
+
+\subsection{The reference field and the continuum input}
+Fix a rotation invariant, positive definite function $k\in C^1(\R^2)$ with $k(0)=1$ and support
+in the unit ball. Let $(Z_T(x))_{T\ge0,x\in\R^2}$ be the centred Gaussian field with
+\[
+  \E[Z_T(x)Z_{T'}(y)]=\int_0^{T\wedge T'}k\big(e^s(x-y)\big)\dd s .
+\]
+It has continuous paths, $\E Z_T(x)^2=T$, the increment $Z_T-Z_s$ is independent of
+$\mathcal F_s=\sigma(Z_u,u\le s)$, it has range $e^{-s}$, and
+$(Z_T-Z_s)(e^{-s}\,\cdot)\overset d=Z_{T-s}(\cdot)$. Moreover, with $c_k=\|\nabla k\|_\infty$,
+\begin{equation}\label{eq:Zcov}
+  \Big|\E[Z_T(x)Z_T(y)]-\log_+\frac1{|x-y|\vee e^{-T}}\Big|\le c_k\qquad\text{for all }x,y .
+\end{equation}
+Put $M_T(dx)=e^{2Z_T(x)-2T}dx$. This is the critical chaos at cutoff $T$ with the Wick
+normalisation; it tends to $0$.
+
+\begin{theorem}[\cite{DRSV1,DRSV2,Won}]\label{th:input}
+There is a random measure $M'$, almost surely positive on open sets, finite on bounded sets
+and without atoms, such that for every bounded open set $A$:
+\begin{itemize}
+\item[\textup{(C1)}] $T^{1/2}M_T(A)\to(2/\pi)^{1/2}M'(A)$ in probability as $T\to\infty$;
+\item[\textup{(C2)}] $u\,\P(M'(A)>u)\to c_A\in(0,\infty)$ as $u\to\infty$.
+\end{itemize}
+\end{theorem}
+Statement (C1) is the Seneta--Heyde renormalisation of \cite{DRSV2}, with $M'$ the limit of the
+derivative martingale of \cite{DRSV1}; (C2) is the tail asymptotics of \cite{Won}. Only the
+following consequence of (C2) is used: there are constants such that for $y\ge2$
+\begin{equation}\label{eq:tails}
+  c\log y-C\ \le\ \E\big[\min(M'(A),y)\big]=\int_0^y\P(M'(A)>u)\dd u\ \le\ C\log y+C .
+\end{equation}
+
+\begin{lemma}[Uniform lower tail]\label{lem:neg}
+For every open square $A$ there are $q_0>0$ and $N<\infty$ with
+$\E[(T^{1/2}M_T(A))^{-q_0}]\le N$ for all $T\ge1$.
+\end{lemma}
+\begin{proof}
+By scaling and the argument below it suffices to treat the unit square; write
+$p_T(\delta)=\P(T^{1/2}M_T([0,1]^2)\le\delta)$.
+By (C1) and $M'>0$ there is $\delta_0\in(0,1)$ with $p_T(\delta_0)\le1/4$ for all $T\ge T_1$, and by
+continuity and positivity of $M_T$ also for $T\in[1,T_1]$ after decreasing $\delta_0$.
+Fix $s=\log 8$ and sixteen squares $Q_i\subset[0,1]^2$ of side $e^{-s}$ at mutual distance at
+least $e^{-s}$. For $T\ge1+s$,
+\[
+  M_T([0,1]^2)\ \ge\ \sum_{i=1}^{16}e^{2\inf_{Q_i}Z_s-2s}\int_{Q_i}e^{2(Z_T-Z_s)-2(T-s)}\dd x
+  \ \ge\ e^{-2\|Z_s\|_\infty-4s}\sum_{i=1}^{16}M^{(i)},
+\]
+where the $M^{(i)}$ are independent of $\mathcal F_s$ and of each other, each distributed as
+$M_{T-s}([0,1]^2)$. Hence, for $\delta\in(0,1)$,
+\[
+  p_T(\delta)\le\P\big(e^{-2\|Z_s\|_\infty-4s}\le\delta^{1/2}\big)+p_{T-s}(\delta^{1/2})^{16}
+   \le\psi(\delta)+p_{T-s}(\delta^{1/2})^{16},
+\]
+with $\psi(\delta)\le Ce^{-c\log^2(1/\delta)}$ by Gaussian concentration of $\|Z_s\|_\infty$.
+For $T\in[1,1+s]$ the bound $p_T(\delta)\le\psi(\delta)$ holds directly, with other constants.
+Let $\delta_j=\delta_0^{2^j}$ and $a_j=\sup_{T\ge1}p_T(\delta_j)$. Then $a_0\le1/4$ and
+$a_{j+1}\le\psi(\delta_{j+1})+a_j^{16}$. An induction gives $a_j\le K\delta_j^{q}$ for suitable
+$K$ and small $q>0$: if $a_j\le K\delta_j^q$ then
+$a_j^{16}\le K^{16}\delta_{j+1}^{8q}\le\frac12K\delta_{j+1}^q$ once $K^{15}\delta_0^{14q}\le\frac12$,
+which holds for $K=\delta_0^{-q}/4$ and $q$ small, and $\psi(\delta)\le\frac12K\delta^q$ for
+$\delta\le\delta_0^2$ after decreasing $\delta_0$ and $q$. By monotonicity
+$p_T(\delta)\le K\delta^{q/2}$ for all $\delta\le\delta_0$, which gives the claim with any
+$q_0<q/2$. For a square of side $\rho<1$ use the first display once with $e^{-s}=\rho$.
+\end{proof}
+
+\subsection{Kahane's inequality and the transfer to the lattice}
+
+\begin{lemma}[Kahane \cite{Kah,RV}]\label{lem:kahane}
+Let $(X_i)_{i\in I}$ and $(X'_i)_{i\in I}$ be centred Gaussian vectors on a finite set $I$ with
+$\E X_iX_j\le\E X'_iX'_j$ for all $i,j$, and let $p_i\ge0$. Put
+$S=\sum_ip_ie^{X_i-\frac12\E X_i^2}$ and $S'$ likewise. Then $\E F(S)\ge\E F(S')$ for every concave
+$F$ of at most linear growth, and $\E F(S)\le\E F(S')$ for every convex $F\ge0$ which is
+non-increasing or of polynomial growth.
+\end{lemma}
+
+\begin{definition}\label{def:class}
+Let $Q$ be a square of side $1$, $\eta^{-1}\in\mathbb N$, $V=Q\cap\eta\Z^2$ and $T=\log(1/\eta)$.
+A centred Gaussian vector $(\varphi_x)_{x\in V}$ is of class $\mathcal G^+(c_0)$ if
+$\Cov(\varphi_x,\varphi_y)\le\log\frac1{|x-y|\vee\eta}+c_0$ for all $x,y\in V$ and
+$\Var(\varphi_x)\ge T-c_0$; it is of class $\mathcal G(c_0)$ if in addition
+$\Cov(\varphi_x,\varphi_y)\ge\log\frac1{|x-y|\vee\eta}-c_0$. For such a vector and $V'\subset V$,
+\[
+  \Y(V')=T^{1/2}\eta^4\sum_{x\in V'}e^{2\varphi_x},\qquad
+  M^\varphi(V')=\eta^2\sum_{x\in V'}e^{2\varphi_x-2\Var(\varphi_x)},
+\]
+so that $e^{-2c_0}T^{1/2}M^\varphi\le\Y\le e^{2c_0}T^{1/2}M^\varphi$.
+\end{definition}
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Let $\Lr=\exp(2c_*^{1/2}N-2c_*)$ with $N$ standard normal, independent of everything, and
+$c_*=c_0+c_k+\log 3$. Let $Q'\subset Q$ be a square which is a union of $\eta$-cells.
+\begin{itemize}
+\item[\textup{(i)}] If $\varphi\in\mathcal G^+(c_0)$, then $\E F(M^\varphi(Q'))\ge\E F(\Lr M_T(Q'))$ for $F$
+concave of linear growth, and $\E F(M^\varphi(Q'))\le\E F(\Lr M_T(Q'))$ for $F\ge0$ convex non-increasing.
+\item[\textup{(ii)}] If $\varphi\in\mathcal G(c_0)$, then $\E F(M_T(Q'))\ge\E F(\Lr M^\varphi(Q'))$ for $F$
+concave of linear growth.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Extend $\varphi$ to $Q'$ as a function constant on $\eta$-cells, $\tilde\varphi(y)=\varphi_{[y]}$.
+Since $\big||[y]-[y']|-|y-y'|\big|\le2\eta$, the quantities $|y-y'|\vee\eta$ and
+$|[y]-[y']|\vee\eta$ differ by a factor at most $3$, and with \eqref{eq:Zcov},
+\begin{align*}
+ \Cov(\tilde\varphi(y),\tilde\varphi(y'))&\le\E[Z_T(y)Z_T(y')]+c_*&&\text{in case (i)},\\
+ \E[Z_T(y)Z_T(y')]&\le\Cov(\tilde\varphi(y),\tilde\varphi(y'))+c_*&&\text{in case (ii)}.
+\end{align*}
+Apply Lemma~\ref{lem:kahane} on the points of a grid of mesh $\eta2^{-j}$ in $Q'$, with weights
+$p_i=\eta^24^{-j}$, to the vectors $2\tilde\varphi$ and $2(Z_T+c_*^{1/2}N)$ in case (i), and to
+$2Z_T$ and $2(\tilde\varphi+c_*^{1/2}N)$ in case (ii). The sum for $\tilde\varphi$ equals
+$M^\varphi(Q')$ for every $j$. The sum for $Z_T$ is a Riemann sum which converges to
+$M_T(Q')$ almost surely and in $L^1$ as $j\to\infty$, by continuity of $Z_T$. For unbounded
+convex $F$, apply the inequality to $F(\cdot+\delta)$ and let $\delta\downarrow0$.
+\end{proof}
+
+\begin{proposition}[Lattice critical chaos]\label{pr:chaos}
+Let $\varphi$ and $\Y$ be as in Definition~\ref{def:class}.
+\begin{itemize}
+\item[\textup{(a)}] If $\varphi\in\mathcal G(c_0)$, there are constants $c_1,C_1,c_2,C_2>0$
+depending only on $c_0$, and for every $y_1$ an $\eta_1>0$, such that for $\eta\le\eta_1$ and
+$2\le y\le y_1$,
+\begin{equation}\label{eq:truncmean}
+   c_1\log y-C_1\ \le\ \E\big[\min(\Y(V),y)\big]\ \le\ c_2\log y+C_2 .
+\end{equation}
+In particular $\P(\Y(V)>y)\le(c_2\log y+C_2)/y$ for such $y$, and the family $\Y(V)$ is tight.
+\item[\textup{(b)}] If $\varphi\in\mathcal G^+(c_0)$ and $Q''\subset Q$ is a square of side $\rho$,
+there are $q_0>0$ and $N_\rho<\infty$ depending only on $c_0,\rho$ with
+$\E[\Y(V\cap Q'')^{-q_0}]\le N_\rho$ for $\eta\le\eta_1(\rho)$.
+\item[\textup{(c)}] If $\varphi=\varphi^D+h$ with $\varphi^D$ and $h$ independent centred
+Gaussian vectors, and $\Y^D$ is defined from $\varphi^D$ with the same normalisation, then
+$\P(\Y^D(V')>y)\le2\,\P(\Y(V')>y)$ for all $y$ and $V'\subset V$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+(a) Let $p_*=\P(\Lr\ge\frac12)$. By Lemma~\ref{lem:transfer}(ii) with
+$F(u)=\min(T^{1/2}u,y')$,
+\[
+ \E\min(T^{1/2}M_T(Q),y')\ \ge\ \E\min(\Lr T^{1/2}M^\varphi,y')
+  \ \ge\ \tfrac12p_*\,\E\min(T^{1/2}M^\varphi,2y') .
+\]
+Hence $\E\min(\Y,y)\le e^{2c_0}\E\min(T^{1/2}M^\varphi,y)\le\frac{2e^{2c_0}}{p_*}\E\min(T^{1/2}M_T(Q),y)$.
+By (C1) the right-hand side converges to
+$\frac{2e^{2c_0}}{p_*}\E\min((2/\pi)^{1/2}M'(Q),y)$, uniformly for $y$ in compact sets, since both
+sides are non-decreasing and $1$-Lipschitz in $y$. The upper bound follows from \eqref{eq:tails}.
+For the lower bound use Lemma~\ref{lem:transfer}(i) with $F(u)=\min(e^{-2c_0}T^{1/2}u,y)$:
+\[
+ \E\min(\Y,y)\ \ge\ \E\min\big(e^{-2c_0}\Lr T^{1/2}M_T(Q),y\big)
+  \ \ge\ p_*\,\E\min\big(\tfrac12e^{-2c_0}T^{1/2}M_T(Q),y\big),
+\]
+and conclude again with (C1) and \eqref{eq:tails}.
+The tail bound is Markov's inequality applied to $\min(\Y,y)$.
+
+(b) By Lemma~\ref{lem:transfer}(i) with $F(u)=u^{-q_0}$ and Lemma~\ref{lem:neg},
+\[
+ \E[\Y(Q'')^{-q_0}]\le e^{2c_0q_0}\,\E[\Lr^{-q_0}]\,\E[(T^{1/2}M_T(Q''))^{-q_0}]\le N_\rho .
+\]
+
+(c) Write $\Y(V')=\sum_xw_xe^{2h_x}$ with $w_x=T^{1/2}\eta^4e^{2\varphi^D_x}$, so that
+$\sum_xw_x=\Y^D(V')$. By Jensen's inequality
+$\Y(V')\ge\Y^D(V')\exp(2\sum_xw_xh_x/\Y^D(V'))$. Conditionally on $\varphi^D$ the exponent is a
+centred Gaussian variable, so $\P(\Y(V')\ge\Y^D(V')\mid\varphi^D)\ge\frac12$.
+\end{proof}
+
+\subsection{Lattice fields to which the proposition applies}
+The following facts are standard consequences of the asymptotics of lattice Green functions and
+of harmonic measure \cite[Chapters 4 and 6]{LL}; constants are uniform in the mesh once it is
+small compared with the side of the squares involved.
+
+\begin{lemma}\label{lem:lattice}
+After rescaling the square in question to side $1$:
+\begin{itemize}
+\item[\textup{(a)}] The field with covariance $(A+\kappa)^{-1}$, $\kappa\in[\kappa_0,1]$, on a torus
+of side at least $4$, restricted to a unit block, has non-negative covariance and is of class
+$\mathcal G(c_0)$ with $c_0=c_0(\kappa_0)$.
+\item[\textup{(b)}] Let $\psi$ be the mean-zero massless field on a torus of side $L\ge4$,
+$B$ a unit block and $\bar\psi_B$ its average over $B$. The field
+$(\psi_x-\bar\psi_B)_{x\in B}$ is of class $\mathcal G(c_0)$, uniformly in $L$.
+\item[\textup{(c)}] The Dirichlet field on a unit square (massless, or with mass at most $1$) has
+non-negative covariance and is of class $\mathcal G^+(c_0)$ on that square. On any sub-square
+at distance at least $\rho>0$ from the boundary it is of class $\mathcal G(c_0(\rho))$, after
+rescaling the sub-square to unit side.
+\item[\textup{(d)}] Let $Q$ be a square of side $r$ in a torus or in a larger square, $x_0$ its
+centre, $h$ the discrete harmonic extension into $Q$ of the values of a massless free field on
+$\partial Q$, and $Q''$ the concentric square of side $\rho r$, $\rho\le\frac14$. Then
+$\Var(h(x)-h(x'))\le c\,|x-x'|^2/r^2$ for $x,x'\in Q''$. Consequently
+$\Var(h(x)-h(x_0))\le c\rho^2$ and $\E\sup_{Q''}|h-h(x_0)|\le c\rho$.
+\item[\textup{(e)}] Let a unit block $B$ be divided into $n$ congruent square cells $Q_i$ with
+centres $x_i$, let $\omega_i$ be the harmonic measure on $\partial Q_i$ seen from $x_i$,
+$f=\one_B$ and $f_n=\frac1n\sum_i\omega_i$. For the massless free field modulo constants,
+$\Var(\varphi(f)-\varphi(f_n))\le c/n$.
+\end{itemize}
+\end{lemma}
+For (d), $h(x)-h(x')$ is the integral of the boundary values against the difference of two
+harmonic measures, which is bounded by $c|x-x'|/r$ times the harmonic measure from the centre,
+and the latter has bounded logarithmic energy at scale $r$. For (e), $f-f_n$ is a sum over the
+cells of neutral charges of total variation $2/n$ with vanishing dipole moment; the logarithmic
+interaction of two such charges at distance $d$ is $O(n^{-2}(r/d)^4)$, and the self-energies
+are $O(n^{-2})$.
+
+\section{Triviality with the Wick counterterm for \texorpdfstring{$b\ge1$}{b>=1}}\label{sec:trivial}
+
+\begin{theorem}\label{th:trivial}
+Let $b\ge1$ and take the Wick coupling \eqref{eq:W}, that is, the measure \eqref{eq:model} of \ABBD.
+\begin{itemize}
+\item[\textup{(i)}] \emph{Finite volume, positive mass.} For fixed $L$ and $t<\infty$,
+$\|\nu_{\eps,L,t}-P_{\eps,L,t}\|_{TV}\to0$ as $\eps\to0$. The same holds with zero boundary
+conditions on a bounded domain, with or without mass.
+\item[\textup{(ii)}] \emph{Infinite volume, positive mass.} Fix $t<\infty$. For bounded Lipschitz
+functions $F$ of finitely many smeared fields $\varphi(f_1),\dots,\varphi(f_k)$, $f_i$ bounded with
+compact support,
+\[
+  \lim_{\eps\to0}\ \sup_{L\ge L_0}\big|\la F\ra_{\eps,L,t}-\E_{P_{\eps,L,t}}F\big|=0 ,
+\]
+for $L_0$ large depending on the supports. Hence every limit as $\eps\to0$, $L\to\infty$ is the
+massive free field with covariance $(-\frac1{2\pi}\Delta+\frac1t)^{-1}$. Moreover
+$\chi_t\to t$ uniformly in $L\ge L_0$.
+\item[\textup{(iii)}] \emph{Massless model.} For the massless measure \eqref{eq:model},
+$\liminf_{\eps\to0}\inf_{L\ge L_0(s)}\chi_\infty\ge s$ for every $s<\infty$: the susceptibility
+diverges as the cutoff is removed. On a fixed torus, the law of $\psi=\varphi-c$ under $\nu$
+converges in total variation to $P^\perp$, while the mean $c$ is not tight: $c/\ell_\eps$
+converges in law to the uniform distribution on $[-1,1]$, with
+$\ell_\eps=\frac14\log\log\frac1\eps$ for $b=1$ and
+$\ell_\eps=\frac{(b-1)^2}{b}\log\frac1\eps$ for $b>1$.
+\end{itemize}
+\end{theorem}
+
+Thus the measure \eqref{eq:model} at $b\ge1$ has a continuum limit, but it is a free field: the
+massless one, with its zero mode lost, or the massive one if a mass is kept. In this sense
+the model with the counterterm of \ABBD\ is massless at $b\ge1$, and it is conformally invariant
+for a trivial reason.
+
+\begin{proof}
+\emph{Step 1: the interaction vanishes in probability.}
+Let $B$ be a block of side $\ell\le\min(\sqrt t,L/4)$, and let $b=1$. Under $P_t$ the field on
+$B$, rescaled to unit side, is of class $\mathcal G(c_0)$ by Lemma~\ref{lem:lattice}(a), so
+$\Y^\eps_\pm(B)$ is tight by Proposition~\ref{pr:chaos}(a) and \eqref{eq:scaling}. Under
+\eqref{eq:W},
+\begin{equation}\label{eq:Wsmall}
+  W_B=\frac\mu8\,T_\eps^{-1/2}\big(\Y^\eps_+(B)+\Y^\eps_-(B)\big)\longrightarrow0
+  \qquad\text{in $P_t$-probability.}
+\end{equation}
+For $b>1$ put $M^{(\gamma)}_\pm(B)=\int_Be^{\pm\gamma\varphi-\frac{\gamma^2}2\Var\varphi(x)}\dd x$.
+Since $C_t(x,y)\ge0$, the covariance of $\gamma\varphi$ increases pointwise with $\gamma$, and
+Lemma~\ref{lem:kahane} with $F=\min(\cdot,1)$ gives
+$\E\min(M^{(2b)}_\pm(B),1)\le\E\min(M^{(2)}_\pm(B),1)$. The right-hand side tends to $0$ by
+\eqref{eq:Wsmall}, because $M^{(2)}_\pm\le CT_\eps^{-1/2}\Y_\pm^\eps$. Since
+$\eps^{2b^2}e^{2b^2\Var\varphi(x)}\le C$, we get $W_B\le C(M^{(2b)}_+(B)+M^{(2b)}_-(B))\to0$ in
+probability for all $b\ge1$. The same argument applies to Dirichlet fields.
+
+\emph{Step 2: (i).} With $Z=\E_{P_t}e^{-W_\Lambda}\le 1$,
+\[
+  \|\nu_t-P_t\|_{TV}=\E_{P_t}\Big|\frac{e^{-W_\Lambda}}Z-1\Big|\le\frac{2(1-Z)}{Z},
+\]
+and $Z\to1$ by Step 1 and bounded convergence, $\Lambda$ being a union of boundedly many blocks.
+
+\emph{Step 3: (ii).} Let $S$ be a box of side $2r$ containing the supports of the $f_i$ at
+distance at least $r/2$ from its complement, and let $\nu'=\nu_{t,\Lambda\setminus S}$ be the measure
+with the interaction removed in $S$. Then $d\nu_t/d\nu'=e^{-W_S}/z$ with
+\[
+  z=\E_{\nu'}e^{-W_S}=\frac{\E_{P_t}[e^{-W_S}e^{-W_{\Lambda\setminus S}}]}{\E_{P_t}[e^{-W_{\Lambda\setminus S}}]}
+   \ \ge\ \E_{P_t}[e^{-W_S}]
+\]
+by the $|\varphi|$-FKG inequality of Section~\ref{sec:setting}: both factors are non-increasing
+functions of $|\varphi|$. By Step 1 the right-hand side tends to $1$, uniformly in $L$, so
+$\|\nu_t-\nu'\|_{TV}\le2(1-z)/z\to0$. Under $\nu'$, conditionally on the field outside $S$, the
+field in $S$ is $\varphi^D+h$, where $\varphi^D$ is the Dirichlet field of $S$ with mass $1/t$ and
+$h$ is the massive harmonic extension of the boundary values. The same decomposition holds
+under $P_t$. Since $\nu'$ is a log-concave perturbation of $P_t$, (BL) gives
+$\E_{\nu'}h(f_i)^2\le\E_{P_t}h(f_i)^2=(f_i,(C_t-C^D_t)f_i)\le C\|f_i\|_1^2e^{-cr/\sqrt t}$. Hence
+$|\la F\ra_{\nu'}-\E F(\varphi^D)|$ and $|\E_{P_t}F-\E F(\varphi^D)|$ are at most
+$C_Fe^{-cr/\sqrt t}$. Let $\eps\to0$ and then $r\to\infty$.
+
+For the susceptibility, (GKS) gives $\chi_t\le t$, and (CR) with $F=\varphi(\one)$ and $u=\one$
+gives, for a unit block $B$ and by translation invariance,
+\begin{equation}\label{eq:chilower}
+  \chi_t\ \ge\ \frac{t}{1+4b^2t\,\la W_B\ra_t},\qquad
+  \la W_B\ra_t\le\la W_B\ra_{t,B}=\frac{\E_{P_t}[W_Be^{-W_B}]}{\E_{P_t}[e^{-W_B}]}\longrightarrow0 .
+\end{equation}
+The inequality for $\la W_B\ra_t$ is (GKS), since $W_B$ is a series in even monomials with
+positive coefficients; the limit follows from Step 1 and $we^{-w}\le\min(w,1)$.
+
+\emph{Step 4: (iii).} By (GKS) $\chi_\infty\ge\chi_s$ for every $s$, and $\chi_s\to s$ by
+\eqref{eq:chilower}. On a fixed torus, by \eqref{eq:zm} the law of $\psi$ has density
+proportional to $K_0(2z_\eps)$ with respect to $P^\perp$, where
+$z_\eps=\frac g2(\int e^{2b\psi}\int e^{-2b\psi})^{1/2}$. We use
+$\log\frac2z-\gamma_E\le K_0(z)\le C+\log_+\frac1z$. For $b=1$,
+$2z_\eps=\frac\mu4T_\eps^{-1/2}(\Y_+\Y_-)^{1/2}$ with $\Y_\pm$ computed from $\psi$. These are tight
+by Proposition~\ref{pr:chaos}(a), and $\E\log_+(1/\Y_\pm)$ is bounded by
+Proposition~\ref{pr:chaos}(b). Hence $D_\eps=K_0(2z_\eps)/(\frac12\log T_\eps)$ satisfies
+$D_\eps\to1$ in probability and $\limsup\E D_\eps\le1$, so $\E|D_\eps/\E D_\eps-1|\to0$, which is
+the convergence in total variation. Given $\psi$, the density of $c$ is proportional to
+$\exp(-a\Y_+e^{2c}-a\Y_-e^{-2c})$ with $a=\frac\mu8T_\eps^{-1/2}$, which is asymptotically flat on
+$|c|\le\frac12\log\frac1a$ and negligible outside. For $b>1$ the argument is the same once
+one knows that $\log(1/z_\eps)/T_\eps\to2(b-1)^2$ in probability and in $L^1$. This follows
+from $\max_x\psi_x/T_\eps\to2$ in probability \cite{BDG}: the lower bound is
+$\int e^{2b\psi}\ge\eps^2e^{2b\max\psi}$, and the upper bound is the first moment of
+$\int e^{2b\psi}$ restricted to $\{\max\psi\le2T_\eps+K\}$.
+\end{proof}
+
+\begin{remark}
+Step 1 is the lattice form of the fact that Gaussian multiplicative chaos with the standard
+normalisation is degenerate for $\gamma\ge\gamma_c$ \cite{Kah,RV}. The proof shows more than the
+vanishing of the interaction: by \eqref{eq:chilower} the susceptibility gap $1-\chi_t/t$, which
+drives the argument of \ABBD, closes uniformly in the volume as $\eps\to0$. With the
+normalisation \eqref{eq:SH} it stays open (Theorem~\ref{th:gap}).
+\end{remark}
+
+\section{The renormalised model at \texorpdfstring{$b=1$}{b=1} in finite volume}\label{sec:finite}
+
+In finite volume the limit can be identified completely when the regularisation is one for which
+convergence of critical chaos is available in the literature. We therefore state the theorem in
+the continuum, for mollified fields. The lattice statements that do not need such an
+identification are in Sections~\ref{sec:soft} and~\ref{sec:gap}.
+
+Let $\Lambda$ be either a bounded simply connected domain, with $\varphi$ the Dirichlet free
+field of covariance $(-\frac1{2\pi}\Delta)^{-1}$, or a torus, with $\varphi$ the massive free field
+of covariance $(-\frac1{2\pi}\Delta+\frac1t)^{-1}$. In both cases
+$\E\varphi(x)\varphi(y)=\log\frac1{|x-y|}+R(x,y)$ with $R$ continuous. Let
+$\varphi_\eps=\varphi*\rho_\eps$ for a smooth mollifier $\rho$, and let $P$ be the law of
+$\varphi$. Critical chaos theory \cite{DRSV1,DRSV2,JS,Pow} gives random measures $M'_\pm$, the
+derivative-martingale measures of $\pm\varphi$, such that for every open $A\Subset\Lambda$
+\begin{equation}\label{eq:SHcont}
+  T_\eps^{1/2}\int_Ae^{\pm2\varphi_\eps(x)-2\E\varphi_\eps(x)^2}\dd x\ \longrightarrow\
+  \big(\tfrac2\pi\big)^{1/2}M'_\pm(A)\qquad\text{in probability.}
+\end{equation}
+They are measurable functions of $\varphi$, positive on open sets, atomless, and they satisfy
+(C2) of Theorem~\ref{th:input}. Since $\E\varphi_\eps(x)^2=T_\eps+c_\rho+R(x,x)+o(1)$, the
+renormalised interaction
+\[
+  W_\eps=\frac\mu4\,\eps^2T_\eps^{1/2}\int_\Lambda\cosh(2\varphi_\eps(x))\dd x
+\]
+converges in probability to $\mu'\int_\Lambda e^{2R(x,x)}(M'_++M'_-)(dx)$ with
+$\mu'=\frac\mu8(\frac2\pi)^{1/2}e^{2c_\rho}$. To lighten notation we absorb $e^{2R(x,x)}$ into
+$M'_\pm$ and assume $M'_\pm(\Lambda)<\infty$, which holds on the torus and for the usual domains.
+
+\begin{theorem}\label{th:finite}
+With the notation above, let $\nu_\eps=e^{-W_\eps}P/\E e^{-W_\eps}$.
+\begin{itemize}
+\item[\textup{(a)}] $\nu_\eps$ converges in total variation to
+\begin{equation}\label{eq:nu0}
+  \nu_0(d\varphi)=\frac1{Z(\mu')}\exp\Big[-\mu'\big(M'_+(\Lambda)+M'_-(\Lambda)\big)\Big]P(d\varphi),
+  \qquad 0<Z(\mu')<1 .
+\end{equation}
+The limit does not depend on the mollifier, up to the constant in $\mu'$.
+\item[\textup{(b)}] $\nu_0$ and $P$ are mutually absolutely continuous, and $\nu_0$ is not Gaussian.
+\item[\textup{(c)}] \emph{Dimension.} If $\Lambda$ is a domain and $\ell>0$, the image of
+$\nu_0^{\Lambda,\mu'}$ under $\varphi\mapsto\varphi(\cdot/\ell)$ is $\nu_0^{\ell\Lambda,\ell^{-4}\mu'}$.
+So $\mu'$ has the dimension of (length)$^{-4}$, with no logarithmic correction.
+\item[\textup{(d)}] \emph{Limit of subcritical models.} For $b<1$ let $\nu^{(b)}$ be the
+finite-volume sinh-Gordon measure with Wick coupling $\mu(b)$, i.e.\ the limit of
+$\exp[-\frac{\mu(b)}{4b^2}\eps^{2b^2}\int\cosh(2b\varphi_\eps)]P$ normalised. If
+$\mu(b)(1-b)\to\mu_*$ as $b\uparrow1$, then $\nu^{(b)}\to\nu_0$ in total variation, with
+$\mu'=\frac12\mu_*e^{2c_\rho}$. In terms of \eqref{eq:SH}: the limit $b\uparrow1$ with
+$\mu(b)=\mu_*/(1-b)$ is the model \eqref{eq:SH} with $\mu=\sqrt{8\pi}\,\mu_*$.
+\item[\textup{(e)}] \emph{Non-analyticity.} There are constants $0<c<C$ with
+$c\,\mu'\log\frac1{\mu'}\le1-Z(\mu')\le C\,\mu'\log\frac1{\mu'}$ for small $\mu'$. In particular
+$\E_P[M'_\pm(\Lambda)]=\infty$ and first-order perturbation theory in $\mu'$ does not exist.
+\item[\textup{(f)}] \emph{Massless torus.} On a torus with $t=\infty$, the measures with
+density proportional to $e^{-W_\eps(c+\psi)}$ with respect to $dc\otimes P^\perp(d\psi)$ converge in
+total variation to the probability measure with density proportional to
+$\exp[-\mu'e^{2c}M'_+(\Lambda)-\mu'e^{-2c}M'_-(\Lambda)]$, where $M'_\pm$ are computed from $\psi$.
+The marginal of $\psi$ has density proportional to
+$K_0\big(2\mu'(M'_+(\Lambda)M'_-(\Lambda))^{1/2}\big)$ with respect to $P^\perp$, and the zero
+mode is tight.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(a) $W_\eps\to W_0=\mu'(M'_++M'_-)(\Lambda)$ in probability and $0<e^{-W_\eps}\le1$, so
+$e^{-W_\eps}\to e^{-W_0}$ in $L^1(P)$. Further $Z=\E e^{-W_0}>0$ because $W_0<\infty$ almost
+surely, and $Z<1$ because $W_0>0$ almost surely. Independence of the mollifier is the
+uniqueness theorem of \cite{JS,Pow}.
+
+(b) The density is positive and bounded. Suppose $\nu_0$ were Gaussian. Fix $f\ge0$ smooth,
+not zero, and let $e=Cf/(f,Cf)^{1/2}$, where $C$ is the covariance operator, so that $e>0$ on
+$\Lambda$. Write $\varphi=\xi e+\varphi^\perp$ with $\xi=\varphi(f)/(f,Cf)^{1/2}$; under $P$,
+$\xi$ is standard normal and independent of $\varphi^\perp$. By the Cameron--Martin theorem
+$M'_\pm[\xi e+\varphi^\perp](dx)=e^{\pm2\xi e(x)}M'_\pm[\varphi^\perp](dx)$. Hence, under
+$\nu_0$, the conditional density of $\xi$ given $\varphi^\perp$ is proportional to
+\[
+  \exp\Big[-\frac{\xi^2}2-\mu'\!\int e^{2\xi e}\dd M'_+[\varphi^\perp]
+                    -\mu'\!\int e^{-2\xi e}\dd M'_-[\varphi^\perp]\Big].
+\]
+If $\nu_0$ were Gaussian, this conditional law would be Gaussian. But for an open set $U$ with
+$\inf_Ue=e_0>0$ the exponent is at most $-\mu'e^{2\xi e_0}M'_+[\varphi^\perp](U)$ and
+$M'_+[\varphi^\perp](U)>0$ almost surely, so the tail is doubly exponential.
+
+(c) The Dirichlet field is scale invariant: $\varphi^{\ell\Lambda}(\ell\,\cdot)$ has the law of
+$\varphi^\Lambda$. A mollification at scale $\eps$ on $\ell\Lambda$ corresponds to scale $\eps/\ell$
+on $\Lambda$, so
+$T_\eps^{1/2}\eps^2e^{2\varphi^{\ell\Lambda}_\eps(\ell x)}\ell^2dx
+ =\ell^4(T_\eps/T_{\eps/\ell})^{1/2}\,T_{\eps/\ell}^{1/2}(\eps/\ell)^2e^{2\varphi^\Lambda_{\eps/\ell}(x)}dx$, and the prefactor
+$(T_\eps/T_{\eps/\ell})^{1/2}$ tends to $1$. Thus $M'^{\,\ell\Lambda}(\ell A)$ has the law of
+$\ell^4M'^{\,\Lambda}(A)$, in agreement with the conformal covariance of critical chaos.
+
+(d) By \cite{APS}, $(2-\gamma)^{-1}M_\gamma\to2M'$ in probability as $\gamma\uparrow2$, where
+$M_\gamma$ is the subcritical chaos normalised by its mean. With $\gamma=2b$ the subcritical
+interaction is $\frac{\mu(b)}{8b^2}e^{2b^2c_\rho}(M_{2b,+}+M_{2b,-})(\Lambda)$, which converges
+in probability to $\frac{\mu_*}{8}e^{2c_\rho}\cdot4(M'_++M'_-)(\Lambda)$. Conclude as in (a).
+The last statement compares $\frac12\mu_*$ with $\frac\mu8(\frac2\pi)^{1/2}$.
+
+(e) For $X\ge0$, $1-\E e^{-\mu'X}=\mu'\int_0^\infty e^{-\mu'u}\P(X>u)\dd u$. With
+$X=M'_+(\Lambda)+M'_-(\Lambda)$, (C2) gives $c/u\le\P(X>u)\le C/u$ for large $u$, since
+$\P(M'_+>u)\le\P(X>u)\le\P(M'_+>u/2)+\P(M'_->u/2)$.
+
+(f) By \eqref{eq:zeromode} the total mass of the limiting density is
+$\E^\perp K_0(2\mu'(M'_+M'_-)^{1/2})$, which is finite because $K_0(z)\le C+\log_+(1/z)$ and
+critical chaos has negative moments. Convergence follows as in (a) from
+\eqref{eq:SHcont}, using the domination $\int e^{-W_\eps}dc=K_0(\cdot)$ and the uniform
+integrability provided by Lemma~\ref{lem:neg}-type bounds for the mollified field.
+\end{proof}
+
+\begin{remark}[Lattice regularisation]\label{rem:H}
+For the lattice field the analogue of \eqref{eq:SHcont}, namely convergence in probability of
+$\Y^\eps_\pm(A)$ to a constant multiple of $M'_\pm(A)$ of the limiting field, is expected and is
+closely related to the results of \cite{BL18,BGL} on the discrete free field, but I did not find
+it in the form needed. If it holds, Theorem~\ref{th:finite} applies verbatim to the lattice model
+with \eqref{eq:SHg}, and $\mu'=\mu e^{2c_{\mathrm{lat}}}/(4\sqrt{2\pi})$ with
+$c_{\mathrm{lat}}=\gamma_E+\frac32\log2$. Nothing in the following sections uses this
+convergence. They rely only on the two-sided bounds of Proposition~\ref{pr:chaos}, which are
+proved.
+\end{remark}
+
+\begin{remark}[Why the dimension is $4$]
+For $b<1$ the Wick-ordered coupling has dimension $2+2b^2$. As $b\uparrow1$ this tends to $4$,
+and the logarithm in \eqref{eq:SH} is what remains of the factor $(1-b)^{-1}$ in (d). The
+perturbation $e^{\pm2\varphi}$ is as relevant as an exponential of the free field can be, and the
+model is far from the free field at large distances, although it is absolutely continuous
+with respect to it in finite volume.
+\end{remark}
+
+\section{Infinite volume: uniform bounds and non-Gaussian limits}\label{sec:soft}
+
+From now on $b=1$ and the coupling is \eqref{eq:SHg}. All statements are for the lattice model
+and are uniform in the volume. The natural length is $\ell_\mu=(8/\mu)^{1/4}$.
+For a block $B$ let $\bar\varphi_B=|B|^{-1}\int_B\varphi\dd x$.
+
+\begin{theorem}\label{th:soft}
+Let $B$ be a block of side $\ell$. There are constants $0<c<C$ depending only on $\mu\ell^4$,
+and $\eps_0=\eps_0(\mu,\ell)>0$, such that for all $\eps\le\eps_0$, all $L\ge8\ell$ and all
+$t\in[\ell^2,\infty]$:
+\begin{itemize}
+\item[\textup{(a)}] $c\le\la\bar\varphi_B^{\,2}\ra_{\eps,L,t}\le C$. More generally
+$\la\varphi(f)^2\ra\ge c_U(\int fU\dd x)^2$ for every $f$ and every fixed smooth $U$ supported
+in $B$.
+\item[\textup{(b)}] For every $\kappa>0$ there is $C_\kappa=C_\kappa(\mu\ell^4)$ such that for every
+$s\in\R$
+\[
+ \limsup_{\eps\to0}\ \sup_{L,t}\ \log\la\cosh(s\bar\varphi_B)\ra_{\eps,L,t}\ \le\
+   \kappa s^2+C_\kappa\big(1+|s|\log(2+|s|)\big).
+\]
+\item[\textup{(c)}] Extend $\varphi$ periodically and regard it as a random element of
+$\mathcal S'(\R^2)$ through $\varphi(f)=\eps^2\sum_{x\in\eps\Z^2}\varphi_xf(x)$. The laws under
+$\nu_{\eps,L,t}$ are tight. Every limit point as $\eps\to0$, $L\to\infty$ (with $t=\infty$, or
+$t\to\infty$, or $t$ fixed) is invariant under translations of $\R^2$, under rotations by $\pi/2$
+and under $\varphi\mapsto-\varphi$, is reflection positive with respect to reflections in lines
+parallel to the axes, satisfies \textup{(a)} and \textup{(b)}, and is not Gaussian.
+\end{itemize}
+\end{theorem}
+
+Part (b) says that the field itself, and not only its gradient, has uniformly bounded
+exponential moments, growing more slowly than those of any Gaussian variable. In particular
+no limit point is a massless free field. A more careful bookkeeping of the constants in the
+proof gives the bound $C(1+|s|\log(2+|s|))$ without the term $\kappa s^2$, which corresponds
+to the doubly exponential tail produced by the $\cosh$ interaction.
+
+\begin{proof}[Proof of (b)]
+\emph{Step 1: localisation.} By (GKS), dropping the mass and the interaction outside $B$
+increases $\la\cosh(s\bar\varphi_B)\ra$. So it suffices to bound the expectation
+$\la\cdot\ra^{\rm loc}=\la\cdot\ra_{\infty,B}$ in the massless torus model with interaction in
+$B$ only.
+
+\emph{Step 2: the zero mode.} Write $\varphi=c+\psi$ as in \eqref{eq:zm} and let
+$\tilde\psi=\psi-\bar\psi_B=\varphi-\bar\varphi_B$,
+$\tilde k_\pm=\frac\mu8\Y^\eps_\pm[\tilde\psi](B)$. Then
+$W_B(c+\psi)=\tilde k_+e^{2(c+\bar\psi_B)}+\tilde k_-e^{-2(c+\bar\psi_B)}$. Dropping the
+second term in the numerator of \eqref{eq:zm} and using \eqref{eq:zeromode}, for $s>0$,
+\begin{equation}\label{eq:locbound}
+  \la\cosh(s\bar\varphi_B)\ra^{\rm loc}=\la e^{s\bar\varphi_B}\ra^{\rm loc}
+  \le\frac{\Gamma(s/2)\ \E^\perp\big[\tilde k_+^{-s/2}\big]}
+          {2\,\E^\perp\big[K_0\big(2(\tilde k_+\tilde k_-)^{1/2}\big)\big]} .
+\end{equation}
+By Lemma~\ref{lem:lattice}(b) the field $\tilde\psi$ on $B$ is of class $\mathcal G(c_0)$
+uniformly in $L$. By \eqref{eq:scaling} and Proposition~\ref{pr:chaos}(a) there is
+$y_0=y_0(\mu\ell^4)$ with $\P(\tilde k_+\le y_0,\tilde k_-\le y_0)\ge\frac12$, so the denominator
+is at least $\frac12K_0(2y_0)$.
+
+\emph{Step 3: cells.} Let $n=j^2$, divide $B$ into $n$ cells $Q_i$ of side $r=\ell/j$ by grid
+lines, let $x_i$ be the centres and $Q_i''$ the concentric squares of side $\rho r$,
+$\rho\le\frac14$. Conditionally on the field on the grid lines and outside $B$, the fields in the
+cells are independent: $\varphi|_{Q_i}=\varphi^{D,i}+h_i$, with $\varphi^{D,i}$ the Dirichlet
+field of $Q_i$ and $h_i$ the harmonic extension of the grid values. Put $m_i=h_i(x_i)$,
+$o_i=\sup_{Q_i''}|h_i-m_i|$, $\kappa_i=\Y^\eps[\varphi^{D,i}](Q_i'')$ and
+$\Delta_n=\bar\varphi_B-\frac1n\sum_im_i$. Keeping only the sub-cells and using the inequality
+between arithmetic and geometric means,
+\[
+  \tilde k_+\ \ge\ \frac\mu8\sum_{i=1}^ne^{2(m_i-\bar\varphi_B)-2o_i}\kappa_i
+   \ \ge\ \frac{\mu n}8\exp\Big[-2\Delta_n-\frac2n\sum_io_i+\frac1n\sum_i\log\kappa_i\Big].
+\]
+The coarse field $m_i$ has cancelled exactly; this is the purpose of recentring by the
+average. By Hölder's inequality with three factors, for $q=s/2$,
+\[
+ \E^\perp\big[\tilde k_+^{-q}\big]\le\Big(\frac8{\mu n}\Big)^q
+   \big(\E e^{6q\Delta_n}\big)^{1/3}\big(\max_i\E e^{6qo_i}\big)^{1/3}
+   \big(\E\kappa_1^{-3q/n}\big)^{n/3},
+\]
+where we used that the $\kappa_i$ are independent and identically distributed, and the convexity of the
+exponential for the middle factor. By Lemma~\ref{lem:lattice}(e), $\Var\Delta_n\le c/n$. By
+Lemma~\ref{lem:lattice}(d) and the Borell--TIS inequality, $\E e^{\lambda o_i}\le
+2\exp(c\lambda\rho+c\lambda^2\rho^2)$. By Lemma~\ref{lem:lattice}(c), \eqref{eq:scaling} and
+Proposition~\ref{pr:chaos}(b), $\E\kappa_1^{-q_0}\le N_\rho r^{-4q_0}$ once $\eps/r\le\eta_1(\rho)$,
+so that $\E\kappa_1^{-3q/n}\le(N_\rho^{1/q_0}r^{-4})^{3q/n}$ for $3q\le q_0n$. Collecting terms
+and using $r^{-4}=n^2\ell^{-4}$,
+\begin{equation}\label{eq:negmom}
+  \log\E^\perp\big[\tilde k_+^{-q}\big]\le q\Big[\log\frac{8n}{\mu\ell^4}+C_\rho\Big]
+     +c\,q^2\Big(\rho^2+\frac1n\Big)+1
+     \qquad(3q\le q_0n,\ \eps\le\eps_1(\rho,n)).
+\end{equation}
+Given $\kappa$, choose $\rho$ with $c\rho^2\le\kappa$ and then $n\ge\max(c/\kappa,3q/q_0)$,
+$n\le C(1+q)$. Insert into \eqref{eq:locbound} and use $\log\Gamma(s/2)\le C+s\log(2+s)$.
+\end{proof}
+
+\begin{proof}[Proof of (a)]
+The upper bound follows from (b) with $\kappa=1$ and $s=1$. For the lower bound use (CR) with
+$F=\varphi(f)$ and $u=U$: with $H=\frac12(\varphi,(A+\frac1t)\varphi)+W_\Lambda$,
+\[
+  \la\varphi(f)^2\ra\ \ge\ \frac{(f,U)^2}{(U,AU)+t^{-1}(U,U)+4\|U\|_\infty^2\,\la W_{B}\ra}.
+\]
+The first two terms of the denominator are bounded for $t\ge\ell^2$ since the Dirichlet form
+is scale invariant. For the last, (GKS) gives $\la W_B\ra_t\le\la W_B\ra_{\infty,B}$, and by
+\eqref{eq:zm}, \eqref{eq:zeromode} and $zK_1(z)\le1$,
+\[
+  \la W_B\ra_{\infty,B}
+  =\frac{\E^\perp\big[z\,K_1(z)\big]}{\E^\perp\big[K_0(z)\big]}\Big|_{z=2(\tilde k_+\tilde k_-)^{1/2}}
+  \le\frac2{K_0(2y_0)} .
+\]
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+By (GKS) the two-point function is non-negative, so
+$\la\varphi(f)^2\ra\le\la\varphi(|f|)^2\ra$. Covering the plane by translates $B_k$ of $B$ and
+using translation invariance and (a),
+$\la\varphi(|f|)^2\ra^{1/2}\le\sum_k|B_k|\sup_{B_k}|f|\,\la\bar\varphi_{B_k}^2\ra^{1/2}
+\le C\sup_x(1+|x|)^3|f(x)|$. A uniform bound of the second moments by a continuous seminorm
+gives tightness in $\mathcal S'(\R^2)$. Lattice translations, lattice rotations and reflection
+positivity of the nearest-neighbour model pass to the limit. For non-Gaussianity take a smooth
+$f$ with $0\le f\le|B|^{-1}\one_B$, $f\not\equiv0$. By (GKS),
+$\la\cosh(s\varphi(f))\ra\le\la\cosh(s\bar\varphi_B)\ra$, so (b) holds for $\varphi(f)$ and passes
+to the limit by lower semicontinuity. The second moment converges by uniform integrability
+and is at least $c>0$ by (a). A centred Gaussian variable with variance $\sigma^2\ge c$ has
+$\E\cosh(s\varphi(f))=e^{s^2\sigma^2/2}$, which contradicts (b) with $\kappa<c/2$ for large $s$.
+\end{proof}
+
+\begin{remark}
+The upper bound model in Step 1 is the massless torus with the interaction in one block. A
+comparison with ``wired'' boundary conditions would not be legitimate: wiring adds
+ferromagnetic couplings and mass-like terms, which decrease correlations by (GKS). The
+price of the legitimate comparison is the flat zero mode, which is handled exactly by
+\eqref{eq:zeromode}.
+\end{remark}
+
+\section{The mass gap}\label{sec:gap}
+
+We prove that the two-point function of the renormalised model decays exponentially, uniformly
+in the lattice spacing and the volume, with a rate of order $\mu^{1/4}$. The proof combines a
+classical tool, the Simon--Lieb inequality, with a finite-volume estimate which is where the
+critical chaos enters. It does not use \ABBD. The log-Sobolev inequality then follows from the
+argument of \ABBD\ (Corollary~\ref{cor:lsi}).
+
+\subsection{The Simon--Lieb inequality and the exit weight}
+In this subsection $b>0$ and the coupling $g\ge0$ are arbitrary; $g$ may depend on the site.
+For $B\subset\Lambda$ let $\la\cdot\ra^D_B$ be the measure on $\R^B$ with zero boundary
+conditions outside $B$, and for $z\in B$ let $n_z$ be the number of neighbours of $z$ outside $B$.
+
+\begin{lemma}[Simon--Lieb inequality]\label{lem:SL}
+Let $t\in(0,\infty]$, $B\subsetneq\Lambda$, $x\in B$ and $y\in\Lambda\setminus B$. Then
+\begin{equation}\label{eq:SL}
+  \la\varphi_x\varphi_y\ra_t\ \le\ \frac1{2\pi}\sum_{z\in B}\ \sum_{z'\notin B,\ z'\sim z}
+        \la\varphi_x\varphi_z\ra^D_{B}\ \la\varphi_{z'}\varphi_y\ra_t .
+\end{equation}
+\end{lemma}
+This is the inequality of Simon and Lieb \cite{Sim80,Lieb80}, in the form which the random-walk
+representation of Brydges, Fröhlich and Spencer \cite{BFS} gives for unbounded spins. The
+factor $\frac1{2\pi}$ is the nearest-neighbour coupling; it does not depend on $\eps$ because the
+Dirichlet form is scale invariant.
+
+\begin{proof}
+In lattice variables the density of $\nu_t$ is proportional to
+$\exp(J\sum_{x\sim y}\varphi_x\varphi_y)\prod_xg_x(\varphi_x^2)$ with $J=\frac1{2\pi}$ and
+\[
+  g_x(u)=\exp\Big[-\frac d2u-v_x(u)\Big],\qquad d=4J+\frac{\eps^2}t,\qquad
+  v_x(u)=g\eps^2\cosh(2b\sqrt u)=g\eps^2\sum_{k\ge0}\frac{(2b)^{2k}}{(2k)!}u^k .
+\]
+For $\tau\in[0,\infty)^\Lambda$ let $Z(\tau)$ and $\la\cdot\ra_{(\tau)}$ be the partition
+function and the expectation with $g_x(u)$ replaced by $g_x(u+2\tau_x)$. Let $t<\infty$.
+
+\emph{Random-walk representation} \cite{BFS}. From
+$\varphi g(\varphi^2)=-\partial_\varphi\int_0^\infty g(\varphi^2+2s)\dd s$ and repeated
+integration by parts,
+\begin{equation}\label{eq:BFS}
+  \la\varphi_x\varphi_y\ra=\sum_{\omega:x\to y}J^{|\omega|}\int d\nu_\omega(\tau)\,\frac{Z(\tau)}{Z(0)},
+\end{equation}
+where the sum runs over nearest-neighbour walks, $|\omega|$ is the number of steps,
+$d\nu_\omega(\tau)=\prod_wd\nu_{n_w(\omega)}(\tau_w)$, $n_w(\omega)$ is the number of visits to $w$,
+$\nu_0=\delta_0$ and $d\nu_n(s)=s^{n-1}ds/(n-1)!$. All terms are non-negative, and the series
+converges because $Z(\tau)/Z(0)\le e^{-d\sum_w\tau_w}$ and $4J<d$.
+
+\emph{Splitting.} Every walk from $x$ to $y$ is uniquely $\omega_1\circ(z,z')\circ\omega_2$,
+where $\omega_1$ stays in $B$ and ends at $z$, the step $(z,z')$ is the first exit from $B$, and
+$\omega_2$ goes from $z'$ to $y$. Visits add, so $\nu_\omega=\nu_{\omega_1}*\nu_{\omega_2}$ and
+\[
+ \la\varphi_x\varphi_y\ra=\sum_{z,z'}J\sum_{\omega_1}J^{|\omega_1|}\!\int d\nu_{\omega_1}(\tau_1)
+   \frac{Z(\tau_1)}{Z(0)}\Big[\sum_{\omega_2}J^{|\omega_2|}\!\int d\nu_{\omega_2}(\tau_2)
+   \frac{Z(\tau_1+\tau_2)}{Z(\tau_1)}\Big].
+\]
+\emph{Second factor.} By \eqref{eq:BFS} for the system with weights $g_x(\cdot+2\tau_{1,x})$,
+the bracket equals $\la\varphi_{z'}\varphi_y\ra_{(\tau_1)}$. The ratio
+$g_x(u+2\tau)/g_x(u)=\exp(-d\tau-[v_x(u+2\tau)-v_x(u)])$ is the exponential of minus a power
+series in $u=\varphi_x^2$ with non-negative coefficients. By (GKS),
+$\la\varphi_{z'}\varphi_y\ra_{(\tau_1)}\le\la\varphi_{z'}\varphi_y\ra$.
+
+\emph{First factor.} Since $\tau_1$ is supported in $B$,
+$Z(\tau_1)/Z(0)=\la\prod_{w\in B}g_w(\varphi_w^2+2\tau_{1,w})/g_w(\varphi_w^2)\ra$, the
+expectation of a function which is non-increasing in every $|\varphi_w|$. The measure
+$\la\cdot\ra^D_B$ is the conditional measure given $\varphi=0$ outside $B$. By the
+$|\varphi|$-FKG property the expectation does not decrease under this conditioning:
+$Z(\tau_1)/Z(0)\le Z^D_B(\tau_1)/Z^D_B(0)$. Applying \eqref{eq:BFS} in $B$,
+$\sum_{\omega_1}J^{|\omega_1|}\int d\nu_{\omega_1}Z^D_B(\tau_1)/Z^D_B(0)=\la\varphi_x\varphi_z\ra^D_B$.
+
+Finally both sides of \eqref{eq:SL} are monotone in $t$ by (GKS), which gives $t=\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:DSS}
+There is a second proof, which uses the Ding--Song--Sun inequality for sinh-Gordon measures,
+$\la\varphi_x;\varphi_z\ra_h\le\la\varphi_x\varphi_z\ra_0$ for external fields $h$ of arbitrary
+signs \cite{DSS,ABBDdss,Ho}. Given the field outside $B$, the conditional mean of $\varphi_x$
+is the magnetisation $M_x(h)$ of the Dirichlet system in $B$ with boundary field
+$h_z=\frac1{2\pi}\sum_{z'\sim z,z'\notin B}\varphi_{z'}$. The function
+$\Phi(h)=M_x(h)-\sum_z\la\varphi_x\varphi_z\ra^D_Bh_z$ has
+$\partial_{h_z}\Phi=\la\varphi_x;\varphi_z\ra_h-\la\varphi_x\varphi_z\ra_0\le0$, so it is
+non-increasing in the outside field, and $\la\Phi(h)\varphi_y\ra\le0$ by (FKG). This is \eqref{eq:SL}.
+A numerical check of \eqref{eq:SL} on small systems is described in Appendix~\ref{app:num}.
+\end{remark}
+
+For $w\in B$ define the \emph{exit weight}
+\begin{equation}\label{eq:theta}
+  \theta_B(w)=\frac1{2\pi}\sum_{z\in B}n_z\,\la\varphi_w\varphi_z\ra^D_B .
+\end{equation}
+By \eqref{eq:SL}, $\la\varphi_x\varphi_y\ra\le\theta_B(x)\max_{z'}\la\varphi_{z'}\varphi_y\ra$, the
+maximum being over the outer boundary of $B$. For the free massless field $\theta_B(w)=1$: it
+is the total mass of harmonic measure.
+
+\begin{lemma}[Exit weight]\label{lem:exit}
+For $B\subset\Lambda$, $w\in B$ and $t\in(0,\infty]$,
+\begin{equation}\label{eq:SD}
+  \theta_B(w)=1-2bg\int_B\la\varphi_w\sinh(2b\varphi(x))\ra^D_B\dd x
+            -\frac1t\int_B\la\varphi_w\varphi(x)\ra^D_B\dd x\ \in[0,1],
+\end{equation}
+and $\theta_B(w)$ does not increase when $g$ or $1/t$ is increased at any site. For $t=\infty$,
+let $\E^D$ be the Dirichlet free field of $B$, $G$ its covariance, $h_w=G(w,\cdot)$, and let
+$\partial_{\one}$ be the derivative in the direction of the constant function $\one$ on $B$. Then
+\begin{equation}\label{eq:exitgauss}
+  1-\theta_B(w)=\frac{\E^D\big[\big(\partial_{h_w}\partial_{\one}W_B
+          -\partial_{h_w}W_B\,\partial_{\one}W_B\big)e^{-W_B}\big]}{\E^D\big[e^{-W_B}\big]} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $H$ be the energy of the Dirichlet system. Integration by parts gives
+$\la\varphi_w\partial_{\varphi_x}H\ra^D_B=\delta_{wx}$. Summing over $x\in B$, the gradient
+terms of interior bonds cancel and those of boundary bonds give $\frac1{2\pi}n_z\varphi_z$. This
+is \eqref{eq:SD}. Monotonicity is (GKS) applied to \eqref{eq:theta}. For
+\eqref{eq:exitgauss} note that $\frac1{2\pi}\sum_zn_z\varphi_z=(\varphi,A_B\one)$, where $A_B$ is
+the Dirichlet operator, that $GA_B\one=\one$, and use the Gaussian formula
+$\E[\varphi(u)\varphi(v)F]=(u,Gv)\E F+\E[\partial_{Gu}\partial_{Gv}F]$ with $u=\delta_w$,
+$v=A_B\one$ and $F=e^{-W_B}$.
+\end{proof}
+
+\subsection{The heavy-tail estimate}
+The next lemma is where criticality enters. At $b=1$ the mass of the chaos has a tail of
+order $1/u$, so its truncated first moment grows logarithmically while its truncated second
+moment grows linearly. At weak coupling the linear term of \eqref{eq:exitgauss} therefore wins
+by a logarithm. The constants in the two-sided bound \eqref{eq:truncmean} do not match, and an
+averaging over the coupling is used to get around this.
+
+\begin{lemma}\label{lem:ht}
+Let $(\varphi_x)_{x\in V}$ be of class $\mathcal G(c_0)$ on the unit square with mesh $\eta$
+(Definition~\ref{def:class}), with non-negative covariances, and let
+$\Y_\pm=T^{1/2}\eta^4\sum_{x\in V}e^{\pm2\varphi_x}$. For $\vartheta\in(0,1]$ and $y>0$ let
+\[
+ \Psi_\vartheta(y)=\E\Big[\Big(\vartheta\frac{\Y_+}y-\frac{\Y_+^2}{y^2}\Big)e^{-(\Y_++\Y_-)/y}\Big].
+\]
+There are $y_a=y_a(c_0,\vartheta)\ge2$ and $\eta_a=\eta_a(c_0,\vartheta)>0$ such that for every
+$\eta\le\eta_a$ there is $y_*\in[y_a,y_a^2]$ with $\Psi_\vartheta(y_*)\ge1/y_*$.
+\end{lemma}
+\begin{proof}
+Let $g(y)=\E\min(\Y_+,y)=\int_0^y\P(\Y_+>u)\dd u$ and $h(y)=\frac1y\int_0^yu\,\P(\Y_+>u)\dd u$.
+Then $G(y)=\frac1y\int_0^yg$ satisfies $G=g-h$ and $G'=h/y$. Since
+$x^2e^{-x}\le\min(x,1)^2$,
+\[
+ \E\big[(\Y_+/y)^2e^{-\Y_+/y}\big]\le\E\min(\Y_+/y,1)^2=2h(y)/y .
+\]
+Since $xe^{-x}\ge e^{-1}(\min(x,1)-\one_{x>1})$, $e^{-x}\ge e^{-1}\one_{x\le1}$ and
+$y\,\P(\Y_+>y)\le2h(y)$,
+\[
+ \E\big[(\Y_+/y)e^{-(\Y_++\Y_-)/y}\big]\ge\frac{e^{-2}}y\Big(\P(\Y_-\le y)\,g(y)-2h(y)\Big).
+\]
+Here we used (FKG): $\min(\Y_+/y,1)$ and $\one_{\Y_-\le y}$ are both non-decreasing in
+$\varphi$. Hence
+\begin{equation}\label{eq:psi}
+  y\,\Psi_\vartheta(y)\ \ge\ \vartheta e^{-2}\Big(\P(\Y_-\le y)\,g(y)-2h(y)\Big)-2h(y).
+\end{equation}
+By Proposition~\ref{pr:chaos}(a) with $y_1=y_a^2$, for $\eta\le\eta_1(y_a^2)$,
+\[
+  \int_{y_a}^{y_a^2}h(y)\frac{dy}y=G(y_a^2)-G(y_a)\le g(y_a^2)\le2c_2\log y_a+C_2 ,
+\]
+so there is $y_*\in[y_a,y_a^2]$ with $h(y_*)\le2c_2+C_2/\log y_a$. Moreover
+$g(y_*)\ge g(y_a)\ge c_1\log y_a-C_1$ and $\P(\Y_-\le y_*)\ge\frac12$ for $y_a$ large, by the tail
+bound of Proposition~\ref{pr:chaos}(a). The right-hand side of \eqref{eq:psi} at $y_*$ is
+therefore at least $\frac12\vartheta e^{-2}c_1\log y_a-C$, which exceeds $1$ for $y_a$ large.
+\end{proof}
+
+\subsection{Exponential decay}
+For $w\in\Lambda$ let $B_R(w)$ be the box of side $2R$ centred at $w$.
+
+\begin{theorem}[Mass gap at $b=1$]\label{th:gap}
+Let $b=1$ with the coupling \eqref{eq:SHg}, and let $R=2\ell_\mu=2(8/\mu)^{1/4}$. There are
+universal constants $\delta\in(0,1)$, $0<c<C<\infty$ and $\eps_0=\eps_0(\mu)>0$ such that for
+all $\eps\le\eps_0$, $L\ge8R$ and $t\in(0,\infty]$:
+\begin{itemize}
+\item[\textup{(a)}] $\theta_{B_R(w)}(w)\le1-\delta$.
+\item[\textup{(b)}] $\la\varphi_x\varphi_y\ra_{\eps,L,t}\le C(1-\delta)^{|x-y|_\infty/(2R)}$ whenever
+$|x-y|_\infty\ge5R$. Thus the two-point function decays exponentially with rate at least
+\[
+  m_*=\frac{|\log(1-\delta)|}{2R}=c_*\,\mu^{1/4} .
+\]
+\item[\textup{(c)}] $c\,\mu^{-1/2}\le\chi_t\le C\mu^{-1/2}$ for $t\ge\ell_\mu^2$, including $t=\infty$.
+\item[\textup{(d)}] Every limit point of Theorem~\ref{th:soft}(c) satisfies
+$0\le\la\varphi(f)\varphi(f')\ra\le C_{f,f'}e^{-m_*d}$ for $f,f'\ge0$ with supports at
+$\ell^\infty$-distance $d$, and $|\Cov(F,F')|\le C_{F,F'}e^{-m_*d}$ for bounded Lipschitz
+functions $F,F'$ of finitely many smeared fields supported at distance $d$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:exit} it suffices to take $t=\infty$, and we may decrease the coupling:
+replace $W_B$ by $\lambda W_S$ with $\lambda\in(0,1]$ and $S\subset B=B_R(w)$ the block of side
+$\ell_\mu$ whose centre is at distance $R/2$ from $w$ along the first axis. On $S$ one has
+$0<h_-\le h_w\le h_+<\infty$ with universal $h_\pm$, because $h_w$ is close to the Green
+function of the square, and $S$ stays away from $w$ and from $\partial B$. Put
+$\vartheta=h_-/h_+$ and $X_\pm=\frac{\lambda\mu}8\Y^\eps_\pm(S)$, so that $\lambda W_S=X_++X_-$.
+With $X^h_\pm=\frac{\lambda\mu}8T_\eps^{1/2}\eps^4\sum_{x\in S}h_w(x)e^{\pm2\varphi_x}$,
+\begin{align*}
+ \partial_{h_w}\partial_{\one}W-\partial_{h_w}W\,\partial_{\one}W
+   &=4(X^h_++X^h_-)-4(X^h_+-X^h_-)(X_+-X_-)\\
+   &\ge4h_-(X_++X_-)-4h_+(X_+^2+X_-^2).
+\end{align*}
+By \eqref{eq:exitgauss}, the symmetry $\varphi\to-\varphi$ and $\E^De^{-W}\le1$,
+\[
+  1-\theta_B(w)\ \ge\ 8h_+\,\E^D\big[(\vartheta X_+-X_+^2)e^{-X_+-X_-}\big].
+\]
+Under $\E^D$ the field on $S$, rescaled to unit side, is of class $\mathcal G(c_0)$ with
+non-negative covariance (Lemma~\ref{lem:lattice}(c)), and by \eqref{eq:scaling}
+$X_\pm=\lambda a_\eps\Y^\eta_\pm$ with $\eta=\eps/\ell_\mu$ and
+$a_\eps=\frac\mu8\ell_\mu^4(T_\eps/T_\eta)^{1/2}\to1$. Choose $\lambda=1/(a_\eps y_*)\le1$ with
+$y_*$ from Lemma~\ref{lem:ht}. Then the expectation is $\Psi_\vartheta(y_*)\ge y_a^{-2}$, and
+(a) holds with $\delta=8h_+y_a^{-2}$.
+
+(b) Let $|x-y|_\infty\ge5R$ and $x_0=x$. As long as $|x_k-y|_\infty>2R$, Lemma~\ref{lem:SL} with
+$B=B_R(x_k)$ and (a) give a point $x_{k+1}$ with $|x_{k+1}-x_k|_\infty=R+\eps$ and
+$\la\varphi_{x_k}\varphi_y\ra\le(1-\delta)\la\varphi_{x_{k+1}}\varphi_y\ra$. This can be done at
+least $(|x-y|_\infty-2R)/(R+\eps)\ge|x-y|_\infty/(2R)$ times, and ends at a point $w$ with
+$|w-y|_\infty\ge R/2$. It remains to show $\la\varphi_w\varphi_y\ra\le C$ for such $w$. Apply
+\eqref{eq:SL} with $B=B_r(w)$ for each $r\in[R/16,R/8]$. Since
+$\la\varphi_w\varphi_z\ra^D_B$ is at most the free Dirichlet Green function, the weights are
+dominated by harmonic measure, which is at most $C\eps/r$ per boundary site. Averaging over
+$r$ gives $\la\varphi_w\varphi_y\ra\le\la\varphi(a_w)\varphi_y\ra$ for a density
+$0\le a_w\le CR^{-2}$ supported in $B_{R/4}(w)$. Doing the same at $y$ and using (GKS) and
+Theorem~\ref{th:soft}(a), whose upper bound holds for all $t$ by (GKS),
+$\la\varphi_w\varphi_y\ra\le\la\varphi(a_w)\varphi(a_y)\ra\le C$.
+
+(c) By (GKS) $\chi_t\le\chi_\infty$. By translation invariance and
+Theorem~\ref{th:soft}(a), $\int_{|x|_\infty\le5R}\la\varphi_0\varphi_x\ra\dd x\le CR^2$, and the
+rest is at most $CR^2$ by (b). The lower bound is \eqref{eq:chilower} for a block $B$ of side
+$\ell_\mu$, $\chi_t\ge(t^{-1}+4\la W_B\ra_t/|B|)^{-1}$, together with
+$\la W_B\ra_t\le2/K_0(2y_0)$ from the proof of Theorem~\ref{th:soft}(a).
+
+(d) The first bound follows from (b) by integration and passes to the limit by uniform
+integrability. The second follows from Newman's inequality \cite{New80} for (FKG) measures,
+$|\Cov(F,F')|\le\sum_{x,y}\|\partial_xF\|_\infty\|\partial_yF'\|_\infty\Cov(\varphi_x,\varphi_y)$.
+\end{proof}
+
+Theorem~\ref{th:gap} shows that the renormalised model is massive. The bounds (c) show that the
+scale $\mu^{-1/4}$ is the true correlation length in the sense of the susceptibility:
+$\chi\asymp\mu^{-1/2}$. The constant $c_*$ produced by the proof is small and of no
+significance; the conjectured value of the mass is in Section~\ref{sec:open}.
+
+\begin{corollary}[No other multiplicative renormalisation]\label{cor:tri}
+Let $b=1$ and let $g_\eps>0$ be any sequence of couplings, and write
+$r_\eps=g_\eps/(\eps^2T_\eps^{1/2})$.
+\begin{itemize}
+\item[\textup{(i)}] If $r_\eps\to0$, the interaction vanishes as in Theorem~\ref{th:trivial}: with a
+mass the limit is the massive free field, and the massless susceptibility diverges.
+\item[\textup{(ii)}] If $r_\eps\to\mu/4\in(0,\infty)$, the conclusions of
+Theorems~\ref{th:soft} and~\ref{th:gap} hold.
+\item[\textup{(iii)}] If $r_\eps\to\infty$, then $\la\varphi(f)^2\ra\to0$ for every bounded $f$
+with compact support: the field vanishes in the limit.
+\end{itemize}
+In particular no choice of $g_\eps$ produces a limit which is massless and not free.
+\end{corollary}
+\begin{proof}
+(i) Step 1 of the proof of Theorem~\ref{th:trivial} used only $W_B\to0$ in probability, which
+holds since $W_B=\frac12r_\eps(\Y_++\Y_-)$. (ii) By (GKS) the model is squeezed between the models
+\eqref{eq:SHg} with $\mu(1\pm\kappa)$, and all bounds are monotone or stable under this change.
+(iii) By (GKS), for every $\mu_0$ and $\eps$ small, $\la\bar\varphi_B^2\ra$ is at most its value in
+the model \eqref{eq:SHg} with $\mu_0$, which is at most $\chi_\infty/|B|\le C\mu_0^{-1/2}|B|^{-1}$ by
+Theorem~\ref{th:gap}(c). Let $\mu_0\to\infty$.
+\end{proof}
+
+\subsection{Log-Sobolev inequality}
+\begin{corollary}[conditional on \ABBD]\label{cor:lsi}
+Assume the criterion of \ABBD: if $m^2:=t_0^{-1}-\chi_{t_0}t_0^{-2}>0$ for some $t_0$, uniformly
+in $\eps$ and $L$, then the massless lattice measure satisfies a log-Sobolev inequality with
+constant $\gamma$, $\gamma^{-1}\le m^{-2}+t_0$, in the normalisation of \ABBD. Then the
+renormalised model at $b=1$ satisfies a log-Sobolev inequality uniformly in $\eps\le\eps_0(\mu)$
+and $L$, with $\gamma\ge c\,\mu^{1/2}$.
+\end{corollary}
+\begin{proof}
+Take $t_0=2C\mu^{-1/2}$ with $C$ from Theorem~\ref{th:gap}(c). Then $\chi_{t_0}\le t_0/2$ and
+$m^2\ge1/(2t_0)$.
+\end{proof}
+In \ABBD\ the criterion is derived from the Polchinski flow, the Brascamp--Lieb bound
+$\chi_s\le s$ and the Ding--Song--Sun inequality \cite{ABBDdss}. As far as I could see, the
+restriction $b^2<1/2$ is used there only to verify $\chi_{t_0}<t_0$ by a second-moment computation. I checked the
+convexity step of that argument, $\operatorname{Hess}S_{t_0}\ge m^2\dot C_{t_0}^{-1}$, but not
+the rest, hence the label ``conditional''.
+
+\begin{remark}[Direct bounds on the susceptibility]\label{rem:loc}
+Two further facts are worth recording. First, the gap in the susceptibility can be proved
+without the Simon--Lieb inequality: by (GKS), translation invariance and Gaussian integration
+by parts, for any block $B$ and $h=C_t\one_B$,
+\[
+  1-\frac{\chi_t}t\ \ge\ \frac1{t|B|}\,\E_{P_t}\Big[\big(\partial_h^2W_B-(\partial_hW_B)^2\big)e^{-W_B}\Big],
+\]
+and the right-hand side is bounded below by Lemma~\ref{lem:ht} exactly as in the proof of (a).
+Second, the single-site potentials are in the class of Ellis, Monroe and Newman \cite{EMN}, so
+the Lebowitz inequality holds. It gives $\frac{d}{dt}\chi_t\le\chi_t^2/t^2$, that is,
+$t\mapsto\chi_t^{-1}-t^{-1}$ is non-decreasing. A gap at one value $t_0$ therefore bounds the
+massless susceptibility: $\chi_\infty\le(\chi_{t_0}^{-1}-t_0^{-1})^{-1}$.
+\end{remark}
+
+\subsection{The subcritical range}
+The same proof works for $b<1$, where the chaos has a finite mean and moments of order
+$p<1/b^2$, and gives exponential decay in the whole subcritical range. For $b^2<1/2$ this is
+contained in \ABBD, and for $\frac12\le b^2<1$ the moment estimate used below is the one
+anticipated there in the remark following their susceptibility bound.
+
+\begin{theorem}[$0<b<1$]\label{th:sub}
+Let $0<b<1$ with the Wick coupling \eqref{eq:W}. There are $\lambda_b,\delta_b,c_b>0$ and
+$\eps_0(\mu,b)>0$ such that with $R=2(8b^2\lambda_b/\mu)^{1/(2+2b^2)}$, for $\eps\le\eps_0$,
+$L\ge8R$ and $t\in(0,\infty]$: $\theta_{B_R(w)}(w)\le1-\delta_b$, the two-point function decays
+exponentially with rate at least $c_b\,\mu^{1/(2+2b^2)}$, and
+$\chi_t\le C_b\,\mu^{-1/(1+b^2)}$. Consequently the hypothesis of the criterion of \ABBD\ in
+Corollary~\ref{cor:lsi} is satisfied for all $b^2<1$.
+\end{theorem}
+\begin{proof}
+Lemmas~\ref{lem:SL} and~\ref{lem:exit} hold for all $b$. With $S$ as before, of side
+$s=R/2$, and $X_\pm=\frac g2\int_Se^{\pm2b\varphi}$, scaling gives $X_\pm=\lambda_bM_\pm$ with
+$M_\pm=\eta^{2b^2}\int_{S_1}e^{\pm2b\varphi}$ computed from the rescaled field, $\eta=\eps/s$, and
+the computation in the proof of Theorem~\ref{th:gap}(a) gives
+$1-\theta\ge8b^2h_+\E^D[(\vartheta X_+-X_+^2)e^{-X_+-X_-}]$. Fix
+$p\in(1,\min(2,1/b^2))$. Then $\E M_\pm\ge c$, and $\E M_\pm^p\le C_p$ uniformly in $\eta$ by
+Lemma~\ref{lem:kahane} with the convex function $u^p$ and the moment bounds for subcritical
+chaos \cite{Kah,RV}. Using $x^2e^{-x}\le x^p$ and $1-e^{-x}\le x^{p-1}$,
+\[
+ \E^D\big[(\vartheta X_+-X_+^2)e^{-X_+-X_-}\big]\ \ge\ \vartheta\lambda_b(c-C\lambda_b^{p-1})-C_p\lambda_b^p>0
+\]
+for $\lambda_b$ small. The remaining steps are as before; the bound on block averages needed at
+the end of the iteration follows from \eqref{eq:locbound} with $s=1$, which requires only a
+negative moment of order $1/(2b)$ of the block mass.
+\end{proof}
+As $b\uparrow1$ the constants degenerate, because $p\downarrow1$ and $C_p\to\infty$. This is
+consistent with the conjectured behaviour $m\propto(1-b)^{1/4}\mu^{1/(2+2b^2)}$, and
+Theorem~\ref{th:gap} is the statement that survives at $b=1$ after the renormalisation
+$\mu\to\mu/(1-b)$ of Theorem~\ref{th:finite}(d).
+
+\section{The finite-volume criterion of \M\ and numerical results}\label{sec:criterion}
+
+Theorem~\ref{th:gap} is qualitative: its constant is tiny. The manuscript \M\ contains a
+criterion of a different kind, which turns one number computed on one torus into an explicit
+lower bound on the mass. It is stated there for the sine-Gordon field, but its proof uses only
+the transfer-matrix structure, which the sinh-Gordon model shares.
+
+\subsection{The criterion}
+For integers $n,w$ let $Z(n,w)$ be the canonical trace on the $n\times w$ lattice torus,
+\begin{equation}\label{eq:trace}
+ Z(n,w)=\int_{\R^{nw}}\exp\Big[-\frac1{4\pi}\sum_{x\sim y}(\varphi_x-\varphi_y)^2
+         -g_{\rm lat}\sum_x\cosh(2b\varphi_x)\Big]\prod_xd\varphi_x ,
+\end{equation}
+where $g_{\rm lat}=g\eps^2$ is the coupling per site. Following \M, define for a torus $T$ with
+$n\times w$ sites, and $2T$ with $2n\times2w$ sites at the same mesh,
+\begin{equation}\label{eq:defectD}
+  D(T)=4\log Z(T)-\log Z(2T).
+\end{equation}
+A factor $e^{c|T|}$ in the normalisation of $Z$ cancels in $D$.
+
+\begin{proposition}[from \M]\label{pr:criterion}
+Let $b>0$ and $g_{\rm lat}>0$.
+\begin{itemize}
+\item[\textup{(i)}] $Z(n,w)=\Tr K_w^{\,n}=\Tr K_n^{\,w}$, where $K_w$ is the operator on $L^2(\R^w)$
+with kernel
+\begin{gather*}
+ K_w(\varphi,\varphi')=e^{-U(\varphi)/2}e^{-|\varphi-\varphi'|^2/4\pi}e^{-U(\varphi')/2},\\
+ U(\varphi)=\frac1{4\pi}\sum_j(\varphi_j-\varphi_{j+1})^2+g_{\rm lat}\sum_j\cosh(2b\varphi_j).
+\end{gather*}
+$K_w$ is positive, trace class and positivity improving.
+\item[\textup{(ii)}] Consequently the doubling argument of \M\ applies. With
+$p(n,w)=2\log Z(n,w)-\log Z(2n,w)\ge0$ and $q(n,w)=2\log Z(n,w)-\log Z(n,2w)\ge0$ one has
+$D=2p(n,w)+q(2n,w)$, and \textup{[M, Theorem ``One square at one physical length'']} reads:
+if for some physical length $M$
+\begin{equation}\label{eq:onesq}
+  2\log Z(M,2M)-\log Z(2M,2M)\le\log\tfrac54
+\end{equation}
+on all sufficiently fine meshes, which holds in particular if the square defect has a limit
+with $D(T(M,M))<\log\frac54=0.2231$, then on the cylinders of circumference $2^j\,64M$ the gap
+of the transfer matrix is at least $1/(8M)$ in physical units.
+\item[\textup{(iii)}] With $N=nw$, $\psi$ the mean-zero free field on the torus and
+$S_\pm=\sum_xe^{\pm2b\psi_x}$,
+\begin{equation}\label{eq:Zformula}
+  Z(n,w)=\sqrt N\,(2\pi)^{N-1}\,{\det}'(-\Delta)^{-1/2}\;\frac1b\,
+         \E^\perp\Big[K_0\big(g_{\rm lat}(S_+S_-)^{1/2}\big)\Big].
+\end{equation}
+\end{itemize}
+\end{proposition}
+\begin{proof}
+(i) The Gaussian kernel is positive definite, so $K_w=e^{-U/2}\Gamma e^{-U/2}$ is a positive
+operator, and it is the product of the two Hilbert--Schmidt operators $e^{-U/2}\Gamma^{1/2}$ and
+its adjoint because $\int e^{-U}<\infty$. The lattice is invariant under the exchange of the
+axes. (ii) The proofs in \M\ of the two theorems quoted use only the two positive traces: with
+normalised eigenvalue weights $t_i$ of a cylinder, $p=-\log\sum_it_i^2$, and doubling the
+length gives $e^{p'}-1\le U(e^p-1)$, $U(s)=s^2/(2-s^2)$. I have followed this algebra but not
+re-derived every step of \M; the statement is quoted from there. (iii) is \eqref{eq:zm} with
+the Gaussian integral over the non-zero modes written out; $\sqrt N$ is the Jacobian of the mean.
+\end{proof}
+
+For the square torus of side $M$ with $n^2$ sites, \eqref{eq:Zformula} gives
+\begin{equation}\label{eq:Dformula}
+  D(T(M,M))=D_0(n)+4\log\mathcal K_n-\log\mathcal K_{2n},\qquad
+  \mathcal K_n=\E^\perp\Big[K_0\big(g_{\rm lat}(S_+S_-)^{1/2}\big)\Big]_{n\times n},
+\end{equation}
+where $D_0(n)$ is the Gaussian part. It converges to $-3\log(2\pi|\eta(i)|^2)=-3.9316$, with
+$\eta$ the Dedekind function; the lattice values are $-3.9279$, $-3.9307$, $-3.9314$, $-3.9315$ for
+$n=16,32,64,128$. Under \eqref{eq:SHg}, $g_{\rm lat}=\tilde\lambda\,n^{-4}(\log n)^{1/2}$ with
+$\tilde\lambda=\mu M^4/4$. The expectations $\mathcal K_n$ are computed by Monte Carlo
+(Appendix~\ref{app:num}).
+
+A hypothesis of this kind has not been verified rigorously here. It could in principle be
+proved along the lines of Section~\ref{sec:gap}, but controlling partition functions to the
+required precision is a different task from controlling correlations.
+
+\subsection{What the defect measures}
+For a free boson of mass $m$ on the lattice the defect is explicit,
+$D_{\rm free}(x)=-2\sum_k\log(\hat\lambda_k+m^2)|_{n}+\frac12\sum_k\log(\hat\lambda_k+m^2)|_{2n}$
+with $x=mM$, and $D_{\rm free}(x)\simeq\frac{8x}\pi K_1(x)$ for large $x$. In a massive theory
+with a single particle the leading finite-size correction is the same, so inverting $D_{\rm free}$
+turns a measured defect into an estimate of $x=mM$. The threshold $\log\frac54$ corresponds to
+$x=3.517$. Moreover $\log Z(2T)\simeq-\mathcal E\,|2T|$ for large tori, where $\mathcal E$
+is the bulk energy density relative to the free massless field, so
+$\mathcal EM^2\simeq\frac14(\log(2\pi|\eta(i)|^2)-\log\mathcal K_{2n})$.
+
+\begin{observation}[validation at $b=\frac12$]
+For the Wick-ordered model at $b=\frac12$, where \ABBD\ applies and the mass formula of
+\cite{FLZZ,Zam06} and the bulk energy $\mathcal E=m^2/(8\sin\frac{\pi b^2}{1+b^2})$ are
+available, the measured values agree with the predictions, see Table~\ref{tab:half}. The bulk
+energy agrees to better than $1\%$. The inferred mass agrees to $1$--$2\%$ for $2.8\le x\le5$; for smaller $x$ higher finite-size
+corrections matter, and for larger $x$ the statistical error dominates. This
+validates the code, the conversion constant $c_{\rm lat}=\gamma_E+\frac32\log2$ between lattice
+and continuum normalisations, and the interpretation of $D$.
+\end{observation}
+
+\begin{table}[ht]\centering
+\begin{tabular}{rcccc}
+\toprule
+$\lambda$ & $D$ ($n=64$) & $D_{\rm free}(m_{\rm pred}M)$ & $\mathcal EM^2$ ($n=64$) & predicted $\mathcal EM^2$\\
+\midrule
+0.5 & 0.752(5) & 0.810 & 0.971 & 0.979\\
+1 & 0.410(7) & 0.425 & 1.701 & 1.705\\
+2 & 0.176(6) & 0.182 & 2.963 & 2.968\\
+4 & 0.062(7) & 0.059 & 5.158 & 5.168\\
+8 & 0.009(10) & 0.013 & 8.970 & 8.998\\
+\bottomrule
+\end{tabular}
+\caption{$b=\frac12$, Wick coupling $g_{\rm lat}=\lambda n^{-5/2}$, i.e.\ $\lambda=\mu M^{5/2}$.
+Predictions use the mass formula of \cite{FLZZ} with
+$\mu_{\rm ph}=\frac\lambda2e^{2b^2c_{\rm lat}}$; $m_{\rm pred}M=2.146,2.831,3.736,4.930,6.505$.}
+\label{tab:half}
+\end{table}
+
+\begin{observation}[$b=1$ with \eqref{eq:SH}]\label{obs:b1}
+Table~\ref{tab:one} shows the defect of the renormalised $b=1$ model.
+\begin{itemize}
+\item[\textup{(1)}] At fixed $\tilde\lambda$ the defect is stable under four successive halvings of
+the mesh, as it should be if \eqref{eq:SH} is the right renormalisation. With the Wick coupling
+instead, $\mathcal K_n\to\infty$ and the defect drifts towards its free value.
+\item[\textup{(2)}] For $\tilde\lambda=1$, that is $\mu M^4=4$, the defect is $0.111(7)$ at
+$n=128$, a factor two below the threshold $0.2231$. If the limit is as the data indicate,
+Proposition~\ref{pr:criterion} gives $m\ge1/(8M)=0.088\,\mu^{1/4}$.
+\item[\textup{(3)}] The inferred values satisfy $mM\approx4.25\,\tilde\lambda^{1/4}$: the ratios
+between successive $\tilde\lambda$ are $1.19$ and $1.20$--$1.23$, against $2^{1/4}=1.189$.
+So $m\approx3.0\,\mu^{1/4}$, to be compared with the conjectured $3.046\,\mu^{1/4}$ of
+Section~\ref{sec:open}.
+\item[\textup{(4)}] The bulk energy scales as $\tilde\lambda^{1/2}$ (ratios $1.425$ and $1.424$
+at $n=128$, against $\sqrt2$) and $\mathcal E/m^2$ is between $0.11$ and $0.12$ on these lattices. The
+convergence in the mesh is logarithmic, as expected from \eqref{eq:scaling}: linear
+extrapolation in $1/\log n$ of $\mathcal EM^2$ at $\tilde\lambda=1$ gives $2.24$--$2.26$, against the
+conjectured $m^2M^2/8=2.320$.
+\end{itemize}
+\end{observation}
+
+\begin{table}[ht]\centering
+\begin{tabular}{rrcccc}
+\toprule
+$\tilde\lambda$ & $n$ & $D$ & $x=mM$ (inferred) & $\mathcal EM^2$ & $\mathcal E/m^2$\\
+\midrule
+0.5 & 16 & 0.2202(37) & 3.53 & 1.434 & 0.115\\
+0.5 & 32 & 0.2155(39) & 3.55 & 1.463 & 0.116\\
+0.5 & 64 & 0.2124(40) & 3.57 & 1.482 & 0.116\\
+0.5 & 128 & 0.2125(58) & 3.57 & 1.496 & 0.117\\
+\midrule
+1 & 16 & 0.1157(41) & 4.22 & 2.049 & 0.115\\
+1 & 32 & 0.1177(44) & 4.20 & 2.088 & 0.118\\
+1 & 64 & 0.1132(47) & 4.24 & 2.114 & 0.118\\
+1 & 128 & 0.1109(68) & 4.26 & 2.132 & 0.117\\
+\midrule
+2 & 16 & 0.0536(60) & 5.03 & 2.928 & 0.116\\
+2 & 32 & 0.0575(67) & 4.96 & 2.980 & 0.121\\
+2 & 64 & 0.0497(70) & 5.12 & 3.014 & 0.115\\
+2 & 128 & 0.0434(103) & 5.26 & 3.036 & 0.110\\
+\bottomrule
+\end{tabular}
+\caption{$b=1$, coupling \eqref{eq:SHg}, $\tilde\lambda=\mu M^4/4$; $4\times10^5$ samples per
+entry ($2\times10^5$ for $n=128$). Threshold of the criterion: $D<0.2231$. Conjectured values:
+$mM=3.62,\,4.31,\,5.12$, $D_{\rm free}=0.202,\,0.106,\,0.049$ and
+$\mathcal EM^2=1.641,\,2.320,\,3.281$ for $\tilde\lambda=0.5,\,1,\,2$.}
+\label{tab:one}
+\end{table}
+
+\section{The case \texorpdfstring{$b>1$}{b>1}}\label{sec:bgt1}
+
+\subsection{What is proved}
+With the Wick counterterm the model is trivial for every $b\ge1$ (Theorem~\ref{th:trivial}).
+Lemmas~\ref{lem:SL} and~\ref{lem:exit} hold for all $b$, so the Simon--Lieb criterion is
+available, but the estimate of Section~\ref{sec:gap} is not: see Remark~\ref{rem:bgap}.
+The interesting question is what the right normalisation is and what it produces.
+
+\subsection{The extremal normalisation and freezing}
+For $b>1$ the sum $\sum_xe^{2b\varphi_x}$ is carried by the near-maxima of the field. The
+maximum of the lattice field on a bounded region is $m_\eps+O(1)$ with
+$m_\eps=2T_\eps-\frac34\log T_\eps$ \cite{BDZ,BL18}. With the coupling \eqref{eq:E},
+\[
+  W_\Lambda=\frac{\mu}{8b^2}\big(\Sigma^\eps_++\Sigma^\eps_-\big),\qquad
+  \Sigma^\eps_\pm=\sum_{x\in\Lambda}e^{2b(\pm\varphi_x-m_\eps)} ,
+\]
+so the interaction is a function of the extremal processes
+$\eta^\eps_\pm=\sum_x\delta_{(x,\pm\varphi_x-m_\eps)}$ of $\pm\varphi$. For the lattice free
+field with Dirichlet boundary conditions these converge to Cox cluster processes \cite{BL18}:
+the local maxima form a Poisson process with intensity $Z(dx)\otimes e^{-2h}dh$, where $Z$ is a
+random measure which is a multiple of the critical chaos \cite{BGL}, and each local maximum
+carries an independent cluster. The analogous statement for supercritical chaos of
+$\star$-scale invariant fields is the freezing theorem of \cite{MRV}. We use the following form.
+
+\smallskip\noindent\textbf{Assumption (F).} \emph{In finite volume, under the free field,
+$(\varphi^\eps,\eta^\eps_+,\eta^\eps_-)$ converges in law to $(\varphi,\eta_+,\eta_-)$, where,
+conditionally on $\varphi$, $\eta_+$ and $\eta_-$ are independent,
+$\eta_\pm=\sum_i\sum_j\delta_{(x_i^\pm,\,h_i^\pm+d_{ij}^\pm)}$, the points $(x^\pm_i,h^\pm_i)$
+form a Poisson process of intensity $c_\star M'_\pm(dx)\otimes e^{-2h}dh$ with $M'_\pm$ the
+critical chaos of $\pm\varphi$, and the clusters $(d^\pm_{ij})_j\subset(-\infty,0]$ are
+independent copies of a fixed point process. Moreover
+$\Sigma^\eps_\pm\to\sum_ie^{2bh^\pm_i}\Theta^\pm_i$ jointly, with
+$\Theta_i^\pm=\sum_je^{2bd^\pm_{ij}}$.}
+
+\begin{proposition}[Freezing; conditional on (F)]\label{pr:freezing}
+Let $b>1$ and assume \textup{(F)}. For bounded continuous $F$,
+\begin{gather*}
+ \lim_{\eps\to0}\E\big[F(\varphi^\eps)e^{-W_\Lambda}\big]
+ =\E\Big[F(\varphi)\exp\big(-\mu''(M'_+(\Lambda)+M'_-(\Lambda))\big)\Big],\\
+ \mu''=\frac{c_\star}2\,\Gamma\Big(1-\frac1b\Big)\,\E\big[\Theta^{1/b}\big]\Big(\frac{\mu}{8b^2}\Big)^{1/b}.
+\end{gather*}
+So the finite-volume limit of the model with \eqref{eq:E} is the $b=1$ model
+\eqref{eq:nu0} with $\mu'=\mu''\propto\mu^{1/b}$.
+\end{proposition}
+\begin{proof}
+By (F) and bounded convergence the limit is
+$\E[F(\varphi)\prod_\pm\E(e^{-\kappa\sum_ie^{2bh_i^\pm}\Theta_i^\pm}\mid\varphi)]$ with
+$\kappa=\mu/(8b^2)$. By the Laplace functional of a Poisson process with independent marks,
+\[
+ \E\Big(e^{-\kappa\sum_ie^{2bh_i}\Theta_i}\,\Big|\,\varphi\Big)
+ =\exp\Big[-c_\star M'(\Lambda)\,\E\!\int_\R\big(1-e^{-\kappa\Theta e^{2bh}}\big)e^{-2h}\dd h\Big],
+\]
+and the substitution $u=\kappa\Theta e^{2bh}$ gives
+$\int(1-e^{-\kappa\Theta e^{2bh}})e^{-2h}dh=\frac{(\kappa\Theta)^{1/b}}{2b}\int_0^\infty(1-e^{-u})u^{-1-1/b}du
+=\frac12\Gamma(1-\frac1b)(\kappa\Theta)^{1/b}$.
+\end{proof}
+
+The mechanism is the usual one: after integrating out the positions of the extreme values,
+which are conditionally Poisson, the weight depends on the field only through the critical
+measure. In particular:
+\begin{itemize}
+\item the coupling in \eqref{eq:E} has dimension $4b$, and the mass is $m\propto\mu^{1/(4b)}$;
+\item the continuum theories for $b>1$ are all the same as the $b=1$ theory, so dimensionless
+quantities such as $\mathcal E/m^2=\frac18$ do not depend on $b$;
+\item there is no duality $b\to1/b$ for the lattice definition: the dual of $b>1$ would have
+$m\propto\mu^{1/(2+2b^2)}$ and $\mathcal E/m^2=1/(8\sin\frac{\pi b^2}{1+b^2})$.
+\end{itemize}
+
+\begin{observation}[$b=1.25,\,1.5,\,2$]\label{obs:bgt1}
+Table~\ref{tab:bgt1} shows the defect \eqref{eq:Dformula} with
+$g_{\rm lat}=\lambda\,n^{-4b}(\log n)^{3b/2}$, $\lambda=\mu M^{4b}/(4b^2)$. The inferred mass
+scales as $\lambda^{\alpha}$ with $\alpha=0.20,\,0.17,\,0.13$ for $b=1.25,\,1.5,\,2$, against
+$\frac1{4b}=0.200,\,0.167,\,0.125$ and the dual values $0.195,\,0.154,\,0.100$. The ratio
+$\mathcal E/m^2$ is $0.10$--$0.11$ for all three values of $b$; the $b=1$ model gives
+$0.115$--$0.118$ on lattices of the same size and $\frac18$ in the limit, while the dual
+formula would give $0.133,\,0.152,\,0.213$. The bulk energy scales as $\lambda^{0.42},
+\lambda^{0.35},\lambda^{0.27}$, against $\frac1{2b}=0.40,\,0.33,\,0.25$. The data support
+freezing and are incompatible with duality at $b=2$. The convergence in the mesh is visibly
+slower than at $b=1$.
+\end{observation}
+
+\begin{table}[ht]\centering
+\begin{tabular}{rrcccc}
+\toprule
+$b$ & $\lambda$ & $D$ & $x=mM$ (inferred) & $\mathcal EM^2$ & $\mathcal E/m^2$\\
+\midrule
+1.25 & 0.03 & 0.4574(61) & 2.75 & 0.799 & 0.105\\
+1.25 & 0.10 & 0.2231(64) & 3.52 & 1.325 & 0.107\\
+1.25 & 0.30 & 0.0969(93) & 4.41 & 2.102 & 0.108\\
+\midrule
+1.5 & 0.03 & 0.3811(65) & 2.95 & 0.896 & 0.103\\
+1.5 & 0.10 & 0.2016(73) & 3.63 & 1.372 & 0.104\\
+1.5 & 0.30 & 0.1007(107) & 4.36 & 2.023 & 0.106\\
+\midrule
+2 & 0.03 & 0.2799(75) & 3.28 & 1.089 & 0.102\\
+2 & 0.10 & 0.1694(92) & 3.81 & 1.503 & 0.104\\
+2 & 0.30 & 0.0981(134) & 4.39 & 2.015 & 0.104\\
+\bottomrule
+\end{tabular}
+\caption{$b>1$ with the extremal coupling, $n=64$, $2\times10^5$ samples per entry.}
+\label{tab:bgt1}
+\end{table}
+
+\begin{remark}[Towards a proof for $b>1$]\label{rem:bgap}
+Two steps are missing. The first is (F), in particular the joint convergence with the field and
+the conditional independence of the positive and negative extremes. The second concerns a direct
+proof of the mass gap. In the estimate of Lemma~\ref{lem:ht} the mass of the supercritical
+chaos has a tail of index $\frac1b<1$, for which the truncated first and second moments are of
+the same order, with ratio $1-\frac1b$ at weak coupling. The crude comparison
+$h_-\le h_w\le h_+$ then needs $h_-/h_+>1-\frac1b$ and matching constants in the tail
+asymptotics, which a Kahane comparison does not give. A proof would have to use the exact
+weight $h_w$ and the Poisson structure. By contrast, tightness and non-Gaussianity, as in
+Theorem~\ref{th:soft}, should follow from \cite{MRV} by the method of Section~\ref{sec:gauss}.
+\end{remark}
+
+\section{Conjectures and open problems}\label{sec:open}
+
+\begin{conjecture}[Identification at $b=1$]\label{conj:id}
+The measures $\nu_{\eps,L}$ with the coupling \eqref{eq:SHg} converge as $\eps\to0$,
+$L\to\infty$. The limit is invariant under rotations and is the sinh-Gordon quantum field theory at
+its self-dual point: one particle of mass
+\begin{equation}\label{eq:massconj}
+  m=\frac{16\sqrt\pi}{\Gamma(1/4)^2}\Big(\frac{\pi\mu'}2\Big)^{1/4}=2.4153\,\mu'^{1/4}
+   =3.0464\,\mu^{1/4},\qquad \mu'=\frac{\mu\,e^{2c_{\rm lat}}}{4\sqrt{2\pi}},
+\end{equation}
+bulk energy density $\mathcal E=m^2/8$ relative to the free massless field, and two-particle
+$S$-matrix $S(\theta)=(\sinh\theta-i)/(\sinh\theta+i)$.
+\end{conjecture}
+
+The formula \eqref{eq:massconj} is the limit $b\uparrow1$ of the mass formula of
+\cite{FLZZ,Zam06},
+\[
+ m=\frac{4\sqrt\pi}{\Gamma\big(\frac1{2+2b^2}\big)\Gamma\big(1+\frac{b^2}{2+2b^2}\big)}
+   \Big(-\frac{\pi\mu_{\rm ph}\Gamma(1+b^2)}{\Gamma(-b^2)}\Big)^{\frac1{2+2b^2}},
+\]
+taken along $\mu_{\rm ph}(1-b)=\mu'/4$, which is the scaling of Theorem~\ref{th:finite}(d):
+$-1/\Gamma(-b^2)\sim2(1-b)$ and $\Gamma(\frac54)=\frac14\Gamma(\frac14)$. Here $\mu_{\rm ph}$
+multiplies the exponentials normal ordered with respect to the covariance $-\log|x-y|$. The
+bulk energy and the $S$-matrix are the standard expressions
+$\mathcal E=m^2/(8\sin\pi a)$ and $S=(\sinh\theta-i\sin\pi a)/(\sinh\theta+i\sin\pi a)$ with
+$a=b^2/(1+b^2)=\frac12$. What is proved is weaker but consistent: existence of limit points,
+non-Gaussianity, a mass gap of order $\mu^{1/4}$ and $\chi\asymp\mu^{-1/2}$. The numerics of
+Section~\ref{sec:criterion} agree with \eqref{eq:massconj} within a few percent, the
+discrepancy being of the size of the logarithmic corrections in the mesh.
+
+\begin{conjecture}[$b>1$]
+Assumption \textup{(F)} holds, and with the coupling \eqref{eq:E} the model at any $b>1$ has the
+same continuum limit as the $b=1$ model, with $\mu'\propto\mu^{1/b}$.
+\end{conjecture}
+
+\paragraph{Open problems.}
+\begin{enumerate}
+\item \emph{Uniqueness and Euclidean invariance.} Theorem~\ref{th:soft} gives limit points, and
+Theorem~\ref{th:gap} gives exponential clustering for all of them. Uniqueness of the limit and
+rotation invariance are open. A natural route is convergence of the lattice critical chaos
+jointly with the field (Remark~\ref{rem:H}), which identifies the finite-volume limit, followed
+by a removal of the volume cutoff using the uniform exponential decay.
+\item \emph{The constant.} Verify the hypothesis \eqref{eq:onesq} of the criterion of \M\
+rigorously at $\mu M^4=4$. This would give $m\ge0.088\,\mu^{1/4}$. Prove or disprove
+\eqref{eq:massconj}.
+\item \emph{Log-Sobolev inequality.} Make Corollary~\ref{cor:lsi} unconditional, at $b=1$ and for
+$\frac12\le b^2<1$, by checking the argument of \ABBD\ in this range.
+\item \emph{$b>1$.} Prove (F), and a mass gap with the coupling \eqref{eq:E}.
+\item \emph{Hierarchical models.} The appendix of \cite{ABHZ} asks whether the hierarchical
+model with critical or supercritical normalisation is massless. The results here suggest the
+same dichotomy as in Corollary~\ref{cor:tri}: free and massless with the subcritical
+normalisation continued to $b=1$, massive with the Seneta--Heyde normalisation. The proof of
+Section~\ref{sec:gap} uses only the Simon--Lieb inequality and two-sided bounds on the truncated
+mean of the chaos, and should adapt to the hierarchical setting.
+\end{enumerate}
+
+\appendix
+\section{Numerical methods and checks}\label{app:num}
+
+\paragraph{Monte Carlo for $\mathcal K_n$.} The mean-zero massless field on the $n\times n$
+torus is sampled exactly by a fast Fourier transform. To reduce the variance of
+$K_0(g_{\rm lat}(S_+S_-)^{1/2})$, which is dominated by fields with small extreme values, the
+samples are drawn from the Gaussian measure with precision $-\frac1{2\pi}\Delta+\mu_s$ on
+mean-zero fields and reweighted; $\mu_s$ is a multiple (between $\frac12$ and $2$) of
+$2\pi/n^2$ chosen to maximise the effective sample size, which was between $8\times10^3$ and
+$3\times10^5$ for the entries of Tables~\ref{tab:half}--\ref{tab:bgt1}. Errors are one
+standard deviation, from the empirical variance of the weights. The Gaussian part
+of \eqref{eq:Zformula} is computed exactly. Table~\ref{tab:half} tests the whole chain on an
+interacting model with known answers.
+
+\paragraph{Wick coupling at $b=1$.} With $g_{\rm lat}=1.665\,n^{-4}$, which coincides with
+\eqref{eq:SHg} at $\tilde\lambda=1$ for $n=16$, the defect is $0.110(7)$, $0.130(7)$, $0.136(8)$ for $n=16,32,64$, and
+$\mathcal EM^2$ decreases from $2.05$ to $1.97$ to $1.91$. With \eqref{eq:SHg} the defect stays at
+$0.11$--$0.12$ and $\mathcal EM^2$ increases from $2.05$ to $2.11$ (Table~\ref{tab:one}). The drift
+towards the free field is slow, since the effective coupling decreases only like
+$(\log n)^{-1/2}$, as Theorem~\ref{th:trivial} predicts.
+
+\paragraph{Exact checks on small systems.} The inequalities and identities of
+Section~\ref{sec:gap} were checked by quadrature on periodic chains of $3$ to $6$ sites, for
+several values of $b$, $g$ and $t$: the Simon--Lieb inequality \eqref{eq:SL} (for example
+$0.03493\le0.03550$ at $b=1$, and $0.000399\le0.000400$ at $b=1.5$); the identities
+\eqref{eq:SD} and \eqref{eq:exitgauss}, which agree to six digits; the monotonicity of
+$\chi_t^{-1}-t^{-1}$ in $t$ (Remark~\ref{rem:loc}); the $|\varphi|$-FKG inequality in the form
+$\E e^{-W_A-W_C}\ge\E e^{-W_A}\E e^{-W_C}$; the Ding--Song--Sun inequality for $200$ random external
+fields of mixed signs; and the localisation inequality of Remark~\ref{rem:loc}.
+
+\paragraph{The gap functional.} A direct Monte Carlo evaluation of
+$\E_{P_t}[(\partial_h^2W_B-(\partial_hW_B)^2)e^{-W_B}]/|B|$ for the unit block on a torus of side $4$
+with $t=1$ and the coupling \eqref{eq:SHg} with $\mu=0.8$ gives values between $0.076$ and $0.081$
+for meshes from $1/32$ to $1/512$, without visible trend. With the Wick coupling at weak coupling
+the same quantity decreases slowly with the mesh, from $0.050$ to $0.045$.
+
+\paragraph{Files.} \texttt{defect.py}, \texttt{run\_defect.py}, \texttt{run\_hs.py} (defect),
+\texttt{freeboson.py} (free defect and inversion), \texttt{tables.py} (tables),
+\texttt{check\_small.py}, \texttt{check\_sl.py} (exact checks), \texttt{gauss\_gain2.py} (gap
+functional).
+
+\begin{thebibliography}{99}\small
+\bibitem[ABBD]{ABBD} O. Abdelghani, R. Bauerschmidt, T. Bodineau, B. Dagallier,
+\emph{Log-Sobolev inequality for the sinh-Gordon model}, arXiv:2609.28091.
+\bibitem[M]{Mms} \emph{The mass gap of the subcritical continuum sine-Gordon field}, manuscript
+supplied with the question (file \texttt{sgmasscomp-updated.tex}).
+\bibitem{ABBDdss} O. Abdelghani, R. Bauerschmidt, T. Bodineau, B. Dagallier, \emph{The
+Ding--Song--Sun inequality for a class of even ferromagnets}, arXiv:2609.08980.
+\bibitem{ABHZ} O. Abdelghani, R. Bauerschmidt, M. Hofstetter, O. Zeitouni, \emph{Mass gap for the
+hierarchical sinh-Gordon model}, arXiv:2609.17461.
+\bibitem{BOW} N. Barashkov, J. Oikarinen, M. D. Wong, \emph{Small deviations of Gaussian
+multiplicative chaos and the free energy of the two-dimensional massless sinh-Gordon model},
+arXiv:2408.16574.
+\bibitem{APS} J. Aru, E. Powell, A. Sep\'ulveda, \emph{Critical Liouville measure as a limit of
+subcritical measures}, Electron. Commun. Probab. 24 (2019).
+\bibitem{BL} D. Bernard, A. LeClair, \emph{The sinh-Gordon model beyond the self dual point and
+the freezing transition in disordered systems}, J. High Energy Phys. 2022, no.~5, 022.
+\bibitem{BGL} M. Biskup, S. Gufler, O. Louidor, \emph{Near-maxima of the two-dimensional discrete
+Gaussian free field}, arXiv:2010.13939.
+\bibitem{BL18} M. Biskup, O. Louidor, \emph{Full extremal process, cluster law and freezing for
+the two-dimensional discrete Gaussian free field}, Adv. Math. 330 (2018) 589--687.
+\bibitem{BDG} E. Bolthausen, J.-D. Deuschel, G. Giacomin, \emph{Entropic repulsion and the
+maximum of the two-dimensional harmonic crystal}, Ann. Probab. 29 (2001) 1670--1692.
+\bibitem{BDZ} M. Bramson, J. Ding, O. Zeitouni, \emph{Convergence in law of the maximum of the
+two-dimensional discrete Gaussian free field}, Comm. Pure Appl. Math. 69 (2016) 62--123.
+\bibitem{BraLi} H. J. Brascamp, E. H. Lieb, \emph{On extensions of the Brunn--Minkowski and
+Pr\'ekopa--Leindler theorems}, J. Funct. Anal. 22 (1976) 366--389.
+\bibitem{BFS} D. Brydges, J. Fr\"ohlich, T. Spencer, \emph{The random walk representation of
+classical spin systems and correlation inequalities}, Commun. Math. Phys. 83 (1982) 123--150.
+\bibitem{DSS} J. Ding, J. Song, R. Sun, \emph{A new correlation inequality for Ising models with
+external fields}, Probab. Theory Related Fields 186 (2023) 477--492.
+\bibitem{DRSV1} B. Duplantier, R. Rhodes, S. Sheffield, V. Vargas, \emph{Critical Gaussian
+multiplicative chaos: convergence of the derivative martingale}, Ann. Probab. 42 (2014) 1769--1808.
+\bibitem{DRSV2} B. Duplantier, R. Rhodes, S. Sheffield, V. Vargas, \emph{Renormalization of
+critical Gaussian multiplicative chaos and KPZ relation}, Commun. Math. Phys. 330 (2014) 283--330.
+\bibitem{EMN} R. S. Ellis, J. L. Monroe, C. M. Newman, \emph{The GHS and other correlation
+inequalities for a class of even ferromagnets}, Commun. Math. Phys. 46 (1976) 167--182.
+\bibitem{FLZZ} V. Fateev, S. Lukyanov, A. Zamolodchikov, Al. Zamolodchikov, \emph{Expectation
+values of local fields in the Bullough--Dodd model and integrable perturbed conformal field
+theories}, Nucl. Phys. B 516 (1998) 652--674.
+\bibitem{Gin} J. Ginibre, \emph{General formulation of Griffiths' inequalities}, Commun. Math.
+Phys. 16 (1970) 310--328.
+\bibitem{Ho} F.-H. Ho, \emph{The Ding--Song--Sun inequality via a maximum principle},
+arXiv:2609.10528.
+\bibitem{JS} J. Junnila, E. Saksman, \emph{Uniqueness of critical Gaussian chaos}, Electron. J.
+Probab. 22 (2017).
+\bibitem{Kah} J.-P. Kahane, \emph{Sur le chaos multiplicatif}, Ann. Sci. Math. Qu\'ebec 9 (1985)
+105--150.
+\bibitem{KLM} R. Konik, M. L\'ajer, G. Mussardo, \emph{Approaching the self-dual point of the
+sinh-Gordon model}, J. High Energy Phys. (2021).
+\bibitem{LL} G. F. Lawler, V. Limic, \emph{Random walk: a modern introduction}, Cambridge
+University Press, 2010.
+\bibitem{Lieb80} E. H. Lieb, \emph{A refinement of Simon's correlation inequality}, Commun.
+Math. Phys. 77 (1980) 127--135.
+\bibitem{MRV} T. Madaule, R. Rhodes, V. Vargas, \emph{Glassy phase and freezing of
+log-correlated Gaussian potentials}, Ann. Appl. Probab. 26 (2016) 643--690.
+\bibitem{New80} C. M. Newman, \emph{Normal fluctuations and the FKG inequalities}, Commun.
+Math. Phys. 74 (1980) 119--128.
+\bibitem{Pitt} L. D. Pitt, \emph{Positively correlated normal variables are associated}, Ann.
+Probab. 10 (1982) 496--499.
+\bibitem{Pow} E. Powell, \emph{Critical Gaussian chaos: convergence and uniqueness in the
+derivative normalisation}, Electron. J. Probab. 23 (2018).
+\bibitem{RV} R. Rhodes, V. Vargas, \emph{Gaussian multiplicative chaos and applications: a
+review}, Probab. Surv. 11 (2014) 315--392.
+\bibitem{Sim80} B. Simon, \emph{Correlation inequalities and the decay of correlations in
+ferromagnets}, Commun. Math. Phys. 77 (1980) 111--126.
+\bibitem{Won} M. D. Wong, \emph{Tail universality of critical Gaussian multiplicative chaos},
+arXiv:1912.02755.
+\bibitem{Zam06} Al. B. Zamolodchikov, \emph{On the thermodynamic Bethe ansatz equation in the
+sinh-Gordon model}, J. Phys. A 39 (2006) 12863--12887.
+\end{thebibliography}
+\end{document}
