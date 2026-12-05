@@ -30,7 +30,10 @@ average and two probability bounds on the mass of Gaussian
 multiplicative chaos. In the supercritical case these bounds follow
 from the freezing theorem for a reference Gaussian field. Applying the
 argument of Abdelghani, Bauerschmidt, Bodineau and Dagallier (ABBD)
-gives a positive physical mass gap in each regime.
+gives a positive physical mass gap in each regime. In every
+infinite-volume limit, each nonzero smooth compactly supported smear
+of the field has positive variance and a subquadratic log moment
+generating function. Thus each of these smears is non-Gaussian.
 \end{abstract}
 
 \section{The estimate}
@@ -158,6 +161,21 @@ observables and hence bounds the gap above the vacuum of the reconstructed
 time-translation Hamiltonian. Since $t_0^{-1/2}\asymp_b\mu^{1/d_b}$,
 this gives the stated lower bound.
 \end{proof}
+
+\begin{theorem}[Non-Gaussianity]\label{nongaussian}
+Fix $b,\mu>0$ and use the normalization \eqref{normalizations}. For every
+nonzero real $f\in C_c^\infty(\R^2)$ there are constants $c_f,C_f>0$,
+depending on $b,\mu,f$, such that every limit $\nu_\infty$ in
+Corollary~\ref{massgap} satisfies
+\begin{equation}\label{smeared-moments}
+ \Var_{\nu_\infty}\bigl((\varphi,f)\bigr)\ge c_f,\qquad
+ \log\E_{\nu_\infty} e^{s(\varphi,f)}
+ \le C_f\bigl(1+|s|\log(2+|s|)\bigr),\qquad s\in\R .
+\end{equation}
+The same bounds hold for limits obtained by exhausting the plane with
+zero-boundary domains. In particular, each such smeared field is centred
+and non-Gaussian.
+\end{theorem}
 
 \section{Proof of Theorem~\ref{main}: From a block variance to susceptibility}
 
@@ -369,6 +387,169 @@ term and letting its coefficient decrease to zero gives convergence
 of each integral by monotone convergence. The comparison gives \eqref{interactingvar}.
 \end{proof}
 
+\section{Proof of Theorem~\ref*{nongaussian}: Non-Gaussianity}
+\begin{proof}
+Fix a square of side $R$ containing $\operatorname{supp}f$ in its
+interior. For an integer $j\ge1$ put $m=4\lfloor R/(4j\eps)\rfloor$
+and $a=m\eps$. Take a half-open lattice square $B$ of side $ja$ whose
+corner approaches that of the fixed square. It is tiled by $n=j^2$
+half-open squares $Q_i$ of side $a$. We take $\eps\downarrow0$ at fixed
+$j$ and $L\ge8R$. Constants below are independent of $j,L,\eps$ once
+$\eps$ is sufficiently small for the chosen $j$.
+
+Write $\nu_B$ for the measure with only the interaction $V_B$, the
+restriction of \eqref{potential} to $B$. In the zero-mode integral of
+Section~\ref{sec-confinement} put $v=\bar\varphi_B$ and
+$W(v)=D_+e^{2bv}+D_-e^{-2bv}$. The comparison giving \eqref{quantiles}
+applies to $B$ since the scale factor
+$(ja/\ell)^{d_b}(T_\eps/\log(ja/\eps))^{p_b}$ tends to
+$(R/\ell)^{d_b}$. Thus $D_+,D_-\le H$ together with probability at
+least $1/2$, for some $H=H(b,\mu,R)$. Integrating over $|v|\le1$ on
+this event gives $Z_B:=\E\int_\R e^{-W(v)}\dd v\ge c_{b,\mu,R}>0$.
+Griffiths comparison \cite{Ginibre} increases the even moments of
+$\bar\varphi_B$ when the interaction outside $B$ is removed. By
+reflection and the substitution $y=D_+e^{2bv}$, for $s>0$ and $q=s/(2b)$,
+\begin{equation}\label{block-mgf}
+ \E_\nu\cosh(s\bar\varphi_B)
+ \le\E_{\nu_B}e^{s\bar\varphi_B}
+ \le\frac{\Gamma(q)}{2bZ_B}\,\E D_+^{-q}.
+\end{equation}
+
+\emph{One inverse moment on a Dirichlet square.}
+Let $\xi$ be the zero-boundary free field on the unit square with mesh
+$1/m$, and let $Q'$ be its concentric half-open square of side $1/2$.
+Set $Y_m=(\log m)^{p_b}m^{-d_b}\sum_{x\in Q'}e^{2b\xi(x)}$.
+On $Q'$ the covariance is $\log(1/(|x-y|\vee m^{-1}))+O(1)$,
+including on the diagonal. Indeed, the killed random-walk Green
+function is the difference of the expected potential kernel at exit
+and its initial value. Exit points have distance comparable to $m$
+from any point of $mQ'$, and our covariance is $\pi/2$ times the
+random-walk Green function \cite[Theorem~4.4.4 and Proposition~4.6.2]{LawlerLimic}.
+The comparison \eqref{upperquantile}--\eqref{lowerquantile} on $Q'$
+therefore gives two constants $u<v$ with
+$F_m(u)\le1/4$ and $F_m(v)\ge3/4$ for all large $m$, where
+$F_m(t)=\mathbb P(\log Y_m\le t)$. The logarithm of a sum of
+exponentials of linear functions is convex. Its epigraph is convex,
+so integrating its indicator against the Gaussian density gives a
+log-concave $F_m$ by Pr\'ekopa's theorem. For $w\ge0$, concavity of
+$\log F_m$ gives
+\begin{equation}\label{cell-inverse}
+ F_m(u-w)\le\tfrac14 e^{-w\log(3)/(v-u)},\qquad
+ \sup_{m\ {\rm large}}\E Y_m^{-q_0}<\infty
+ \quad\text{for }0<q_0<\frac{\log3}{v-u}.
+\end{equation}
+
+\emph{Averaging over the cells.}
+The coefficients $D_\pm$ depend only on $\psi-\bar\psi_B$.
+Replace the mean-zero free field by $\psi-\psi(o)$ for a site
+$o$ outside $\overline B$. This field has Gaussian density proportional
+to $e^{-(\psi,A\psi)/2}$ on the subspace pinned at $o$.
+Orthogonal decomposition for this Dirichlet form writes it as $h+\xi$,
+where $h$ is harmonic inside each $Q_i$ and agrees with the field on
+the grid lines and outside $B$. The fields $\xi_i$ in the cell
+interiors are independent zero-boundary fields, independent of $h$.
+Extend them by zero to the grid. In the middle half $Q_i'$ let
+$\pi_i$ be the probability measure with weights proportional to
+$e^{2b\xi_i(x)}$, and denote their total with its physical normalization by
+\begin{equation}\label{cell-scale}
+ \kappa_i=\frac{\mu_\eps\eps^2}{8b^2}\sum_{x\in Q_i'} e^{2b\xi_i(x)}
+ \ \overset{\rm law}{=}\
+ \frac{\mu}{8b^2}\,a^{d_b}
+ \left(\frac{T_\eps}{\log(a/\eps)}\right)^{p_b}Y_m .
+\end{equation}
+The logarithmic ratio tends to one at each fixed $j$. By
+\eqref{cell-inverse} and H\"older's inequality,
+$\E\kappa_i^{-t}\le(Ca^{-d_b})^t$ for $0\le t\le q_0$.
+Jensen's inequality with weights $\pi_i$, followed by the
+arithmetic--geometric mean inequality for the $n$ cells, gives
+\begin{equation}\label{cell-average}
+ D_+\ge n\left(\prod_i\kappa_i\right)^{1/n}
+  e^{-2b(\bar\xi_B+R_\pi(h))},\qquad
+ R_\pi(h)=\bar h_B-\frac1n\sum_i\pi_i(h).
+\end{equation}
+
+For any deterministic $k$ harmonic inside the cells, the discrete
+interior mean-value inequality and the square Poincar\'e inequality give
+\begin{equation}\label{cell-energy}
+ \sup_{Q_i'}|k-\bar k_{Q_i}|
+ \le \frac{C}{a}\|k-\bar k_{Q_i}\|_{L^2(Q_i)}
+ \le C\mathcal E_i(k)^{1/2},
+ \qquad
+ |R_\pi(k)|^2\le\frac{C}{n}(k,Ak).
+\end{equation}
+Here $\mathcal E_i$ is the sum of squared nearest-neighbour
+differences on the closed cell. For the first bound, represent $k$
+at each point of $Q_i'$ by its values at the exit from a lattice ball.
+Average over integer radii between $m/16$ and $m/8$. The exit
+probability of each boundary site is at most $C/m$ and each site
+occurs for at most two radii \cite[Lemma~6.3.7]{LawlerLimic}. Jensen's
+inequality gives the stated $L^2$ bound. The last bound in
+\eqref{cell-energy} follows by Cauchy--Schwarz since each edge occurs
+in at most two closed cells.
+
+Conditional on the $\xi_i$, the weights $\pi_i$ are fixed. The
+variance of a linear functional of $h$ is its squared dual norm for
+$(k,Ak)$ on the pinned subspace of functions harmonic in the cells.
+Thus $\Var(R_\pi(h)\mid\xi)\le C/n$. The zero-boundary Poincar\'e
+inequality gives $\Var(\bar\xi_{Q_i})\le C$ by the same duality, so
+independence gives $\Var(\bar\xi_B)\le C/n$. Taking the conditional
+Gaussian expectation in \eqref{cell-average}, then applying
+Cauchy--Schwarz to $e^{2bq\bar\xi_B}$ and $\prod_i\kappa_i^{-q/n}$,
+gives, for $2q/n\le q_0$,
+\begin{equation}\label{block-inverse}
+ \E D_+^{-q}\le n^{-q} e^{C_bq^2/n}
+   \prod_i(\E\kappa_i^{-2q/n})^{1/2}
+ \le \bigl(C_{b,\mu,R}\,n^{d_b/2-1}\bigr)^q e^{C_bq^2/n}.
+\end{equation}
+For $q\ge1$ choose the smallest square $n=j^2\ge 2q/q_0$.
+Then $n\asymp_b 1+q$. Equations \eqref{block-mgf} and
+\eqref{block-inverse}, with $\log\Gamma(q)\le Cq\log(2+q)$, bound
+$\log\E_\nu\cosh(s\bar\varphi_B)$ by $C_{b,\mu,R}(1+s\log(2+s))$
+for all sufficiently small $\eps$ at fixed $s$. Monotonicity of the
+cosh gives the bound for $0\le s\le2b$ as well.
+
+\emph{Smeared fields and positive variance.}
+For small $\eps$, $|f|\le M\,\mathbf1_B/|B|$ with
+$M=R^2\|f\|_\infty$. Expand the cosh in moments. Griffiths
+nonnegativity of spin monomials first allows replacement of $f$ by
+$|f|$ and then bounds $\E_\nu\cosh(s(\varphi,f))$ by
+$\E_\nu\cosh(Ms\bar\varphi_B)$. Field reflection and lower
+semicontinuity give the exponential-moment bound in \eqref{smeared-moments}
+in every subsequential limit. At fixed $s>0$ the same lattice bound
+gives uniform integrability of $(\varphi,f)^2$.
+
+To bound the variance from below, Griffiths comparison gives
+$\E_\nu V_B\le\E_{\nu_B}V_B$. Translate $v$ to the minimum of $W$
+and set $z=2\sqrt{D_+D_-}$. Then $W=z\cosh(2bv)$ in the translated
+coordinate. Substituting $y=z\sinh(2bv)$ on $v\ge0$ gives
+\begin{equation}\label{local-energy}
+ \int_\R W(v)e^{-W(v)}\dd v
+ =\frac1b\int_0^\infty e^{-\sqrt{z^2+y^2}}\dd y\le\frac1b,\qquad
+ \E_\nu V_B\le\frac1{bZ_B}.
+\end{equation}
+Write $H=(\varphi,A\varphi)/2+V$. Integration by parts in the
+direction $f$ gives $\Cov_\nu((\varphi,f),\partial_f H)=(f,f)$ and
+$\Var_\nu(\partial_f H)=\E_\nu\partial_f^2 H$. Cauchy--Schwarz yields
+\begin{equation}\label{smeared-variance}
+ \Var_\nu((\varphi,f))\ge
+ \frac{(f,f)^2}{(f,Af)+4b^2\|f\|_\infty^2\,\E_\nu V_B}.
+\end{equation}
+The numerator tends to $(\int_{\R^2}f^2\dd x)^2>0$ and the
+denominator stays bounded by \eqref{local-energy}. Uniform
+integrability passes this lower bound to $\nu_\infty$.
+
+For zero-boundary domains containing $B$, embed the domain in a torus
+and remove the edges crossing its boundary while keeping the on-site
+quadratic terms fixed. By Griffiths comparison, the torus bounds on
+$\E\cosh(s(\varphi,|f|))$ and $\E V_B$ also hold in the domain.
+The integration by parts in \eqref{smeared-variance} then gives the
+same lower variance bound. Both estimates pass to every limit.
+A centred
+Gaussian with variance at least $c_f$ has log moment generating
+function at least $c_fs^2/2$, which contradicts \eqref{smeared-moments}
+for large $s$.
+\end{proof}
+
 \begin{thebibliography}{9}
 \bibitem{ABBD} O.~Abdelghani, R.~Bauerschmidt, T.~Bodineau and
 B.~Dagallier, \emph{Log-Sobolev inequality for the sinh-Gordon model},
@@ -381,6 +562,9 @@ Comm. Math. Phys. \textbf{330} (2014), 283--330.
 inequalities}, Comm. Math. Phys. \textbf{16} (1970), 310--328.
 \bibitem{Kahane} J.-P.~Kahane, \emph{Sur le chaos multiplicatif},
 Ann. Sci. Math. Qu\'ebec \textbf{9} (1985), 105--150.
+\bibitem{LawlerLimic} G.~F.~Lawler and V.~Limic,
+\emph{Random Walk: A Modern Introduction}, Cambridge University Press, 2010.
+\href{https://www.math.uchicago.edu/~lawler/srwbook.pdf}{Author's text}.
 \bibitem{RV} R.~Rhodes and V.~Vargas,
 \emph{Gaussian multiplicative chaos and applications: a review},
 Probab. Surv. \textbf{11} (2014), 315--392.
