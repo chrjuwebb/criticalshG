@@ -34,9 +34,12 @@ gives a positive physical mass gap in each regime. In every
 infinite-volume limit, each nonzero smooth compactly supported smear
 of the field has positive variance and a subquadratic log moment
 generating function. Thus each of these smears is non-Gaussian.
+The periodic and zero-boundary limits give the same plane law.
+Above $b=1$ this law equals the critical field after an explicit change
+of coupling.
 \end{abstract}
 
-\section{The estimate}
+\section{Results}
 Let $\Lambda_\eps=\Lambda_{\eps,L}=(\eps\Z/L\Z)^2$, where $L/\eps$ is an
 integer and $0<\eps<1$. Use $\int f\dd x=\eps^2\sum_{x\in\Lambda_\eps}f(x)$
 and $(f,g)=\int fg\dd x$. Write $A=-(2\pi)^{-1}\Delta_\eps$, where
@@ -134,7 +137,6 @@ The same estimate holds under $\nu_\infty$ for all $|x-y|\ge1$.
  \mu^{1/(4b)},&b>1 .
  \end{cases}
 \end{equation}
-Here $c_b>0$ is independent of the chosen limit.
 \end{enumerate}
 \end{corollary}
 \begin{proof}
@@ -176,6 +178,30 @@ The same bounds hold for limits obtained by exhausting the plane with
 zero-boundary domains. In particular, each such smeared field is centred
 and non-Gaussian.
 \end{theorem}
+
+\begin{theorem}[Freezing transition]\label{freezing-main}
+For every $b,\mu>0$, all subsequential limits $\nu_\infty$ in
+Corollary~\ref{massgap} coincide. Write $\nu_{b,\mu}$ for the unique
+limit as $\eps\downarrow0$ and $L\to\infty$. For $b>1$, define the
+effective critical coupling by
+\begin{equation}\label{freezing-effective-coupling}
+ \mu_{\rm eff}=4\sqrt{\pi/2}\,\Gamma(1-1/b)Q_b
+                  \left(\frac{\mu}{8b^2}\right)^{1/b},
+\end{equation}
+where $Q_b$ is the square-lattice constant in \eqref{freezing-constants}.
+The limiting law and its physical mass satisfy
+\begin{equation}\label{freezing-main-identities}
+ \nu_{b,\mu}=\nu_{1,\mu_{\rm eff}},\qquad
+ m_{\rm phys}(b,\mu)=\mu_{\rm eff}^{1/4}\,m_{\rm phys}(1,1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Uniqueness follows from Theorem~\ref{plane-os}. By \eqref{freezing-critical-law},
+the critical law in Theorem~\ref{signed-freezing} has lattice parameter
+$8u\sqrt{\pi/2}\,e^{-2c_{\rm lat}}$. Substituting $u=k_b(\mu/(8b^2))^{1/b}$
+and \eqref{freezing-constants} gives \eqref{freezing-effective-coupling}.
+The mass identity follows from the critical scaling $m_*(u)=u^{1/4}m_*(1)$.
+\end{proof}
 
 \section{Proof of Theorem~\ref{main}: From a block variance to susceptibility}
 
@@ -550,7 +576,405 @@ function at least $c_fs^2/2$, which contradicts \eqref{smeared-moments}
 for large $s$.
 \end{proof}
 
-\begin{thebibliography}{9}
+\section{Proof of Theorem~\ref*{freezing-main}: Freezing transition}\label{sec-freezing}
+In a bounded domain $D$ we use the zero-boundary restriction of $A$ in
+\eqref{measure} and the same bare coupling \eqref{normalizations} at
+every lattice site. Write $D_\eps$ for the inner lattice approximation
+of \cite[(2.1)]{BGL}. At general mesh we may give the sites for
+$N=\lfloor1/\eps\rfloor$ spacing $\eps$. Since $N\eps\to1$, the
+physical lengths and the bare coupling constant in the lattice sum
+change by factors tending to one. The canonical Dirichlet plane law
+is obtained by taking the continuum limit in centred squares and then
+increasing the squares to the plane.
+
+\begin{theorem}[Infinite-volume limit and Osterwalder--Schrader axioms]\label{plane-os}
+Fix $b,\mu>0$ and use the normalization \eqref{normalizations}.
+The periodic lattice fields converge in law on $\mathcal S'(\R^2)$
+to the canonical Dirichlet plane field as $\eps\downarrow0$ and
+$L\to\infty$ at arbitrary relative rates. The same holds for
+zero-boundary domains eventually containing every fixed square.
+Write $\nu_{b,\mu}$ for the common limit. It satisfies all
+Osterwalder--Schrader axioms and has a strictly positive physical mass
+$m_{\rm phys}(b,\mu)$.
+\end{theorem}
+
+Let $\varphi_{e^{-t}}$ be the circle average of the continuum Dirichlet
+free field at radius $e^{-t}$. The critical derivative measures $M'_\pm$
+are normalized on compact subsets of $D$ by the weak limits in probability
+\begin{equation}\label{freezing-critical-chaos}
+ M'_\pm(\dd x)=\lim_{t\to\infty}\sqrt{\pi t/2}\,
+                 e^{\pm2\varphi_{e^{-t}}(x)-2t}\dd x .
+\end{equation}
+This is the Seneta--Heyde normalization \cite{DRSV} in the circle-average
+convention of \cite[Theorem~2.6]{APS}. Let $a_{\rm RW}$ be the
+potential kernel of simple random walk on
+$\Z^2$ with $a_{\rm RW}(0)=0$ and $a_{\rm RW}(1,0)=1$. The rescaled
+kernel $a_\square=(\pi/2)a_{\rm RW}$ satisfies
+$a_\square(z)=\log|z|+c_{\rm lat}+o(1)$ as $|z|\to\infty$.
+For $u>0$, define the critical plane law at derivative-chaos coupling $u$ by
+\begin{equation}\label{freezing-critical-law}
+ \nu_{*,u}=\nu_{1,\,8u\sqrt{\pi/2}\,e^{-2c_{\rm lat}}}.
+\end{equation}
+Write $m_*(u)$ for its physical mass.
+
+For the cluster law of Biskup and Louidor, let $X$ be the centred
+pinned Gaussian field with covariance
+$\Cov(X_y,X_z)=a_\square(y)+a_\square(z)-a_\square(y-z)$.
+Set $Y_z=X_z+2a_\square(z)$ and $E_R=\{\min_{|z|\le R}Y_z\ge0\}$.
+Let $\rho$ be the limiting law of $Y$ given $E_R$, and put
+$p_\square=\lim_{R\to\infty}\sqrt{\log R}\,\mathbb P(E_R)$.
+For $b>1$ define
+\begin{equation}\label{freezing-constants}
+ \Theta_b=\sum_{z\in\Z^2}e^{-2bY_z},\qquad
+ Q_b=p_\square\,\E_\rho[\Theta_b^{1/b}],\qquad
+ k_b=\tfrac12e^{2c_{\rm lat}}\Gamma(1-1/b)Q_b .
+\end{equation}
+The limits exist, and $p_\square$ and $Q_b$ are finite and positive
+by \cite[Theorems~2.3, 2.4 and 2.6, (2.21)]{BL}. Using Euclidean
+balls in $E_R$ gives the same limits by inclusion between balls of
+radii $cR$ and $CR$ in the norm of \cite{BL}.
+
+\begin{theorem}[Freezing of the sinh--Gordon field]\label{signed-freezing}
+For $b>1$ and $\mu>0$ put $u=k_b(\mu/(8b^2))^{1/b}$.
+The common infinite-volume law of Theorem~\ref{plane-os} and its
+physical mass satisfy
+\begin{align}
+ \nu_{b,\mu}&=\nu_{*,u},\label{frozen-plane}\\
+ m_{\rm phys}(b,\mu)&=m_*(u)=m_*(1)\,k_b^{1/4}
+                       \left(\frac{\mu}{8b^2}\right)^{1/(4b)} .\label{frozen-mass}
+\end{align}
+On each fixed Dirichlet square $D$, the extremally normalized lattice
+field converges in law to the Dirichlet free field with probability
+density proportional to
+\begin{equation}\label{frozen-density}
+ \exp\{-u(M'_+(D)+M'_-(D))\}.
+\end{equation}
+\end{theorem}
+
+\paragraph{The Dirichlet fields for $0<b\le1$.}
+Take $D$ to be a bounded disk or square. For $b<1$, the signed masses
+$\eps^{2+2b^2}\sum_{x\in D_\eps}e^{\pm2b\varphi_x}$ converge jointly
+with the free field to $e^{2b^2c_{\rm lat}}\mathcal M^D_{2b,\pm}(D)$.
+Here $\mathcal M^D_{\gamma,\pm}$ is the circle-average chaos with
+counterterm $\eta^{\gamma^2/2}$ at radius $\eta$.
+The diagonal lattice Green function differs from its circle-average
+counterpart by $c_{\rm lat}+o(1)$ on compact sets. Convergence for one
+sign follows from \cite[Theorem~5.12 and Appendix~B]{RV}. The diagonal
+Green-function upper bound gives an expected mass $O_D(\delta+\eps)$
+in a boundary strip of width $\delta$ for the translation-invariant
+normalization. Write $G_D$ for the continuum Dirichlet Green operator.
+Gaussian translation by the weight
+$e^{(\varphi,h)-\Var((\varphi,h))/2}$ multiplies the one-sign measure
+by $e^{\pm 2bG_Dh}$ in the limit, for every smooth compactly supported
+$h$. The discrete Green potentials converge uniformly on compact sets
+and are uniformly bounded. These identities determine the joint law.
+Each limiting chaos is measurable in the limiting field, so the two
+signs also converge jointly with that field.
+The lattice Gibbs weight is bounded by one and the limiting partition
+function is positive, which gives convergence of the normalized field laws.
+
+At $b=1$ the totals $\sqrt{\log(1/\eps)}\,\eps^4\sum_x e^{\pm2\varphi_x}$
+converge jointly with the field to $\sqrt{2/\pi}\,e^{2c_{\rm lat}}M'_\pm(D)$
+by \cite[Theorem~2.3]{BGL}.
+Their near-extremal measure converges on the compact space
+$\overline D\times[-\infty,\infty]$, so testing by one includes the
+entire mass up to the boundary. Integrating \cite[(2.9)]{BGL} in the
+height coordinate gives $gc_\star Z^D$, where $g=2/\pi$,
+$c_\star=e^{2c_{\rm lat}}/(2\sqrt g)$,
+and in these conventions $Z^D=2M'_\pm$. Joint convergence of both
+signs follows from measurability in the limit field. Thus the potential
+in \eqref{potential} converges in law jointly with the field to
+$u(M'_+(D)+M'_-(D))$, with
+$u=\mu e^{2c_{\rm lat}}\sqrt{2/\pi}/8$. The bounded Gibbs weights
+again give convergence of the field laws.
+
+At fixed mesh the bare coupling and the diagonal of the Dirichlet
+precision are the same in every domain. Enlarging the domain restores
+ferromagnetic bonds, so Griffiths' inequalities make every mixed moment
+of nonnegatively smeared fields increasing under inclusion. Comparison
+with a containing torus gives uniform Gaussian moment bounds and the
+exponential two-point estimate of Corollary~\ref{massgap}. Tightness
+and moment determinacy now give the Dirichlet plane law as in
+\cite[Appendix~C]{ABBD}. Increasing disks and squares give the same
+moments since each exhaustion eventually contains every member of the
+other. The continuum free field and its circle-average chaos on a disk
+are covariant under rigid motions. Centred disks therefore give rotation
+invariance, and translated disk exhaustions give translation invariance.
+Reflection positivity passes from reflection-symmetric lattice domains.
+The Gaussian bounds give Osterwalder--Schrader regularity. As in the
+proof of Corollary~\ref{massgap}, FKG extends the two-point estimate
+to exponential clustering and gives a positive Hamiltonian gap.
+To see that the critical and subcritical masses are finite, take a nonzero
+nonnegative smooth spatial test. Its time-zero smear in a fixed disk
+has strictly positive variance since each finite-domain density is strictly
+positive under the free field. Smooth positive and negative time
+approximations to this smear converge in $L^2$ since the free logarithmic
+kernel is integrable on the spatial line and the density is bounded.
+For some pair of such approximations supported at strictly separated
+times the covariance is positive, hence also in the plane by domain
+monotonicity. The reconstructed Hamiltonian has a nonzero
+vacuum-orthogonal spectral subspace. This proves finiteness.
+
+\begin{proof}[Proof of the finite-square assertion of Theorem~\ref{signed-freezing}]
+Set $\alpha=1/b$, $\kappa=\mu/(8b^2)$ and use the centering $m_\eps$
+from Section~1. Under the Dirichlet free law write
+\begin{equation}\label{freezing-sums}
+ S_{\eps,\sigma}(\dd x)=\sum_{y\in D_\eps}
+ e^{2b(\sigma\varphi_y-m_\eps)}\delta_y(\dd x),\qquad
+ V=\kappa(S_{\eps,+}(D)+S_{\eps,-}(D)),\qquad \sigma=\pm1 .
+\end{equation}
+For each sign the cluster intensity at position $x$ and centred height
+$h$ is $e^{2c_{\rm lat}}p_\square M'_\sigma(\dd x)e^{-2h}\dd h$.
+Indeed, in the random-walk units of \cite[(1.4)--(1.5)]{BGL} the
+height is $\sqrt{2/\pi}\,h$ and the intensity coefficient relative to
+$Z^D$ is $e^{2c_{\rm lat}}\sqrt{\pi/8}\,p_\square$
+\cite[(2.31)]{BLsym}. Since $Z^D=2M'_\sigma$, changing units gives
+the stated coefficient. Each cluster contributes $\Theta_b e^{2bh}$
+to its sum. Substitution gives, for $\theta>0$,
+\begin{equation}
+ \int_\R(1-e^{-\kappa\theta e^{2bh}})e^{-2h}\dd h
+   =\tfrac12\Gamma(1-\alpha)(\kappa\theta)^\alpha .
+\end{equation}
+Averaging over the cluster law gives the one-sign Laplace coefficient
+$k_b$ of \eqref{freezing-constants} by \cite[Theorem~2.6]{BL}.
+
+The one-sign theorem gives tightness on the closed square, including
+convergence of the total masses \cite[(2.20) and (2.23)]{BL}.
+In fact any limit of the total
+mass dominates the mass of the limiting measure on the open square,
+and (2.23) gives both the same law. Thus no mass escapes through the
+boundary. Take any joint subsequential limit $(\varphi,S_+,S_-)$ on
+the canonical inner approximation. For a measure $M$ put $M(v)=\int v\dd M$.
+We prove that for $v_\pm\ge0$ continuous on $\overline D$,
+\begin{equation}\label{signed-laplace}
+ \E\!\left[e^{-S_+(v_+)-S_-(v_-)}\mid\varphi\right]
+ =\exp\{-k_b[M'_+(v_+^\alpha)+M'_-(v_-^\alpha)]\}.
+\end{equation}
+Here both critical measures are constructed from this same $\varphi$.
+
+\emph{One sign on each of finitely many cells.}
+Subdivide an axis-aligned square containing $\overline D$ dyadically.
+At each level retain the cells $C_i$ with closure in $D$.
+Choose deterministic signs $\sigma_i$ and nonnegative continuous tests
+$v_i$ supported compactly in $C_i$. Condition on the field on separating grid rows in the
+Gaussian domain Markov decomposition. In $C_i$ the field is the sum
+of a harmonic field $h_\eps$ and an independent Dirichlet field
+$\xi_{i,\eps}$, with the latter fields independent across cells.
+At fixed dyadic side $r$ the grid rows may be chosen at equal lattice
+spacings of physical length $r+O(\eps)$, so their cells are lattice
+squares converging to the $C_i$. The harmonic parts converge jointly
+on the test supports in the uniform topology to the harmonic part $h$
+of the continuum decomposition.
+Their covariances are the differences of Dirichlet Green functions and
+converge on compact interior sets by \cite[Proposition~3.5]{BLsym}.
+The Gaussian increment bound in the proof of Proposition~3.6
+there gives tightness in the uniform topology on these sets.
+
+Apply the one-sign theorem independently inside the cells with tests
+$v_i e^{2b\sigma_i h_\eps}$. The tests converge uniformly in a coupling
+of the harmonic fields, and the cell masses are tight. On integrating
+first the independent stable variables, the unconditional Laplace
+transform in the limit is
+\begin{equation}\label{signed-cell}
+ \E\exp\left[-k_b\sum_i
+       M_{\sigma_i}^{\prime\,C_i}(v_i^\alpha e^{2\sigma_i h})\right]
+ =\E\exp\left[-k_b\sum_i M'_{\sigma_i}(v_i^\alpha)\right].
+\end{equation}
+The equality follows by adding $h$ to the independent continuum
+Dirichlet fields in the circle-average definition of $M'$. The one-sign
+normalization is valid on every cell. Dilation by a factor $r$ multiplies
+the extremal sum in the limit by $r^{4b}$ and its critical control
+measure by $r^4$.
+
+To condition this identity on the full limiting field, take a real
+$w\in C_c^\infty(D)$ and tilt the lattice Gaussian by the normalized
+exponential of $(\varphi,A w)$. This translates the field exactly by
+the restriction of $w$ to the lattice and multiplies $v_i$ by
+$\exp(2b\sigma_i w)$. The Gaussian exponentials converge jointly with
+the field and are uniformly integrable, since the lattice Dirichlet
+energy of $w$ converges. Raising the multiplier to $\alpha$ gives
+$\exp(2\sigma_i w)$, exactly the change of $M'_{\sigma_i}$ under the
+continuum tilt. Such Gaussian exponentials are total in
+$L^2$ of the free field since $C_c^\infty(D)$ is dense in its
+Cameron--Martin space. This identifies the conditional expectation
+of the left-hand Laplace weight with the right-hand weight. The argument
+also gives the one-sign conditional identity on all of $D$ directly from
+\cite[Theorem~2.6]{BL}. The critical measures give zero mass to every
+deterministic grid line and to $\partial D$ \cite[Theorem~2.1]{BLsym}.
+By the one-sign identity the stable measures do also. Cutting tests off
+inside each open cell therefore extends the conditional identity to
+the restrictions of $v_\pm$ to entire cells.
+
+\emph{Combining the two signs.}
+The critical measures $M'_+$ and $M'_-$ are mutually singular. For a dyadic
+cell $C$ of side $r$ in a fixed compact subset of $D$, decompose the
+field on the concentric triple square $3C$ into a harmonic part $H$
+and its independent Dirichlet part. For $1/2<p<1$,
+\begin{equation}\label{signed-overlap}
+ \E\min(M'_+(C),M'_-(C))^p
+ \le \E e^{p\operatorname{osc}_C H}
+      \ \E\!\left[(M_+^{\prime\,3C}(C)M_-^{\prime\,3C}(C))^{p/2}\right]
+ \le C_{D,p} r^{4p}.
+\end{equation}
+For the first inequality bound the minimum by the geometric mean.
+The harmonic increments $H(x)-H(x_C)$ from the cell centre have
+bounded variance on $2C$, uniformly in $r$, by subtracting the two
+logarithmic Green kernels. The harmonic mean-value estimate bounds
+their supremum on $C$ by their root mean square on $2C$. Jensen's
+inequality and the Gaussian square exponential moment thus bound the
+first factor in \eqref{signed-overlap}. For the second, use
+Cauchy--Schwarz, critical scaling by $r^4$, and finiteness of every
+$p$-moment, $p<1$, of the critical mass of a square
+\cite[Corollary~2.7]{BLsym}. Summing over cells in the compact set
+costs $O(r^{-2})$. Since $4p>2$, subadditivity gives convergence to
+zero in probability of the sum of the minima there. The critical
+masses are finite and give no mass to the boundary. Extend them by
+zero to the enclosing square. The sum of the minima over its full dyadic
+partition decreases under refinement and tends to zero in probability
+by compact exhaustion of $D$. Thus also for the retained cells,
+\begin{equation}\label{signed-minima}
+ \sum_{C_i}\min(M'_+(C_i),M'_-(C_i))\ \longrightarrow\ 0
+ \quad\text{almost surely}.
+\end{equation}
+
+In each cell keep the sign with the larger critical mass. This choice
+is measurable in $\varphi$. At each level there are finitely many
+sign assignments, so the conditional cell identity holds also for the
+chosen assignment. For either omitted sign, the one-sign conditional
+identity bounds the conditional expectation of one minus its Laplace
+weight by $k_b\max_\pm\|v_\pm\|_\infty^\alpha$ times the sum of its
+omitted critical masses. The loss from both signs is thus bounded by
+this constant times \eqref{signed-minima}. The same estimate controls
+the omitted terms on the right of \eqref{signed-cell}. The cells left
+out at the boundary lie in a vanishing collar.
+The one-sign identity bounds the loss there by a constant times the
+sum of both critical masses of the collar, which tends to zero.
+Passing to the limit gives \eqref{signed-laplace} on every subsequence.
+
+Taking $v_+=v_-=\mu/(8b^2)$ and testing against bounded continuous
+functions of the field proves \eqref{frozen-density} after division by
+the strictly positive limiting partition function. For the lattice
+intersection $D\cap\eps\Z^2$, Griffiths' inequalities
+bound the nonnegatively smeared moments between those of the canonical
+approximations of concentric squares with sides scaled by $1-\delta$
+and $1+\delta$. Their limiting moments converge to those on $D$ as
+$\delta\downarrow0$, by dilation of the free field and of $M'_\pm$
+and bounded convergence of the Gibbs weights. The Gaussian moment
+bounds then identify the same field law.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{plane-os}]
+Write $M_T(f)$ and $M_B^0(f)$ for the expectations of $e^{(\varphi,f)}$
+on the torus of side $L$ and in its centred Dirichlet square
+$B=(-R,R)^2$ at the same mesh. For $f\ge0$ supported in $(-R/2,R/2)^2$
+put $\|f\|_{1,\eps}=\eps^2\sum_x f(x)$. We prove
+\begin{equation}\label{plane-boundary-comparison}
+ 0\le \log M_T(f)-\log M_B^0(f)
+ \le \frac{C_{b,\mu}}{R}\|f\|_{1,\eps}^2
+ \qquad (L\ge4R)
+\end{equation}
+for all sufficiently large $R$ and small $\eps$, depending only on
+$b,\mu$. Griffiths' comparison of even moments gives the lower bound.
+
+Use ordinary site coordinates, with $h_x=\eps^2 f(x)$ and
+$J=1/(2\pi)$. Write $p(g)=\log\langle e^{g\cdot\varphi}\rangle_B^0$
+and $m(g)=\nabla p(g)$. Given exterior spins $\eta$, the conditional
+law in $B$ has source $g_z=J\sum_{w\notin B:\,w\sim z}\eta_w$.
+Set $U=p(g+h)-p(g)$ and $Y=[p(g+h)-p(g-h)]/2$.
+The Ding--Song--Sun inequality \cite[Theorem~1.1, (1.2)]{DSS} gives
+$m(g+th)-m(g-th)\le2m(th)$ componentwise. Integrating its scalar
+product with $h$ over $0\le t\le1$ gives
+\begin{equation}\label{plane-conditional-laplace}
+ U-Y\le p(h),\qquad M_T(f)=\E_T e^U\le M_B^0(f)\,\E_T e^Y .
+\end{equation}
+
+Let $A_B^0$ be the Dirichlet restriction of $A$ and set $K=\eps^2 A_B^0$.
+Integration by parts gives $Km(h)=h-\langle V'(\varphi)\rangle_{B,h}$,
+where $V'$ is the vector of single-site derivatives. By FKG each
+increasing odd derivative has nonnegative mean at $h\ge0$. Since
+$K^{-1}$ is entrywise nonnegative, $m(h)\le K^{-1}h$.
+Together with FKG and the same Ding--Song--Sun inequality at $t=1$
+this bounds the exterior derivatives by
+\begin{equation}\label{plane-exit-weights}
+ 0\le\partial_{\eta_w}Y\le J\sum_{z\in B:\,z\sim w}(K^{-1}h)_z
+ =a_w,\qquad
+ a_w=\sum_{x\in B}h_x\,\mathbb P_x(X_{\tau_B}=w).
+\end{equation}
+The last equality is the exit formula for simple random walk $X$ at
+its first step outside $B$. Hence $\sum_w a_w=\|f\|_{1,\eps}$.
+Exiting at a specified site requires first hitting its boundary line at
+that site. From distance $d$ lattice steps, the Fourier transform of
+the hitting distribution is $e^{-d\operatorname{arcosh}(2-\cos t)}$ by
+the one-step recurrence. Fourier inversion and
+$\operatorname{arcosh}(2-\cos t)\ge c|t|$ for $|t|\le\pi$ give a bound
+$C/d$. On the support of $f$ we have $d\ge cR/\eps$, so
+$\max_w a_w\le C\eps\|f\|_{1,\eps}/R$.
+
+Put $Z=\sum_w a_w\eta_w$. By \eqref{plane-exit-weights} both $Y$ and
+$Z-Y$ are increasing functions of the exterior and are odd under field
+reflection. For $0\le t\le1$, FKG gives
+\begin{equation}\label{plane-boundary-concentration}
+ \frac{\dd}{\dd t}\E_T e^{(1-t)Y+tZ}
+ =\Cov_T\bigl(Z-Y,e^{(1-t)Y+tZ}\bigr)\ge0 .
+\end{equation}
+At fixed lattice, $|Y|\le\sum_w a_w|\eta_w|$ justifies differentiation.
+Since $a_w\ge0$, the covariance inequality \cite[(1.6)]{DSS} gives
+$(\log\E_T e^{tZ})''\le\Var_T Z$. It applies on the massless torus by
+adding a positive quadratic mass and sending it to zero at fixed
+lattice. Centring and \eqref{plane-boundary-concentration} now give
+$\log\E_T e^Y\le\log\E_T e^Z\le\Var_T Z/2$.
+
+To bound this variance, let $S$ be the torus covariance operator in
+$L^2(\eps^2\sum)$ and $G_1=(1+A)^{-1}$. The Poincar\'e inequality
+from Corollary~\ref{massgap} gives $S\le\gamma^{-1}I$ uniformly.
+The single-site potential has second derivative at least $\mu_\eps$ in
+this inner product, so Brascamp--Lieb gives $S\le(A+\mu_\eps)^{-1}$.
+Translation invariance diagonalizes $S$ and $A$ in the same Fourier
+basis, giving $S\le(1+\gamma^{-1})G_1$. For any full horizontal or
+vertical torus row $\mathcal L$, summing the nonnegative kernel of
+$G_1$ along $\mathcal L$ retains only zero tangential frequency. Thus
+\begin{equation}\label{plane-green-row}
+ \eps\sum_{w'\in\mathcal L}G_1(w,w')
+ \le \frac1L \sum_{\substack{k\in(2\pi/L)\Z\\ |k|\le\pi/\eps}}
+             \frac1{1+ck^2}\le C .
+\end{equation}
+The exterior neighbours lie on four such rows. Applying the operator
+bound to $a/\eps^2$ yields
+\begin{equation}\label{plane-boundary-variance}
+ \Var_T Z\le(1+\gamma^{-1})\sum_{w,w'}a_w G_1(w,w')a_{w'}
+ \le C_{b,\mu}\Big(\sum_w a_w\Big)\frac{\max_w a_w}{\eps}
+ \le \frac{C_{b,\mu}}{R}\|f\|_{1,\eps}^2 .
+\end{equation}
+This proves \eqref{plane-boundary-comparison}.
+
+At fixed $R$ the bounded-domain convergence proved above and uniform
+Gaussian integrability give convergence of the square Laplace functional.
+For $b>1$, \eqref{frozen-density} identifies the field on every such
+square with the critical field at coupling
+$u=k_b(\mu/(8b^2))^{1/b}$, so their Dirichlet exhaustions agree.
+Along any joint sequence the comparison
+therefore identifies the limiting Laplace functional by letting
+$R\to\infty$. For an exhausting Dirichlet domain, Griffiths'
+inequalities bound its functional between those of the fixed inner
+square and a containing torus, to which the same estimate applies.
+Positive linear combinations of nonnegative tests determine their
+joint laws by analyticity of the Laplace transform. Every smooth
+compactly supported test is a difference of two such tests, so tightness
+identifies the field law. Its Osterwalder--Schrader axioms and mass gap
+follow from the Dirichlet construction above.
+\end{proof}
+
+\begin{proof}[Proof of the infinite-volume assertion of Theorem~\ref{signed-freezing}]
+By Theorem~\ref{plane-os} the common law is the limit along Dirichlet
+squares. The finite-square identification \eqref{frozen-density} gives
+$\nu_{b,\mu}=\nu_{*,u}$ along this exhaustion. Under dilation of $D$
+by $s>0$ the free field rescales as $\varphi(x/s)$, and
+\eqref{freezing-critical-chaos} multiplies each total critical mass by
+$s^4$. Thus $m_*(s^4u)=s\,m_*(u)$. In particular
+$m_*(u)=u^{1/4}m_*(1)$, which gives \eqref{frozen-mass}.
+\end{proof}
+
+\begin{thebibliography}{99}
 \bibitem{ABBD} O.~Abdelghani, R.~Bauerschmidt, T.~Bodineau and
 B.~Dagallier, \emph{Log-Sobolev inequality for the sinh-Gordon model},
 \href{https://arxiv.org/abs/2609.28091v2}{arXiv:2609.28091v2}.
@@ -575,5 +999,22 @@ Ann. Appl. Probab. \textbf{26} (2016), 643--690.
 \href{https://arxiv.org/abs/1310.5574}{arXiv:1310.5574}.
 \bibitem{Prekopa} A.~Pr\'ekopa, \emph{On logarithmic concave measures
 and functions}, Acta Sci. Math. (Szeged) \textbf{34} (1973), 335--343.
+\bibitem{APS} J.~Aru, E.~Powell and A.~Sep\'ulveda,
+\emph{Critical Liouville measure as a limit of subcritical measures},
+Electron. Commun. Probab. \textbf{24} (2019), paper no.~18.
+\href{https://arxiv.org/abs/1802.08433}{arXiv:1802.08433}.
+\bibitem{BGL} M.~Biskup, S.~Gufler and O.~Louidor,
+\emph{Near-maxima of the two-dimensional discrete Gaussian free field},
+\href{https://arxiv.org/abs/2010.13939}{arXiv:2010.13939}.
+\bibitem{BLsym} M.~Biskup and O.~Louidor, \emph{Conformal symmetries
+in the extremal process of two-dimensional discrete Gaussian free field},
+\href{https://arxiv.org/abs/1410.4676}{arXiv:1410.4676}.
+\bibitem{BL} M.~Biskup and O.~Louidor, \emph{Full extremal process,
+cluster law and freezing for the two-dimensional discrete Gaussian free
+field}, Adv. Math. \textbf{330} (2018), 589--687.
+\href{https://arxiv.org/abs/1606.00510}{arXiv:1606.00510}.
+\bibitem{DSS} O.~Abdelghani, R.~Bauerschmidt, T.~Bodineau and
+B.~Dagallier, \emph{The Ding--Song--Sun inequality for a class of even
+ferromagnets}, \href{https://arxiv.org/abs/2609.08980}{arXiv:2609.08980}.
 \end{thebibliography}
 \end{document}
