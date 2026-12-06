@@ -42,6 +42,13 @@ mass and a local Gevrey bound of order two for the supercritical mass.
 The gap on each fixed lattice strip is real analytic in $b$. A formal
 calculation of the pole mass agrees with the
 Fateev--Lukyanov--Zamolodchikov--Zamolodchikov formula through order $b^6$.
+For $0<b\le1$ we prove that the two-point spectral measure has an atom
+at the physical mass, with canonical residue at least $2/e$, and that
+the even spectrum above the vacuum starts at twice that mass. We give
+a four-point criterion for the conjectured elastic scattering amplitude
+and check its formal expansion through order $b^8$. Below criticality
+we bound the four-point function up to the mass shell and compute the
+leading logarithmic correction to the small-circle vacuum energy.
 \end{abstract}
 
 \section{The one-point function}
@@ -1018,11 +1025,130 @@ $\eps$ in $g_\eps^{\rm ext}$. In the square-lattice measure field
 reflection exchanges the two vertices exactly at each cutoff, and
 their bare couplings have the same normalization. The positive gap
 $m_{\rm phys}\ge c_b\mu^{1/(4b)}$ rules out the proposed massless
-infrared flow for this measure at every $\mu>0$. Identifying a
-separately prescribed background-charge theory would require specifying
-its boundary condition and its ultraviolet limit. The corresponding
+infrared flow for this measure at every $\mu>0$. The corresponding
 masslessness question for a hierarchical model with a supercritical
 chaos counterterm is posed in \cite[Appendix~B, Question~4]{ABHZ}.
+
+\paragraph{A background charge in the path integral.}
+Bernard and LeClair write the formal insertion at infinity as an
+addition to the action and also describe it as a curvature coupling
+\cite[(7)--(10)]{BeLe}. In our field normalization the geometric
+prescription on a surface with scalar curvature $R_g$ and boundary
+geodesic curvature $k_g$ adds the following term \cite[(1.3)]{HRV}.
+\begin{equation}\label{background-geometry}
+ S_{\rm bg}(\varphi;g)=\frac{Q_\infty}{4\pi}\int_D R_g\varphi\,\dd A_g
+       +\frac{Q_\infty}{2\pi}\int_{\partial D} k_g\varphi\,\dd s_g .
+\end{equation}
+By Gauss--Bonnet a constant shift $c$ changes this action by
+$Q_\infty\chi(D)c$, where $\chi(D)$ is the Euler characteristic.
+On the sphere this gives $2Q_\infty c$, the total curvature charge
+when the curvature is concentrated at infinity in this convention.
+This term is identically zero on a flat torus and on a flat
+zero-Dirichlet domain, including the corner terms for a polygon.
+Variation with respect to the metric can still improve the stress
+tensor. In their free ultraviolet CFT the holomorphic tensor becomes
+$T_{Q_\infty}=-{:}(\partial\varphi)^2{:}+Q_\infty\partial^2\varphi$,
+with $c=1+6Q_\infty^2$ and full scaling dimension $2a(Q_\infty-a)$
+for $e^{2a\varphi}$. Such a choice changes the response to a metric
+variation. The flat Gibbs weight, and hence the transfer spectrum
+extracted from that weight, are identical for every mesh. In
+Hamiltonian language the improvement in the energy density is a
+spatial second derivative, whose integral on a circle vanishes.
+Field reflection exchanges $T_{Q_\infty}$ and $T_{-Q_\infty}$.
+The exact reflection symmetry of the flat measure gives equal
+correlations when all vertex charges are reversed, at every mesh
+with the same normalization for the two signs. Assigning the two
+signs different conformal dimensions therefore requires specifying
+the stress tensor or the charged state as part of the observable.
+For example, given an even local tensor $T_0$, the improvement
+$Q_\infty\partial^2\varphi$ adds
+$Q_\infty^2\partial_z^2\partial_w^2\langle\varphi(z)\varphi(w)\rangle$
+to its connected two-point function at separated points. Reflection
+symmetry makes both mixed terms zero. Bernard and LeClair also
+distinguish the Virasoro central charge from the ultraviolet
+cylinder effective central charge. Their assignment of the lowest
+full dimension $d_0=Q_\infty^2/2$ gives $c-12d_0=1$
+\cite[Section~III.A]{BeLe}.
+
+The plane field is a random distribution, so the symbol
+$\varphi_\infty$ requires a limiting prescription. An insertion
+sent to infinity can be tested directly. Write
+$L_\eps(f)=\log\langle e^{X_f}\rangle$ in the flat measure, where
+$X_f=\int\varphi f$ for a fixed compact test $f$, and let $h$ be a
+real source in ordinary site coordinates, so $X_h=\sum_z h_z\varphi_z$.
+Use $L_\eps(f+h)$ for the log moment of $X_f+X_h$. Integrating the
+mixed derivative of $L_\eps(sf+th)$ on $[0,1]^2$ and applying FKG
+and \cite[(1.6)]{DSS} at each tilt gives
+\begin{equation}\label{background-source}
+ \big|L_\eps(f+h)-L_\eps(h)-L_\eps(f)\big|
+ \le \eps^2\sum_{x,z}|f(x)|\,C_\eps(x,z)|h_z| ,
+\end{equation}
+where $C_\eps$ is the zero-source covariance. The exponential
+two-point bound of \cite[Corollary~1.2]{Sus} and the subharmonic
+mean estimate \eqref{masscont-mean}, applied in both variables,
+give $C_\eps(x,z)\le C e^{-a|x-z|}$ at
+large separation, uniformly as the mesh tends to zero. A charge
+distribution supported at distance at least $R$ from $f$ therefore
+changes its log moment by $O_f(e^{-aR}\sum_z|h_z|)$. This tends to
+zero for bounded total variation. It includes a single
+lattice insertion normalized by its own expectation, even if its
+vertex normalization depends on the mesh. The estimate holds at
+every fixed positive physical coupling, including at $b=1$ and $b>1$.
+
+There is a corresponding statement for a prescribed boundary
+height $\eta$ on a flat square of half-side $R$. In the interior
+this gives the source $h_z=J\sum_{w\notin D:\,w\sim z}\eta_w$,
+$J=1/(2\pi)$. Use the Dirichlet covariance in
+\eqref{background-source}. For $x$ in a fixed compact set the
+square cutoff used to prove \eqref{modulus-row}, together with
+\eqref{masscont-flux}, bounds its total exit weight by
+\begin{equation}
+ J\sum_{z\in D,\,w\notin D:\,z\sim w} C_{D,\eps}(x,z)
+ \le C\eps^2\sum_{z\ {\rm in\ the\ inner\ boundary\ strip}}
+       C_{D,\eps}(x,z)\le C_f(1+R)e^{-aR}.
+\end{equation}
+The strip has fixed physical width. This estimate absorbs the number
+of boundary lattice sites before the mesh limit. Even boundary
+heights of size $O(\log R)$ give the same plane law. Thus a normalized
+charge of fixed strength at infinity and a logarithmic boundary value
+are both screened in the massive state.
+
+At $b=1$ the proposal itself sets $Q_\infty=0$ by continuity
+\cite[(16)--(17)]{BeLe}. The factor $\sqrt{\log(1/\eps)}$ in the
+critical bare coupling comes from critical chaos normalization.
+At $b>1$ a curvature source supported
+in the observation region can change local expectations. For example
+on a fixed background it tilts the field law by
+$e^{-S_{\rm bg}}/\langle e^{-S_{\rm bg}}\rangle$ whenever this
+source is defined. More explicitly, on the plane a smooth compact
+source $t h$ changes the expectation of $X_h=(\varphi,h)$ at
+rate $\Var(X_h)>0$ at $t=0$ for $h\ne0$
+\cite[Theorem~1.3]{Sus}. The freezing identity
+$\nu_{b,\mu}=\nu_{1,\mu_{\rm eff}}$ of \cite[Theorem~1.4]{Sus}
+also holds after tilting both sides by the same normalized
+$e^{tX_h}$. This comparison keeps the underlying metric flat.
+
+A different choice of how the two bare
+couplings run can also change the limit. On a flat torus there is
+an exact test of the latter interpretation. For positive bare
+couplings $g_{\eps,\pm}$ per signed exponential, translating
+the integration variable by a constant gives
+\begin{equation}\label{background-asymmetry}
+ \begin{gathered}
+ g_{\eps,+}e^{2b\varphi}+g_{\eps,-}e^{-2b\varphi}
+ =2\sqrt{g_{\eps,+}g_{\eps,-}}\,\cosh(2b(\varphi+c_\eps)),\\
+ c_\eps=(4b)^{-1}\log(g_{\eps,+}/g_{\eps,-}) .
+ \end{gathered}
+\end{equation}
+All connected correlations of order at least two consequently equal
+those of the symmetric model at the geometric-mean coupling. If
+one implements the two proposed dimensions literally as cutoff
+powers $4b$ and $4(b^2-b+1)$, their mean is $2+2b^2$. For $b>1$
+this gives a coupling smaller than the extremal normalization by
+the vanishing factor in \eqref{two-strong-normalizations}, up to
+fixed constants or logarithmic powers. This interpretation changes
+the ultraviolet prescription. The background-charge improvement on
+the original flat tori leaves their massive freezing limit intact.
 
 \begin{corollary}[Positive scalar couplings]\label{scalar-couplings}
 Fix $b>1$. On tori with $\eps_n\downarrow0$ and $L_n\to\infty$,
@@ -1096,13 +1222,16 @@ expression \eqref{scattering-duality} is injective in $\sin(\pi B)$,
 which decreases strictly for $b>1$. Thus this family of amplitudes cannot
 describe these lattice limits for more than one $b>1$. Computing
 the scattering data of the critical field would determine whether
-even one such coincidence occurs.
+even one such coincidence occurs. Section~\ref{sec:scattering} studies
+the amplitude for $0<b\le1$ directly from the Euclidean action.
 
 Bytsko and Teschner obtain self-dual Baxter
 $Q$-operators for an integrable lattice regularization
 \cite[Section~4.3]{BT}. Lechner constructs a massive local quantum
 field theory from such a prescribed scattering function
-\cite{Lechner}. Fitzpatrick, Katz and Xin test the duality by
+\cite{Lechner}. Kozlowski and Simon derive the Wightman axioms for
+the proposed multipoint form-factor series conditional on convergence
+\cite{KS}. Fitzpatrick, Katz and Xin test the duality by
 lightcone conformal truncation. With the particle mass set to one,
 they find agreement of stress-tensor spectral moments at $b=1/2$ and
 $b=2$ \cite[Section~3.4, Table~2]{FKX}. Those data concern observables
@@ -1737,6 +1866,995 @@ For $b>1$, proving analyticity at fixed $\mu$ amounts to improving
 At fixed derivative-chaos coupling $u$, the freezing theorem \cite[Theorem~6.2]{Sus}
 gives the constant supercritical mass $m_*(1)u^{1/4}$.
 
+\section{Two-particle scattering for \texorpdfstring{$0<b\le1$}{0 < b <= 1}}
+\label{sec:scattering}
+Let $m=m_{\rm phys}$ for the plane law of \cite[Theorem~1.4]{Sus}.
+We use Wick normalization for $0<b<1$ and the derivative-chaos
+interaction $u(M'_++M'_-)$, $u>0$, at $b=1$. The proposed elastic
+amplitude is \eqref{scattering-duality}. Its mass scale drops out in
+rapidity variables.
+
+\subsection{The mass shell and the even spectrum}
+Write $C(t,x)$ for the two-point function of $\varphi$, with Euclidean
+time $t$ and one spatial coordinate $x$. Normalize the
+K\"all\'en--Lehmann measure $\rho$ for $\psi=\varphi/\sqrt{2\pi}$,
+so that a canonical free field of mass $m$ has $\rho=\delta_{m^2}$.
+In terms of the original field, for $t>0$ this gives
+\begin{equation}\label{scatter-row-representation}
+ C(t,x)=\int K_0\bigl(\sqrt{\lambda(t^2+x^2)}\bigr)\,\rho(\dd\lambda),
+ \qquad
+ G(t):=\int_{\R}C(t,x)\dd x
+    =\pi\int \frac{e^{-t\sqrt\lambda}}{\sqrt\lambda}\,\rho(\dd\lambda).
+\end{equation}
+The row integral follows by taking spatial momentum zero in the
+free propagator.
+
+\begin{theorem}\label{scatter-spectrum}
+Let $0<b\le1$, let $H$ be the reconstructed Hamiltonian with vacuum
+$\Omega$, and let $\mathcal H_{\rm even}$ be the subspace invariant
+under $\varphi\mapsto-\varphi$. Then
+\begin{equation}\label{scatter-spectrum-values}
+ Z:=\rho(\{m^2\})\ge 2/e,\qquad
+ \inf\operatorname{spec}\bigl(H|_{\mathcal H_{\rm even}\ominus
+                              \mathbb C\Omega}\bigr)=2m .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{The mass-shell atom.}
+The lower edge of $\sqrt{\operatorname{supp}\rho}$ equals $m$.
+Indeed the one-field subspace belongs to the orthogonal complement
+of the vacuum. Conversely, exponential decay for all smeared
+two-point functions at any rate below this edge passes to bounded
+Lipschitz cylinder covariances by FKG, as in the proof of
+Theorem~\ref{masscont-thm}. Density and the spectral theorem give
+the same lower bound on $H$ above the vacuum.
+
+At mesh $\eps$ put $G_\eps(j\eps)=\eps\sum_{x\in\eps\Z}
+C_\eps(0,(j\eps,x))$ for the full-plane covariance. Cut at row
+zero and let $B$ be the half-plane of rows $j\ge1$ with zero boundary
+values. For a source $a=(n\eps,0)$ write
+\begin{equation}
+ q_j=\eps\sum_{x\in\eps\Z} C_{B,\eps}(a,(j\eps,x)),\qquad q_0=0.
+\end{equation}
+Summing \eqref{masscont-subharm} over a row cancels the spatial
+second differences. Thus $q_{j+1}-2q_j+q_{j-1}\ge0$ for $0<j<n$.
+For $1\le k<n$ this gives $q_1\le q_k/k$, and domain comparison
+gives $q_k\le G_\eps((n-k)\eps)$. In \eqref{masscont-SL} sum the
+target over row $-\ell$, $\ell\ge1$. Each bond leaving $B$ then
+has the same exterior row sum $G_\eps(\ell\eps)$. The total interior
+boundary weight is $Jq_1/\eps$, $J=1/(2\pi)$. Consequently
+\begin{equation}\label{scatter-flat-lattice}
+ G_\eps((n+\ell)\eps)
+ \le \frac{J}{k\eps}\,G_\eps((n-k)\eps)G_\eps(\ell\eps).
+\end{equation}
+
+Here one may first exhaust the lattice plane by Dirichlet boxes.
+For the cut, apply \eqref{masscont-SL} to the intersection of $B$
+with a box and send its side to infinity at fixed mesh and fixed
+target. The far sides contribute zero in the limit by domain
+comparison and exponential decay. Positivity then permits the
+target row sum. The lattice covariances have a uniform exponential
+bound at large physical separation by \eqref{masscont-mean} applied
+in both variables and the smeared decay of \cite[Corollary~1.2]{Sus}.
+This also justifies the spatial summations by parts.
+
+On compact subintervals of $t>0$, the row measures
+$\eps\sum_jG_\eps(j\eps)\delta_{j\eps}$ converge weakly to $G(t)\dd t$.
+Indeed smeared covariance convergence and translation invariance give
+distributional convergence of the covariance in the difference
+variable. Put $\chi_\eps=\eps^2\sum_y C_\eps(0,y)$. Smearing the
+source by an approximate identity incurs an error at most $\chi_\eps$
+times the supremum norm of the change in the test. These susceptibilities
+are uniformly bounded
+by the Poincar\'e inequality applied to the constant source on tori.
+The exponential bound removes the spatial cutoff.
+The full rows are discretely convex for $j>0$
+by the same subharmonicity argument. Their linear interpolants have
+the same distributional limit and hence converge uniformly on compact
+subintervals to the continuous function $G$. Taking the limit in
+\eqref{scatter-flat-lattice} gives, for $t>d>0$ and $v>0$,
+\begin{equation}\label{scatter-flat-continuum}
+ G(t+v)\le (J/d)\,G(t-d)G(v).
+\end{equation}
+By \eqref{scatter-row-representation}, $G(t+v)/G(v)\to e^{-mt}$
+as $v\to\infty$, since exponential tilting concentrates the positive
+measure at its lower edge. Hence $e^{m(t-d)}G(t-d)\ge d e^{-md}/J$.
+Sending $t\to\infty$ in the spectral representation gives
+$\pi Z/m\ge d e^{-md}/J$. Taking $d=1/m$ proves the first assertion.
+
+\emph{The even spectrum.}
+For nonnegative smears put $X_f=(\varphi,f)$,
+$C(f,g)=\langle X_fX_g\rangle$, and
+$L(f)=\log\langle e^{X_f}\rangle$. On a Dirichlet lattice the
+Ding--Song--Sun inequality \cite[Theorem~1.1, (1.2)]{DSS}, integrated
+in the direction $f$ from $0$ to $1$, gives
+\begin{equation}
+ \tfrac12\bigl(L(g+f)+L(g-f)\bigr)\le L(f)+L(g).
+\end{equation}
+For $D=(L(f+g)-L(f-g))/2$, parity and the fundamental theorem of
+calculus give
+\begin{equation}
+ D=\tfrac12\int_{-1}^1\int_0^1
+      \Cov_{sf+tg}(X_f,X_g)\dd s\dd t,\qquad 0\le D\le C(f,g).
+\end{equation}
+The bounds follow from FKG and \cite[(1.6)]{DSS}, respectively.
+Using $\cosh x\cosh y=(\cosh(x+y)+\cosh(x-y))/2$ and parity now gives
+\begin{equation}\label{scatter-even-cov}
+ \Cov(\cosh X_f,\cosh X_g)
+ \le \langle\cosh X_f\rangle\langle\cosh X_g\rangle
+                      \bigl(\cosh C(f,g)-1\bigr).
+\end{equation}
+Uniform Gaussian moment bounds pass this estimate to the plane.
+Take $f$ supported at positive times, reflect it in time, and
+separate the two supports by an additional time translation $T$.
+The reflected two-point function is bounded by $C_f e^{-mT}$ by
+the spectral theorem. Thus the OS autocorrelation of the centred
+even vector represented by $\cosh X_f$ is $O_f(e^{-2mT})$.
+These vectors span a dense subspace of the centred even sector.
+Indeed Taylor coefficients of $\cosh(\sum t_i X_{f_i})$ for $t_i\ge0$
+give every even monomial in nonnegatively smeared fields by mixed
+finite differences in $L^2$. Signed tests are differences of
+nonnegative tests, and the Gaussian moment bounds give polynomial
+density. This proves the lower bound $2m$. Spencer used correlation
+inequalities to exclude even bound states in $\lambda(\phi^4)_2$
+\cite{Spencer}.
+
+For the reverse inequality let $F$ be any bounded odd positive-time
+cylinder, let $\tau_R$ translate space by $R$, and centre
+$P_R=F\tau_R F-\langle F\tau_R F\rangle$. Write $[F]$ for the OS
+vector. Spatial clustering gives, for each $T\ge0$,
+\begin{equation}
+ \lim_{R\to\infty}([P_R],e^{-TH}[P_R])
+                  =([F],e^{-TH}[F])^2 .
+\end{equation}
+This follows by grouping the fields near spatial coordinates $0$ and
+$R$ in the reflected Euclidean product. Applying the even-sector
+semigroup bound before letting $R\to\infty$, including at $T=0$,
+would force every such $[F]$ to have spectral support above
+$E/2$ if the even spectrum started at $E>2m$. Bounded odd cylinders
+are dense in the odd sector, which contains the mass-$m$ shell.
+This proves equality.
+\end{proof}
+
+The mass atom supplies a one-particle subspace. The estimate leaves
+open whether other odd masses accumulate at $m$. The even-sector
+bound excludes an even bound state of mass below $2m$ and is
+consistent with the absence of bound-state poles in
+\eqref{scattering-duality}.
+There is a direct normalization check at criticality. Equation
+\eqref{scatter-row-representation} gives
+\begin{equation}
+ \lim_{r\to\infty}\frac{C(r,0)}{K_0(mr)}=Z .
+\end{equation}
+Indeed $K_0(Mr)/K_0(mr)\le e^{-(M-m)r}$ for $M\ge m$ by its
+integral representation, and \eqref{scatter-row-representation}
+supplies an integrable majorant at positive separation. The
+form-factor prediction for the canonically normalized local field
+in \cite[(18)]{BK}, at their parameter $\nu=-1/2$, is
+$Z=\pi e^{2\mathsf G/\pi}/(4\sqrt2)=0.9949963\ldots$, where
+$\mathsf G$ is Catalan's constant. This is compatible with the
+bound $2/e$. Its interpretation uses the identification of the
+local field in addition to the proposed scattering phase.
+
+\subsection{A four-point criterion at the crossing-symmetric point}
+Consider the elastic matrix element $S(\theta)$ for two particles
+created by $\psi$. For the following criterion assume that scattering
+in this channel exists and that $S$ is holomorphic with $|S|\le1$ in
+$0<\Im\theta<\pi$, with crossing $S(\theta)=S(i\pi-\theta)$ and
+Hermitian analyticity $S(-\bar\theta)=\overline{S(\theta)}$.
+The bound permits inelastic channels at physical rapidities. Write
+\begin{equation}\label{scatter-kinematics}
+ s=2m^2(1+\cosh\theta),\qquad s_0=2m^2,\qquad
+ \sigma_b=\sin\!\left(\frac{\pi b^2}{1+b^2}\right),\qquad
+ v_b=\frac{1-\sigma_b}{1+\sigma_b}.
+\end{equation}
+We normalize the connected invariant amplitude $\mathcal M(s)$ by
+$S(\theta)=1+i\mathcal M(s)/(4m^2\sinh\theta)$ for real $\theta>0$.
+In particular, on $0<s<4m^2$,
+\begin{equation}\label{scatter-invariant}
+ S(\theta)=1+\frac{\mathcal M(s)}{2\sqrt{s(4m^2-s)}},
+ \qquad \theta\in i(0,\pi).
+\end{equation}
+Primes on $\mathcal M$ denote derivatives in the dimensionful
+variable $s$.
+
+\begin{theorem}[Criterion for the elastic amplitude]\label{scatter-criterion}
+Under the stated scattering hypotheses the following quantity is
+nonnegative. Equality holds if and only if $S$ is the proposed
+function \eqref{scattering-duality}.
+\begin{equation}\label{scatter-deficit}
+ (1-v_b)^2+\frac{1-v_b}{2m^2}\,\mathcal M(s_0)
+                  +2m^2\mathcal M''(s_0)\ \ge\ 0 .
+\end{equation}
+Equality gives $\mathcal M(s_0)=-4m^2(1-v_b)$ and
+$\mathcal M''(s_0)=(1-v_b)^2/(2m^2)$. At $b=1$, the critical
+formula holds if and only if $2\partial_\theta^2 S(i\pi/2)=1$.
+The corresponding four-point data are
+\begin{equation}\label{scatter-critical-data}
+ \mathcal M(2m^2)=-4m^2,\qquad
+ \mathcal M''(2m^2)=\frac{1}{2m^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The map $\theta\mapsto\sinh\theta$ sends the strip onto the upper
+half-plane and identifies precisely the two points interchanged by
+crossing. At its branch point $i\pi/2$, the Taylor series of $S$ is
+even in $\theta-i\pi/2$. Consequently $S(\theta)=F(w(\theta))$, where
+$F$ is holomorphic on the unit disk with $|F|\le1$ and
+\begin{equation}\label{scatter-disk}
+ w(\theta)=\frac{\sinh\theta-i}{\sinh\theta+i}
+          =\tanh^2\!\left(\frac{\theta-i\pi/2}{2}\right).
+\end{equation}
+Hermitian analyticity makes $a=F(0)$ and $d=F'(0)$ real. For any
+$0\le v<1$, Schwarz--Pick gives
+\begin{equation}
+ 1+v^2-2va-d=(a-v)^2+(1-a^2-d)\ge0 .
+\end{equation}
+Equality forces $a=v$ and $d=1-v^2$. The equality case of Schwarz's
+lemma applied to $(F-v)/(1-vF)$ gives $F(w)=(v+w)/(1+vw)$.
+For $v=v_b$ this is exactly \eqref{scattering-duality}. Conversely
+this automorphism attains equality. By \eqref{scatter-invariant}
+and \eqref{scatter-disk},
+\begin{equation}
+ a=1+\frac{\mathcal M(s_0)}{4m^2},\qquad
+ d=2\partial_\theta^2 S(i\pi/2)
+   =-\frac{\mathcal M(s_0)}{2m^2}-2m^2\mathcal M''(s_0).
+\end{equation}
+Substitution gives \eqref{scatter-deficit}. At $b=1$ equality
+requires $a=0$ and $d=1$, which gives \eqref{scatter-critical-data}.
+\end{proof}
+
+This is the equality case of the subthreshold scattering bounds
+studied in \cite[Sections~3--4]{CFK}. At criticality the two zeros
+of the proposed amplitude merge at $i\pi/2$. The function
+$w(\theta)^3$ also has a zero there, has unit modulus on the real
+axis, and takes the same values at threshold and infinity. Its
+$F'(0)$ is zero. Thus locating the critical zero alone leaves the
+curvature undetermined. If \eqref{scatter-deficit} is saturated,
+unitarity and $|S(\theta)|=1$ exclude production from this incoming
+two-particle channel. Factorization of general multiparticle
+scattering requires a further argument.
+
+\paragraph{Evaluation from the Euclidean field.}
+Let $\widehat G_{4,c}$ be the Fourier transform of the connected
+plane four-point function of $\psi$ with the momentum-conservation
+delta function removed. If LSZ reduction holds with analytic
+continuation to subthreshold forward kinematics, choose unit
+Euclidean vectors $n,n'$ with angle $\omega\in(0,\pi)$. With
+$s=2m^2(1+\cos\omega)$ the prescription in our normalization is
+\begin{equation}\label{scatter-amputation}
+ \mathcal M(s)=\frac{1}{Z^2}\lim_{r\uparrow m}(m^2-r^2)^4\,
+ \widehat G_{4,c}(ir n,ir n',-ir n,-ir n').
+\end{equation}
+The complex-momentum value denotes analytic continuation from
+Euclidean momenta. Each external propagator contributes its
+mass-shell residue and each normalized external particle contributes
+$Z^{-1/2}$ to the reduction. Orthogonal $n,n'$ give $s_0$, so the
+same configuration and its angular variation test every $b$.
+
+The path integral gives an exact expression for the four-point
+function before amputation. On a bounded Dirichlet disk write
+$V=\mathcal V_+(D)+\mathcal V_-(D)$. Here $\mathcal V_\pm$ are the
+two positive interaction measures, including their coupling. They
+equal $\mu e^{2b^2c_{\rm lat}}\mathcal M^D_{2b,\pm}/(8b^2)$
+below criticality and $uM'_\pm$ at criticality. Set
+$A_D=-\Delta_D/(2\pi)$ and choose bounded smooth $h_i$ with zero
+boundary values. For each nonempty $I\subset\{1,2,3,4\}$ put
+\begin{equation}
+ V_I=\int_D\prod_{i\in I}h_i(x)\,
+          \bigl(\mathcal V_+(\dd x)+(-1)^{|I|}\mathcal V_-(\dd x)\bigr).
+\end{equation}
+With $\kappa_D$ denoting a joint cumulant under the interacting law
+and $\Pi_4$ the set of partitions of $\{1,2,3,4\}$, one has
+\begin{equation}\label{scatter-chaos-four}
+ \kappa_D\bigl((\varphi,A_Dh_i):1\le i\le4\bigr)
+  =(2b)^4\sum_{\pi\in\Pi_4}(-1)^{|\pi|}
+                     \kappa_D\bigl(V_I:I\in\pi\bigr).
+\end{equation}
+Indeed a Cameron--Martin shift by $h=\sum_i t_i h_i$ multiplies
+$\mathcal V_\pm$ by $e^{\pm 2bh}$. This also follows directly from
+the critical circle-average normalization. Thus the log moment
+generating function of $(\varphi,A_Dh)$ is
+\begin{equation}
+ \tfrac12(h,A_Dh)+
+ \log\left\langle
+ \exp\left[-\sum_{\sigma=\pm1}\int_D
+             (e^{2\sigma b h}-1)\mathcal V_\sigma(\dd x)\right]
+ \right\rangle_D .
+\end{equation}
+Its mixed fourth derivative is \eqref{scatter-chaos-four}.
+The original Gaussian expectation after differentiation is dominated
+near the origin in $t$ by a constant times $(1+V)^4 e^{-V/2}$.
+Taking $h_i=A_D^{-1}f_i$ allows arbitrary smooth compactly supported
+smears $f_i$. Dividing by $(2\pi)^2$ converts the cumulant to that
+of $\psi$. The plane limit for fixed smears follows from
+\cite[Theorem~6.1]{Sus} and Gaussian integrability. Control of the
+continued four-point function in the limit $r\uparrow m$ in
+\eqref{scatter-amputation} is the additional estimate needed here.
+
+\paragraph{A critical test using periodic energy levels.}
+There is also a test in real Euclidean time if the one-species
+L\"uscher mass-shift formula \cite{KM} applies. Write $E_0(L)$ for
+the vacuum energy and $E_1(L)$ for the zero-momentum one-particle
+energy on a spatial circle of circumference $L$. Put $r=mL$ and
+$\delta_L=(E_1(L)-E_0(L)-m)/m$. Suppose the leading correction is
+\begin{equation}\label{scatter-cylinder}
+ \delta_L=\int_\R\frac{\dd y}{2\pi}\,
+   e^{-r\cosh y}\cosh y\,\bigl(1-S(i\pi/2+y)\bigr)
+       +o(e^{-r}r^{-3/2}).
+\end{equation}
+Expanding at $y=0$ gives
+\begin{equation}\label{scatter-cylinder-coeff}
+ \delta_L=\frac{e^{-r}}{\sqrt{2\pi r}}
+       \left(A+\frac{D}{r}+o(r^{-1})\right),\qquad
+ A=1-F(0),\qquad D=\frac{3A}{8}-\frac{F'(0)}4 .
+\end{equation}
+Here the $3A/8$ comes from the quadratic term of $\cosh y$ in
+the prefactor and its quartic term in the exponent. At $b=1$ the
+conjectured crossed amplitude is $\tanh^2(y/2)$ and predicts
+$A=1$, $D=1/8$. Conversely, under \eqref{scatter-cylinder} and
+the hypotheses of Theorem~\ref{scatter-criterion}, measuring
+$3A/2-4D=1$ suffices to establish the entire critical elastic
+amplitude. The energy difference in \eqref{scatter-cylinder}
+subtracts the vacuum energy on the same circle.
+
+\subsection{The subcritical expansion through two loops}
+Use the massive normal ordering of Section~4 and set $m_0=1$,
+$q=b^2$, $g=8\pi q$. Work at fixed ordered rapidity difference
+$\theta>0$ and put $h=\sinh\theta$. In this calculation $m$ and
+$Z$ denote the formal pole mass and residue. Write $\Gamma_4$ for
+the proper Euclidean four-point vertex, with tree value $g$. Field
+reflection makes the proper three-point vertex zero. Consequently
+\begin{equation}\label{scatter-vertex}
+ 4ih\,(S(\theta)-1)=-\frac{\mathcal M(s)}{m^2}
+                  =\frac{Z^2}{m^2}\,\Gamma_4\big|_{\rm shell}.
+\end{equation}
+Inside loop graphs to this order the external mass can be set to
+one, since its shift begins at $g^2$ and the tree vertex is constant.
+Put $s_1=4\cosh^2(\theta/2)$ and $u_1=4-s_1$. With the physical
+boundary value $s_1+i0$ understood, the three channels have
+invariants $s_1,0,u_1$. Their one-loop bubbles are
+\begin{equation}\label{scatter-bubble}
+ \begin{gathered}
+ B(z)=\frac{1}{4\pi}\int_0^1\frac{\dd x}{1-zx(1-x)},\qquad
+ T=B(s_1)+B(0)+B(u_1),\\
+ B(s_1+i0)=\frac{i\pi-\theta}{4\pi h},\qquad
+ B(0)=\frac{1}{4\pi},\qquad B(u_1)=\frac{\theta}{4\pi h}.
+ \end{gathered}
+\end{equation}
+These values follow by the substitution $x=(1+y)/2$ and
+continuation from $0<z<4$.
+
+Let $P(k)=(1+k^2)^{-1}$ and $\int_k=\int_{\R^2}\dd k/(2\pi)^2$.
+Define the three-line self-energy integral $H(v)$ and the four-line
+integral $W(z)$ by
+\begin{equation}
+ \begin{aligned}
+ H(v)&=\int_k P(k)B(-(p-k)^2), &&p^2=v,\\
+ W(z)&=\int_k P(k)P(K-k)B(-(p-k)^2),
+      &&K^2=-z,\quad p^2=(K-p)^2=-1 .
+ \end{aligned}
+\end{equation}
+Write $H_*=H(-1)=1/64$, as evaluated in Section~4, and $H'_* =H'(-1)$.
+Wick ordering removes all same-vertex contractions. The proper
+graphs with labelled external legs give
+\begin{equation}\label{scatter-two-loop-graphs}
+ \Gamma_4=g-\tfrac12g^2 T+
+     g^3\left[\sum_{z=s_1,0,u_1}\left(\tfrac14 B(z)^2+W(z)\right)
+                        -\tfrac23 H_*\right]+O_{\rm formal}(g^4).
+\end{equation}
+For three quartic vertices the chain of two bubbles has two double
+edges and hence weight $1/4$ per channel. In the other graph a
+pair of external legs is attached at one vertex and the two
+remaining vertices share a double edge. Its six choices of pair
+with weight $1/2$ give one $W$ per channel. For one quartic and one
+sextic vertex, three lines connect the vertices and four choices
+of the leg at the quartic give $-4H_*/3!$. The two-point self-energy
+$-g^2H(v)/6$ also gives
+\begin{equation}
+ m^2=1-g^2H_*/6+O_{\rm formal}(g^3),\qquad
+ Z=1+g^2 H'_*/6+O_{\rm formal}(g^3).
+\end{equation}
+At fixed external momentum, differentiating the three-line
+integral in its common squared mass $M^2$ gives $-3W(0)$ at $M=1$,
+$p^2=-1$. Scaling this integral as $M^{-2}H(p^2/M^2)$ gives
+$W(0)=(H_*-H'_*)/3$. Thus the $H'_*$ terms cancel in \eqref{scatter-vertex}.
+
+The remaining two-loop graphs satisfy the following identity when $s+u=4$.
+\begin{equation}\label{scatter-triangle-identity}
+ W(s)+W(u)=\tfrac12\bigl[B(0)(B(s)+B(u))+B(s)B(u)\bigr].
+\end{equation}
+To verify it, first take $0<s<4$. The parameter integral
+\eqref{scatter-bubble} gives $B(z)=\int_4^\infty
+\beta(t)\dd t/(t-z)$ with $\beta(t)=(2\pi\sqrt{t(t-4)})^{-1}$.
+Inserting this representation in $W(s)$ leaves a triangle with
+internal squared masses $1,1,t$. Its value is
+\begin{equation}\label{scatter-reduced-triangle}
+ C_t(s)=\frac{B(s)}{2t}+\frac{B(s)-B(4-t)}{2(s+t-4)} .
+\end{equation}
+Indeed its parameter integral is $(4\pi)^{-1}\int \dd x_1\dd x_2/Q^2$
+on the simplex $\sum x_i=1$, $x_i\ge0$. Here $Q=x^{\mathsf T}Yx$,
+$Y$ is symmetric with diagonal $(1,1,t)$, $Y_{12}=1-s/2$ and
+$Y_{13}=Y_{23}=t/2$. For $d=Y^{-1}{\bf1}$, the tangent vector
+$(d-(\sum d_i)x)/Q$ has simplex divergence $-2/Q^2$. Integrating
+it gives one half the sum of the three edge bubbles weighted by
+$d_1=d_2=-1/(s+t-4)$ and $d_3=1/t+1/(s+t-4)$.
+The third edge gives $B(s)$. Each other edge gives
+$(4\pi)^{-1}\int_0^1\dd x/[x^2+t(1-x)]=B(4-t)/2$, by
+$x=(1-2y)/(1-y)$. This proves \eqref{scatter-reduced-triangle}.
+Integrating against $\beta(t)$ now gives
+\begin{equation}
+ W(s)=\tfrac12 B(0)B(s)+\tfrac12\int_4^\infty\!\int_4^\infty
+       \frac{\beta(r)\beta(t)\dd r\dd t}{(r-s)(r+t-4)} .
+\end{equation}
+Add the same expression with $u$ in place of $s$ and interchange
+$r,t$ in its double integral. The identity
+$(r-s)+(t-u)=r+t-4$ proves \eqref{scatter-triangle-identity}.
+All these integrals converge absolutely below threshold, and the
+identity continues to $s=s_1+i0$.
+
+Combining \eqref{scatter-vertex}--\eqref{scatter-triangle-identity}
+gives $4ih(S-1)=g-g^2 T/2+g^3(T^2/4-1/384)+O_{\rm formal}(g^4)$.
+In the original charge this reads
+\begin{equation}\label{scatter-two-loop}
+ \begin{aligned}
+ S(\theta)={}&1-\frac{2\pi i}{h}q
+   +\left(\frac{2\pi i}{h}-\frac{2\pi^2}{h^2}\right)q^2\\
+ &+\left(-\frac{2i(\pi-\pi^3/6)}{h}+\frac{4\pi^2}{h^2}
+                          +\frac{2i\pi^3}{h^3}\right)q^3
+   +O_{\rm formal}(q^4).
+ \end{aligned}
+\end{equation}
+Expanding \eqref{scattering-duality} gives these same three
+coefficients. The one-loop sinh--Gordon calculation also appears in
+\cite[Section~II]{RS}. Karowski and Weisz record the corresponding
+comparison through sixth order in the sine--Gordon charge
+\cite[Section~4]{KW}. There is a separate check on particle production
+at tree level. In units $m_0=1$ take all six momenta incoming,
+$p_j^2=1$ in Minkowski signature. On the generic $2\to4$ mass
+shell the exchange sum below equals $-1$ by the rational identity
+of \cite[Section~2.2]{GMSVZ}. Each unordered partition into two
+triples occurs once. Adding the sextic vertex gives
+\begin{equation}
+ \mathcal M^{\rm tree}_{2\to4}
+ =-g^2\left[1+\sum_{\{I,I^c\},\,|I|=3}
+                  \frac{1}{(\sum_{j\in I}p_j)^2-1}\right]=0 .
+\end{equation}
+The tree recursion for the cosh potential gives the same cancellation
+for $2\to 2k$ at every $k\ge2$ \cite[Sections~1--2]{GMSVZ}. At one
+loop Polvara expresses these production amplitudes in terms of mass
+derivatives of the tree graphs multiplied by one-loop self-energies
+\cite[Section~3.5]{Polvara}. There is a single species here. Wick
+ordering removes the quartic tadpole, and field parity forbids the
+cubic vertex needed for a one-loop self-energy bubble. Thus both
+coefficients of orders $g^k$ and $g^{k+1}$ vanish at generic
+production kinematics, for every $k\ge2$.
+
+Writing $S=1+\sum_{j\ge1} S_j q^j$, perturbative unitarity gives a
+further elastic check at order $b^8$. At that order the only
+possible inelastic contribution would be the squared tree
+$2\to4$ amplitude. Hence at every fixed $\theta>0$,
+\begin{equation}\label{subscatter-three-loop-real}
+ \Re S_4=-\Re(S_1\overline{S_3})-\tfrac12|S_2|^2
+ =\frac{-6\pi^2+2\pi^4/3}{\sinh^2\theta}
+   +\frac{2\pi^4}{\sinh^4\theta}.
+\end{equation}
+This agrees with \eqref{scattering-duality}, including above the
+four-particle threshold.
+
+\subsection{The three-loop elastic coefficient}
+Put $z=s/m^2$ and $D(z)=4i\sinh\theta\,(S(\theta)-1)$ as in
+\eqref{scatter-vertex}, with $m$ the formal pole mass. The real part
+in \eqref{subscatter-three-loop-real} leaves open a subtraction and
+possible terms singular at the two-particle thresholds. Both can be
+computed from the action.
+
+\paragraph{The subtraction at large imaginary energy.}
+Through order $g^4$, the limit of the proper vertex at $z=2+iT$,
+$T\to\infty$, consists precisely of the graphs in which some pair
+of opposite external momenta meets the same vertex. To see this,
+let $\mathcal U$ be the first Symanzik polynomial and normalize
+the edge parameters by $\sum_e\alpha_e=1$. For a graph with
+$V\ge2$ vertices, integration of the common scale gives an
+integrand proportional to
+\begin{equation}\label{subscatter-parametric}
+ \mathcal U(\alpha)^{-1}
+ [1-m^2 E(\alpha)+iT m^2\Xi(\alpha)]^{-(V-1)} .
+\end{equation}
+At $z=2$ the external Euclidean momenta are $\pm im e_1,\pm im e_2$
+with $e_1,e_2$ orthogonal unit vectors. Completing the square gives
+$E=\min\sum_e\alpha_e |j_e|^2$ over flows with these unit sources
+and sinks. Properness supplies two edge-disjoint paths for each
+opposite pair. Sending one half along each gives $E\le1/2$.
+The integral of $1/\mathcal U$ is finite by ultraviolet power
+counting in two dimensions, since a connected subgraph on $v\ge2$
+vertices has degree $-2(v-1)$ and Wick ordering excludes self-loops.
+Thus dominated convergence applies, also to the finitely many
+derivatives in the external $m^2$ at $m^2=1$.
+
+The two-forest formula writes $\mathcal U\Xi$ as a difference of
+the two sums for the $s$ and $u$ partitions. Distinct forests have
+distinct monomials. Thus the limit vanishes if either partition is
+realized. A shared opposite pair excludes both. Conversely, through
+order $g^4$ the sum of $\operatorname{valence}(v)/2-1$ over the
+interaction vertices is at most four. If no opposite pair shares
+a vertex, the external occupancies are $(2,2)$, $(2,1,1)$ or
+$(1,1,1,1)$. For $(2,2)$ separate the two sites by a forest.
+For $(2,1,1)$ the two singleton sites are connected off the double
+site. Otherwise properness requires at least four internal edges
+at the latter site, exhausting the allowed orders with a sextic
+and two quartics. The singletons would then each need three
+edges to the sextic, which has only four internal half-edges.
+The connecting path gives a forest separating the double site.
+For four singletons the graph has four vertices, each of internal
+degree three. An articulation would need four incident edges by
+properness. A two-connected graph on these four vertices contains
+a four-cycle, which realizes two different pair partitions.
+
+To sum the surviving graphs, multiply the full Wick potential
+$g^{-1}{:}\cosh(\sqrt g\,\psi){:}$ by $\alpha$, keeping the Wick
+mass fixed at one. Write $C(\alpha)=\langle{:}\cosh(\sqrt
+g\,\psi){:}\rangle_\alpha$, $C=C(1)$. Removing a specified opposite
+pair from its common vertex marks an insertion of the differentiated
+potential. The sum for that pair is
+$g\,\partial_\alpha\Gamma_2(-m^2;\alpha)|_{\alpha=1}$, with the
+derivative taken at fixed external momentum. The sum for both
+pairs is $gC+gC'(1)$. The first term marks four legs at one vertex.
+The second marks two distinct vertices and equals minus the
+integrated connected correlation of the two Wick coshes. The
+latter graphs are proper by parity, since either side of a bridge
+would carry an even number of external legs and one internal leg.
+Inclusion--exclusion now counts the union.
+
+Changing the Wick mass to $M=\alpha^{1/(2+2q)}$ and rescaling length
+gives $m^2(\alpha)=M^2m^2(1)$ and $C(\alpha)=M^{-2q}C$.
+Differentiation of the pole equation gives
+$Z\partial_\alpha\Gamma_2=\partial_\alpha m^2$. Consequently
+\begin{equation}\label{subscatter-subtraction}
+ D_\infty=\frac{g}{1+q}\left(2Z-\frac{Z^2 C}{m^2}\right)
+                  +O_{\rm formal}(g^5).
+\end{equation}
+In the notation of Section~4, $m^2=1-g^2 H_*/6+
+g^3(I/4-J/48)+O_{\rm formal}(g^4)$ with $H_*=1/64$ and
+$I=1/(384\pi)$. For $C$ the marked quartic contracted against one
+quartic gives $-g^3J/24$, and the marked quadratic with the sunset
+correction gives $g^3J/48$. The latter uses
+$\int_k P(k)^2H(k^2)=J/4$, by differentiating
+$\int\Delta_M^4\,\dd x=J/M^2$ in $M^2$. Thus
+$C=1-g^3J/48+O_{\rm formal}(g^4)$. Since $Z-1=O(g^2)$, its
+linear term cancels to this order in \eqref{subscatter-subtraction}.
+The resulting subtraction is
+\begin{equation}\label{subscatter-subtraction-value}
+ D_\infty=8\pi\left[q-q^2+(1-\pi^2/6)q^3+
+                         (-1+\pi^2/2)q^4\right]+O_{\rm formal}(q^5).
+\end{equation}
+
+\paragraph{The elastic threshold and continuation.}
+Write $D_4=[g^4]D$. For $0<z<4$ put $v=1/(2\sqrt{z(4-z)})$.
+In physical mass units, the $s$-channel pole pair at $E=\sqrt z$
+has positive product and integral
+\begin{equation}
+ P_E(k)=\big[(k^2+1-z/4)^2+z k_0^2\big]^{-1},\qquad
+ \int_k P_E(k)=B(z)=v-B(0)+O(4-z)\quad(z\uparrow4).
+\end{equation}
+Separate the graphs at successive $s$-channel two-particle cuts,
+as in the Bethe--Salpeter expansion \cite[Section~II]{BGHS}.
+The irreducible kernels are bounded at this threshold. Indeed,
+the four longitudinal imaginary momenta there are $(1,1,-1,-1)$.
+A cut with net source two has at least three edges by channel
+irreducibility, and a cut with net source one has at least two by
+properness. The flow criterion for these cuts routes the sources
+with magnitude at most $2/3$ per edge. A small complex neighborhood
+still has imaginary flow norm strictly below one. Completing the
+square bounds each parametric integral there by a constant times
+its massive zero-momentum integral, uniformly in the real parts
+of the external momenta. Furthermore $P_E/B(z)$ concentrates at
+$k=0$, since its integral away from each neighborhood of zero stays
+bounded before normalization. Each pole pair therefore contributes
+at most $O(v)$, with leading term given by the kernel at threshold.
+A regular part in a dressed propagator removes this enhancement,
+since a single remaining pole has locally bounded absolute integral.
+
+At order $g^4$ three successive pole pairs occur only in the chain
+of four quartics, contributing $-B(z)^3/8$. Two pairs require an
+order-$g^2$ irreducible vertex in one of three positions. Its
+threshold value is $-B(0)$ from the two crossed bubbles. The sum
+of these terms is $-3B(0)v^2/4+o(v^2)$. The residue and mass shifts
+start at order $g^2$ and leave these coefficients unchanged when
+the propagator is expanded about its physical pole. Thus
+\begin{equation}
+ D_4(z)=-v^3/8-3B(0)v^2/8+o(v^2).
+\end{equation}
+The proposed factor gives $D^*(z)=d_*/(1+vd_*/2)$ with
+$d_*=8\sin(\pi q/(1+q))=g-g^2 B(0)/2+O(g^3)$. It has the same
+two threshold coefficients and the subtraction
+\eqref{subscatter-subtraction-value}.
+
+To conclude, the perturbative cutting rule \cite{Cutkosky} gives
+equal distributional jumps for $D_4$ and $[g^4]D^*$ on $4<z<\infty$.
+The elastic cut uses only the known lower coefficients. The only
+other cut is the squared tree $2\to4$ amplitude, which vanishes
+on its physical phase space. A pole in a tree exchange there would
+require an on-shell $1\to3$ process. Hence the same cut identity
+holds for wave packets meeting the four-particle threshold.
+Crossing gives equal jumps on $z<0$ as well.
+
+For clarity, these jumps and the subtraction determine the answer
+even in the presence of threshold singularities. The denominator
+in \eqref{subscatter-parametric} is affine in $z$, at least $1/2$
+at $z=2$ for $m^2=1$, and nonnegative at $z=0,4$. For the endpoint
+bounds use the two half-unit flows with collinear external
+directions, giving at most unit flow magnitude on each edge. Each
+graph and its external-mass derivatives are therefore sums of
+polynomials in $z$ times integrals of the form
+\begin{equation}
+ \int_{-1/2}^{1/2}[1-(z-2)t]^{-N}\,\sigma(\dd t)
+\end{equation}
+with finite signed measures $\sigma$. In $w=1/(z-2)$, multiplication
+by a sufficiently large power of $w$ expresses these as a polynomial
+plus the Cauchy transform of a compactly supported distribution. This
+follows by differentiating $(w-t)^{-1}$. The candidate has the same
+property by the arcsine Cauchy transform and its derivatives.
+The distributional jump formula now puts the support for the
+difference in $\{0,-1/2,1/2\}$ in the $w$ variable. The difference
+is rational, with possible poles only at $z=0,4,\infty$, since it
+is analytic at $z=2$. Its $o((4-z)^{-1})$ bound and crossing remove
+the finite poles. Its zero limit at $2+i\infty$ removes the polynomial.
+This proves equality of the three-loop coefficients. Explicitly,
+at fixed $h=\sinh\theta>0$,
+\begin{equation}\label{subscatter-three-loop}
+ [q^4]S(\theta)=\frac{i(2\pi-\pi^3)}{h}
+       +\frac{-6\pi^2+2\pi^4/3}{h^2}
+       -\frac{6i\pi^3}{h^3}+\frac{2\pi^4}{h^4}.
+\end{equation}
+Equations \eqref{scatter-two-loop} and \eqref{subscatter-three-loop}
+are coefficientwise statements at $b=0$. Controlling their remainder
+for the constructed field at any fixed $b>0$ remains open.
+
+\subsection{The first higher-spin current at criticality}
+A free-field calculation tests whether differentiating the exponential
+at the critical charge produces an obstruction to the spin-three
+conservation law. Write $j=\partial\varphi$ in a complex coordinate
+and $V_{\alpha}={:}e^{\alpha\varphi}{:}$. In the Wick algebra the
+holomorphic density of the candidate charge is
+\begin{equation}
+ T_4(b)={:}j^4{:}+(3+b^2+b^{-2}){:}(\partial j)^2{:}.
+\end{equation}
+The contraction of $j(z)$ with $V_\alpha(w)$ has coefficient
+$t/(z-w)$ with $t=-\alpha/2$. For $\alpha=\pm2b$, the coefficient
+of $(z-w)^{-1}$ in $T_4(b;z)V_\alpha(w)$ is a total derivative,
+\begin{equation}\label{scatter-current}
+ \underset{z=w}{\operatorname{Res}}\,T_4(b;z)V_\alpha(w)
+   =\partial_w{:}\bigl[-2j^2-(6t+2/t)\partial j\bigr]V_\alpha{:}(w).
+\end{equation}
+Indeed Wick contraction on the left gives coefficients $4t$,
+$12t^2$ and $2t^3-2(3+b^2+b^{-2})t$ multiplying $j^3$,
+$j\partial j$ and $\partial^2 j$ in the Wick product with
+$V_\alpha$. This reproduces the bulk current calculation of
+\cite[Section~4]{PZ}. Since $\partial_b T_4(b)|_{b=1}=0$,
+differentiating \eqref{scatter-current} preserves the total
+derivative for the formal differentiated vertex at $b=1$. To obtain
+a conserved charge for the critical path integral one would have
+to justify the Ward identity when the current meets the random
+interaction measure and when multiple insertions coincide.
+
+At the critical point the spectral conclusions of
+Theorem~\ref{scatter-spectrum} hold directly for
+the derivative-chaos field. Establishing scattering in its mass-$m$
+channel and evaluating \eqref{scatter-deficit} there remain open
+in this argument. The mass convergence \eqref{masscont-tuned}
+controls the location of the external shells. It gives no limit for
+the amputated four-point function on those shells. The exact
+two-particle formula for the path integral therefore remains
+undecided in both regimes. Section~\ref{sec:subcritical-scattering}
+gives further subcritical estimates on the four-point function and
+an independent determination of a cylinder energy coefficient.
+
+\section{Subcritical scattering and the cylinder vacuum energy}
+\label{sec:subcritical-scattering}
+
+\subsection{The four-point function below the mass shell}
+Write $C(x)=\langle\psi(x)\psi(0)\rangle$ in the canonical
+normalization of Section~\ref{sec:scattering}, and let $U_4$ be
+the connected four-point function of $\psi$. Its Fourier transform
+below has the conservation delta function removed. Put $m=m_{\rm phys}$.
+
+\begin{theorem}\label{subscatter-tube}
+Fix $0<b<1$. For real $p,q\in\R^2$ with $|p|,|q|<m$,
+$\widehat U_4(ip,iq,-ip,-iq)$ is an absolutely convergent,
+strictly negative Fourier--Laplace integral. It is holomorphic
+in a complex neighborhood of these momenta on the
+momentum-conservation hyperplane. With a numerical constant $C$,
+uniformly in $b,\mu$ and in unit vectors $n,n'$,
+\begin{equation}\label{subscatter-four-bound}
+ 0<-\widehat U_4(irn,irn',-irn,-irn')
+       \le \frac{C}{m^6(1-r/m)^4},\qquad m/2\le r<m .
+\end{equation}
+In particular the quantities whose limit is taken in
+\eqref{scatter-amputation} are real, nonpositive and bounded
+up to the mass shell.
+\end{theorem}
+\begin{proof}
+In zero external field the Lebowitz and Ginibre--Newman--Aizenman
+inequalities give, with $C_{ij}=C(x_i-x_j)$,
+\begin{equation}\label{subscatter-pairing}
+ 0\le -U_4(x_1,x_2,x_3,x_4)
+ \le 2\min\{C_{12}C_{34},C_{13}C_{24},C_{14}C_{23}\}.
+\end{equation}
+The first inequality applies by \cite[Proposition~5.1]{BFS}, since
+$t\mapsto\cosh(2b\sqrt t)$ is convex on $t\ge0$. The second holds
+for every even one-site ferromagnet \cite[(13.35)]{FFS}.
+Each domination by a fixed pairing passes separately to the plane by
+testing the lattice moment measures against nonnegative functions.
+The two-point measure has no atom at the origin. Indeed Brascamp--Lieb
+and the uniform susceptibility give covariance operator bound
+$C\le C_{b,\mu}(1-\Delta)^{-1}$ by Fourier diagonalization, as in
+\cite[proof of Theorem~6.1]{Sus}. The variance of a nonnegative bump
+of integral one and radius $\delta$ is therefore $O(1+|\log\delta|)$,
+whereas a positive contact atom would give a lower bound of order
+$\delta^{-2}$. Away from zero the spectral representation
+\eqref{scatter-row-representation} is a density. Positivity and finite
+susceptibility give $\int\lambda^{-1}\rho(\dd\lambda)<\infty$.
+Fourier transformation and the massless Brascamp--Lieb inequality on
+mean-zero tests give
+\begin{equation}
+ \widehat C(k)=\int\frac{\rho(\dd\lambda)}{|k|^2+\lambda}
+                     \le |k|^{-2}\quad(k\ne0),\qquad
+ \int\rho(\dd\lambda)\le1 .
+\end{equation}
+The last bound follows by multiplying by $|k|^2$ and taking
+$|k|\to\infty$. Thus $C(x)\le K_0(m|x|)/(2\pi)$ and the product
+measures on the right of \eqref{subscatter-pairing} have locally
+integrable densities, giving the pointwise inequality almost everywhere.
+
+The measure $-U_4$ has positive mass on some bounded set of relative
+coordinates. Otherwise Baumann's theorem would make the reconstructed
+field generalized free \cite{Baumann}, \cite[Proposition~15.11]{FFS}.
+The even Schwinger moment measures are bounded by their full
+Gaussian Wick sums by \cite[Proposition~5.1]{BFS}. Hence they
+give zero mass to coincidence sets and are determined by their values
+at separated points. Wick's rule there would imply a Gaussian plane
+law by moment determinacy, contrary to \cite[Theorem~1.3]{Sus}.
+
+Scale all positions by $m$ and put $C_0(x)=K_0(|x|)/(2\pi)$.
+The three relative integrations supply a factor $m^{-6}$ and the
+momenta in the remaining proof are in units of $m$. In the variables
+$u=x_1-x_3$, $v=x_2-x_4$, $z=(x_1+x_3-x_2-x_4)/2$, put
+$A=C_0(u)C_0(v)$, $d=(u-v)/2$, and $B=C_0(z+d)C_0(z-d)$.
+The Fourier--Laplace weight for the stated momenta is
+$e^{p\cdot u+q\cdot v}$ up to a simultaneous change of signs.
+The Bessel function bounds give, for $|x|\ge1$,
+\begin{equation}
+ c\,e^{-|x|}(1+|x|)^{-1/2}\le C_0(x)
+ \le C'\,e^{-|x|}(1+|x|)^{-1/2}.
+\end{equation}
+The lower bound, with a smaller $c$, also holds at
+$0<|x|<1$.
+Set $L=2+2(|u|+|v|)$. The disk $|z|\le L$ contributes at most
+$\pi L^2 A$ to the integral of $\min(A,B)$. On $|z|>L$ use $B$
+and $|z+d|+|z-d|\ge2|z|$. Its tail is at most
+$C(1+L)e^{-2L}$ and is absorbed by the same upper bound. Hence
+\begin{equation}
+ \int_{\R^2}\min(A,B)\dd z
+ \le C(1+|u|+|v|)^2 C_0(u)C_0(v).
+\end{equation}
+For $|p|,|q|<1$ the estimate has an exponential margin. Indeed an
+extra weight $e^{\delta(|u|+|v|+|z|)}$ on the disk costs at most
+$e^{2\delta+3\delta(|u|+|v|)}$, and the exterior tail still decays
+exponentially faster than $A$ for small $\delta>0$. This gives
+holomorphy in all three relative momenta by dominated convergence.
+Positivity of the weight gives strict negativity.
+
+Finally the angular average of $e^{rn\cdot u}$ is
+$I_0(r|u|)\le C e^{r|u|}/\sqrt{1+r|u|}$. In polar coordinates this
+gives, for $k=0,1,2$ and $1/2\le r<1$,
+\begin{equation}
+ \int_{\R^2}e^{rn\cdot u}(1+|u|)^k C_0(u)\dd u
+ \le C_k(1-r)^{-k-1}.
+\end{equation}
+Expanding the quadratic weight and restoring the mass gives
+\eqref{subscatter-four-bound}. One can also truncate the relative
+coordinates at physical distance $D$. On $|u|+|v|>mD/4$ use
+half the remaining exponential margin in the angular bound. On
+$|u|+|v|\le mD/4$, $|z|>mD$, use the exterior bound on $B$.
+After multiplication by $(m^2-r^2)^4/Z^2$ the error is at most
+$C m^2e^{-c(m-r)D}$, using $Z\ge2/e$. The compact-window
+integral is a limit of smeared finite-volume lattice moments.
+Boundedness gives subsequential limits after amputation.
+Identifying the limit and its angular curvature in
+\eqref{scatter-deficit} requires further information.
+\end{proof}
+
+\subsection{The ultraviolet cylinder coefficient}
+Put $\gamma=2b$ and $Q=b+b^{-1}$. On a flat cylinder of circumference
+$2\pi R$, use the circle-average normalization for the two exponential
+measures. After rescaling to radius one their common coupling is
+$\lambda=\lambda_R=\lambda_*R^{\gamma Q}$, with $\lambda_*>0$
+independent of $R$ \cite[Theorem~1.3]{GGV}. The exponent includes
+the area and the change in the ultraviolet counterterm. Here $Q$
+denotes this scaling combination. The flat cylinder action has no
+curvature term. Write $e(\lambda)$ for the lowest eigenvalue of the
+unit-radius Hamiltonian, with the bottom of the free oscillator
+spectrum set to zero as in \cite[Theorem~1.1]{GGV}.
+
+\begin{theorem}\label{subscatter-uv}
+For every $0<b<1$, with $a_\lambda=\gamma^{-1}\log(1/\lambda)$,
+\begin{equation}\label{subscatter-uv-energy}
+ \lim_{\lambda\downarrow0}a_\lambda^2e(\lambda)=\frac{\pi^2}{8},
+ \qquad
+ \lim_{R\downarrow0}\log^2(1/R)e(\lambda_R)=\frac{\pi^2}{8Q^2}.
+\end{equation}
+In the convention $c_{\rm eff}(R)=1-12 e(\lambda_R)$ for the free
+boson Casimir energy, the second limit is equivalently
+\begin{equation}\label{subscatter-uv-central}
+ \lim_{R\downarrow0}\log^2(1/R)\,[1-c_{\rm eff}(R)]
+       =\frac{3\pi^2}{2}\frac{b^2}{(1+b^2)^2}.
+\end{equation}
+A fixed bulk energy density changes $c_{\rm eff}$ by $O(R^2)$.
+\end{theorem}
+\begin{proof}
+Use the unit-time path-integral operator $P_\lambda$ of
+\cite[(3.3) and Theorem~1.1]{GGV}, with reference measure
+$\dd c\,\nu_0(\dd\xi)$ for the spatial mean $c$ and the mean-zero
+circle field $\xi$. At zero coupling, $c$ evolves by standard
+Brownian motion and the independent nonconstant modes by their
+stationary Ornstein--Uhlenbeck semigroup. The latter has a unit
+generator gap. Starting from $c$, the interacting kernel weights
+one unit of the free path by
+\begin{equation}
+ \exp\{-\lambda(e^{\gamma c}M_++e^{-\gamma c}M_-)\}.
+\end{equation}
+Under the stationary initial law of the nonconstant modes the
+two space-time chaos masses $M_\pm$ are strictly positive, finite
+and have finite first moments. The Brownian increment in each mass
+has finite exponential moments on the unit time interval. This
+uses the two-dimensional subcritical chaos throughout $0<b<1$.
+
+Write $a=a_\lambda$. Fix $0<\eta<1$ and take a nonnegative,
+normalized $h\in H^1_0(-1+\eta,1-\eta)$. Put
+$h_a(c)=a^{-1/2}h(c/a)$. The free kinetic cost of $h_a$ for $1-P_0$
+is at most $\|h'\|_2^2/(2a^2)$. In the loss from the interacting
+weight use $2h_a(c)h_a(c')\le h_a(c)^2+h_a(c')^2$ and reversibility
+of both kernels. On the support of $h_a$, $1-e^{-x}\le x$ and the
+first moment bound give a loss at most $C_b\lambda^\eta$. Thus
+\begin{equation}
+ 1-e^{-e(\lambda)}
+ \le 1-(h_a,P_\lambda h_a)
+ \le \frac{\|h'\|_2^2}{2a^2}+C_b\lambda^\eta .
+\end{equation}
+Choosing the Dirichlet ground state on the interval and sending
+$\eta\downarrow0$ gives the upper limit $\pi^2/8$.
+
+Let $\Psi_\lambda\ge0$ be the normalized ground state, and
+$f(c)=\int\Psi_\lambda(c,\xi)\nu_0(\dd\xi)$. Since the path
+weight is at most one, positivity of the ground state gives
+\begin{equation}
+ (\Psi_\lambda,(1-P_0)\Psi_\lambda)
+ \le 1-e^{-e(\lambda)}=O(a^{-2}),\qquad
+ \|\Psi_\lambda-f\|_2^2=O(a^{-2}).
+\end{equation}
+The second bound uses the oscillator gap. Hence
+$(f,P_\lambda f)=1-O(a^{-1})$. Reversibility and the same product
+inequality bound this above by $\int f(c)^2 A_\lambda(c)\dd c$,
+where $A_\lambda(c)$ is the expectation of the one-step weight
+at fixed $c$, averaged over $\nu_0$. On $|c|>(1+\eta)a$,
+\begin{equation}
+ A_\lambda(c)\le
+ \max_{\sigma=\pm}\E\exp(-\lambda^{-\eta} M_\sigma)=o(1).
+\end{equation}
+Thus the squared $L^2$ mass of $f$ outside this interval tends to zero.
+
+Rescale $v_a(y)=\sqrt a\,f(ay)$ and use the Fourier transform
+with Plancherel measure $\dd k/(2\pi)$. Projection onto the oscillator
+vacuum commutes with $P_0$, so
+\begin{equation}
+ a^2(1-e^{-e(\lambda)})\ge
+ \int_\R a^2(1-e^{-k^2/(2a^2)})|\widehat v_a(k)|^2\,\frac{\dd k}{2\pi}.
+\end{equation}
+The Fourier mass outside $[-K,K]$ has limsup at most $C/K^2$ by
+monotonicity of the multiplier in $|k|$. Together with spatial
+tightness this gives $L^2$ precompactness. Every limit $v$ has
+unit norm and support in $[-1,1]$. Restricting the Fourier integral
+to $[-K,K]$, taking the limit and then increasing $K$ gives a lower
+bound $\|v'\|_2^2/2$. Consequently $v\in H^1_0(-1,1)$, where this
+energy is at least $\pi^2/8$. Finally
+$a_{\lambda_R}=Q\log(1/R)+O(1)$. This proves both limits.
+\end{proof}
+
+\subsection{Which elastic factor has this ultraviolet coefficient?}
+One can now test a proposed one-species thermodynamic Bethe ansatz
+(TBA) against the microscopic coupling. The following implication
+specifies the scattering and thermodynamic inputs separately.
+
+\begin{theorem}\label{subscatter-tba}
+Suppose that the subcritical field has one-species, purely elastic
+factorized scattering with scalar phase $S$. Assume the strip
+hypotheses of Theorem~\ref{scatter-criterion}, analytic continuation
+across the real rapidity axis, $|S(\theta)|=1$ there and
+$S(+\infty)=1$. Suppose that the vacuum energy of the cylinder is
+given, up to a fixed bulk energy density, by the one-species
+fermionic TBA at every $r=2\pi mR>0$, in the form
+\begin{equation}\label{subscatter-tba-eq}
+ \begin{gathered}
+ L_r(\theta)=\log\bigl(1+e^{(K*L_r)(\theta)-r\cosh\theta}\bigr),
+ \qquad K(\theta)=\frac{1}{2\pi i}\frac{S'(\theta)}{S(\theta)},\\
+ c_{\rm TBA}(r)=\frac{3r}{\pi^2}\int_\R\cosh\theta\,L_r(\theta)\dd\theta .
+ \end{gathered}
+\end{equation}
+Here $L_r$ is real with finite energy. These hypotheses force
+\begin{equation}\label{subscatter-one-factor}
+ S(\theta)=\frac{\sinh\theta-i d}{\sinh\theta+i d}
+ \quad\text{for some }d>0 .
+\end{equation}
+If the small-$r$ solution for this kernel also obeys
+\begin{equation}\label{subscatter-tba-moment}
+ \lim_{r\downarrow0}\log^2(1/r)[1-c_{\rm TBA}(r)]
+           =\tfrac32\int_\R \theta^2 K(\theta)\dd\theta ,
+\end{equation}
+then $d=\sin(\pi b^2/(1+b^2))$ for every $0<b<1$.
+\end{theorem}
+\begin{proof}
+Crossing gives $S(\theta)=s(\sinh\theta)$ for a bounded analytic
+function on the upper half-plane. Its boundary modulus is one.
+By canonical factorization of inner functions and analytic
+continuation through the finite real line, $s$ consists of
+upper-half-plane Blaschke factors and $e^{i h z}$, $h\ge0$, up
+to a constant phase \cite[Chapter~II]{Garnett}. The possible
+singular inner measure has no support on the finite real line.
+Each zero $x+iy$, counted with multiplicity, contributes
+\begin{equation}
+ \frac{y\cosh\theta}{\pi((\sinh\theta-x)^2+y^2)}
+\end{equation}
+to $K$, with integral one. The exponential factor contributes
+$h\cosh\theta/(2\pi)$. In particular $K\ge0$, and Hermitian
+analyticity makes $K$ even.
+
+We claim that global existence in \eqref{subscatter-tba-eq} implies
+$\int K\le1$. If $\int K>1$, choose $A$ so that convolution by $K$
+restricted to $[-A,A]$ has largest eigenvalue $\Lambda>1$. Testing
+on the normalized constant gives Rayleigh quotient
+$\int K(t)(1-|t|/(2A))_+\dd t$. Let $w\ge0$ be an eigenfunction
+normalized by $\int w=1$, and put $x=\int w L_r>0$. Positivity and
+Jensen's inequality for $\log(1+e^u)$ give
+\begin{equation}
+ x\ge\log(1+e^{\Lambda x-r\cosh A}),\qquad
+ r\cosh A\ge(\Lambda-1)x-\log(1-e^{-x}).
+\end{equation}
+The right side has strictly positive infimum on $x>0$. This
+contradicts existence for arbitrarily small $r$. It follows that
+$h=0$ and there is at most one zero. With no zero $K=0$, and
+\eqref{subscatter-tba-eq} gives $c_{\rm TBA}(0+)=1/2$, using
+$\int_0^\infty\log(1+e^{-p})\dd p=\pi^2/12$. Theorem~\ref{subscatter-uv}
+gives $c_{\rm eff}(0+)=1$. There is therefore exactly one zero,
+which Hermitian analyticity places at $i d$. The limit at infinity
+fixes the constant phase. This proves \eqref{subscatter-one-factor}.
+
+Write $d=\sin\alpha$ with $0<\alpha\le\pi/2$ for $d\le1$, and
+$\alpha=\pi/2+i\,\operatorname{arcosh}d$ for $d>1$. The Fourier
+transform of its kernel and its second moment are
+\begin{equation}
+ \widehat K(k)=\frac{\cosh((\pi/2-\alpha)k)}{\cosh(\pi k/2)},
+ \qquad
+ \int_\R\theta^2 K(\theta)\dd\theta=\alpha(\pi-\alpha).
+\end{equation}
+Indeed $K=d\cosh\theta/[\pi(\sinh^2\theta+d^2)]$ is the sum of
+two translates of $1/(2\pi\cosh\theta)$ by $\pm i(\pi/2-\alpha)$.
+Comparing \eqref{subscatter-uv-central} with
+\eqref{subscatter-tba-moment} gives $\alpha(\pi-\alpha)=\pi^2/Q^2$.
+Since $Q>2$ the right side is below $\pi^2/4$, excluding $d\ge1$.
+The unique root in $(0,\pi/2)$ is $\alpha=\pi b^2/(1+b^2)$.
+\end{proof}
+
+The ultraviolet TBA approximation of Fring, Korff and Schulz gives
+\eqref{subscatter-tba-moment} for the sinh--Gordon kernel
+\cite[Sections~3.2 and 4.5.1]{FKS}. We have used it as an explicit
+additional hypothesis. The coefficient \eqref{subscatter-uv-central}
+and the bound \eqref{subscatter-four-bound} come directly from the
+path integral. A proof of factorization and of its relation to the
+cylinder thermodynamics, or an evaluation of the on-shell limit in
+\eqref{scatter-amputation}, is still needed to determine the actual
+phase unconditionally.
+
 \begin{thebibliography}{99}
 \bibitem{ABBD} O.~Abdelghani, R.~Bauerschmidt, T.~Bodineau and
 B.~Dagallier, \emph{Log-Sobolev inequality for the sinh-Gordon model},
@@ -1752,10 +2870,21 @@ theories with BEH effect}, PhD thesis, University of Graz, 2021,
 \emph{Critical Liouville measure as a limit of subcritical measures},
 Electron. Commun. Probab. \textbf{24} (2019), paper no.~18.
 \href{https://arxiv.org/abs/1802.08433}{arXiv:1802.08433}.
+\bibitem{BK} H.~Babujian and M.~Karowski, \emph{Sine-Gordon breather
+form factors and quantum field equations}, J. Phys. A \textbf{35}
+(2002), 9081--9104.
+\href{https://arxiv.org/abs/hep-th/0204097}{arXiv:hep-th/0204097}.
+\bibitem{Baumann} K.~Baumann, \emph{When is a field theory a
+generalized free field?}, Comm. Math. Phys. \textbf{43} (1975),
+221--223. \href{https://doi.org/10.1007/BF02345021}{doi:10.1007/BF02345021}.
 \bibitem{BeLe} D.~Bernard and A.~LeClair, \emph{The sinh-Gordon
 model beyond the self dual point and the freezing transition in
 disordered systems}, J. High Energy Phys. \textbf{05} (2022), 022.
 \href{https://arxiv.org/abs/2112.05490}{arXiv:2112.05490}.
+\bibitem{BGHS} R.~A.~Brice\~no, J.~V.~Guerrero, M.~T.~Hansen and
+A.~Sturzu, \emph{The role of boundary conditions in quantum
+computations of scattering observables}, Phys. Rev. D \textbf{103}
+(2021), 014506. \href{https://arxiv.org/abs/2007.01155}{arXiv:2007.01155}.
 \bibitem{BGL} M.~Biskup, S.~Gufler and O.~Louidor,
 \emph{Near-maxima of the two-dimensional discrete Gaussian free field},
 \href{https://arxiv.org/abs/2010.13939}{arXiv:2010.13939}.
@@ -1766,6 +2895,11 @@ in the extremal process of two-dimensional discrete Gaussian free field},
 cluster law and freezing for the two-dimensional discrete Gaussian free
 field}, Adv. Math. \textbf{330} (2018), 589--687.
 \href{https://arxiv.org/abs/1606.00510}{arXiv:1606.00510}.
+\bibitem{BFS} D.~C.~Brydges, J.~Fr\"ohlich and A.~D.~Sokal,
+\emph{The random-walk representation of classical spin systems and
+correlation inequalities. II. The skeleton inequalities}, Comm.
+Math. Phys. \textbf{91} (1983), 117--139.
+\href{https://doi.org/10.1007/BF01206055}{doi:10.1007/BF01206055}.
 \bibitem{BT} A.~G.~Bytsko and J.~Teschner, \emph{Quantization of
 models with non-compact quantum group symmetry: modular XXZ magnet
 and lattice sinh-Gordon model},
@@ -1778,6 +2912,14 @@ sinh-Gordon models}, Phys. Rev. E \textbf{63} (2001), 026110.
 \bibitem{CLDerr} D.~Carpentier and P.~Le Doussal,
 \href{https://doi.org/10.1103/PhysRevE.73.019910}{\emph{Erratum}},
 Phys. Rev. E \textbf{73} (2006), 019910.
+\bibitem{CFK} H.~Chen, A.~L.~Fitzpatrick and D.~Karateev,
+\emph{Bootstrapping 2d $\phi^4$ theory with Hamiltonian truncation
+data}, J. High Energy Phys. \textbf{02} (2022), 146.
+\href{https://arxiv.org/abs/2107.10286}{arXiv:2107.10286}.
+\bibitem{Cutkosky} R.~E.~Cutkosky, \emph{Singularities and
+discontinuities of Feynman amplitudes}, J. Math. Phys. \textbf{1}
+(1960), 429--433.
+\href{https://doi.org/10.1063/1.1703676}{doi:10.1063/1.1703676}.
 \bibitem{DRSV} B.~Duplantier, R.~Rhodes, S.~Sheffield and V.~Vargas,
 \emph{Renormalization of critical Gaussian multiplicative chaos and KPZ
 relation}, Comm. Math. Phys. \textbf{330} (2014), 283--330.
@@ -1790,19 +2932,51 @@ Al.~Zamolodchikov, \emph{Expectation values of local fields in
 Bullough--Dodd model and integrable perturbed conformal field theories},
 Nucl. Phys. B \textbf{516} (1998), 652--674.
 \href{https://arxiv.org/abs/hep-th/9709034}{arXiv:hep-th/9709034}.
+\bibitem{FFS} R.~Fern\'andez, J.~Fr\"ohlich and A.~D.~Sokal,
+\emph{Random Walks, Critical Phenomena, and Triviality in Quantum Field
+Theory}, Springer, 1992.
+\href{https://doi.org/10.1007/978-3-662-02866-7}{doi:10.1007/978-3-662-02866-7}.
 \bibitem{FKX} A.~L.~Fitzpatrick, E.~Katz and Y.~Xin, \emph{Toolkit
 for general 2d scalar potential in LCT},
 \href{https://arxiv.org/abs/2412.12255}{arXiv:2412.12255}.
+\bibitem{FKS} A.~Fring, C.~Korff and B.~J.~Schulz, \emph{The
+ultraviolet behaviour of integrable quantum field theories, affine
+Toda field theory}, \href{https://arxiv.org/abs/hep-th/9902011}{arXiv:hep-th/9902011}.
+\bibitem{GMSVZ} B.~Gabai, D.~Maz\'a\v c, A.~Shieber, P.~Vieira and
+Y.~Zhou, \emph{No particle production in two dimensions: recursion
+relations and multi-Regge limit}, J. High Energy Phys. \textbf{02}
+(2019), 094. \href{https://arxiv.org/abs/1803.03578}{arXiv:1803.03578}.
+\bibitem{Garnett} J.~B.~Garnett, \emph{Bounded Analytic Functions},
+revised first edition, Springer, 2007.
+\href{https://doi.org/10.1007/0-387-49763-3}{doi:10.1007/0-387-49763-3}.
+\bibitem{GGV} C.~Guillarmou, T.~S.~Gunaratnam and V.~Vargas,
+\emph{2d Sinh-Gordon model on the infinite cylinder},
+\href{https://arxiv.org/abs/2405.04076}{arXiv:2405.04076}.
+\bibitem{HRV} Y.~Huang, R.~Rhodes and V.~Vargas, \emph{Liouville
+quantum gravity on the unit disk}, Ann. Inst. Henri Poincar\'e
+Probab. Stat. \textbf{54} (2018), 1694--1730.
+\href{https://arxiv.org/abs/1502.04343}{arXiv:1502.04343}.
 \bibitem{Janson} S.~Janson, \emph{Gaussian Hilbert Spaces}, Cambridge
 University Press, 1997.
 \bibitem{JSW} J.~Junnila, E.~Saksman and C.~Webb, \emph{Decompositions
 of log-correlated fields with applications}, Ann. Appl. Probab.
 \textbf{29} (2019), 3786--3820.
 \href{https://arxiv.org/abs/1808.06838}{arXiv:1808.06838}.
+\bibitem{KW} M.~Karowski and P.~Weisz, \emph{Exact form factors in
+$(1+1)$-dimensional field theoretic models with soliton behaviour},
+Nucl. Phys. B \textbf{139} (1978), 455--476.
+\href{https://doi.org/10.1016/0550-3213(78)90362-0}{doi:10.1016/0550-3213(78)90362-0}.
+\bibitem{KM} T.~R.~Klassen and E.~Melzer, \emph{On the relation
+between scattering amplitudes and finite-size mass corrections in QFT},
+Nucl. Phys. B \textbf{362} (1991), 329--388.
+\href{https://doi.org/10.1016/0550-3213(91)90566-G}{doi:10.1016/0550-3213(91)90566-G}.
 \bibitem{KLM} R.~Konik, M.~L\'ajer and G.~Mussardo, \emph{Approaching
 the self-dual point of the sinh-Gordon model}, J. High Energy Phys.
 \textbf{01} (2021), 014.
 \href{https://arxiv.org/abs/2007.00154}{arXiv:2007.00154}.
+\bibitem{KS} K.~K.~Kozlowski and A.~Simon, \emph{Wightman axiomatics
+of the bootstrap construction of the $1+1$ dimensional Sinh-Gordon
+model}, \href{https://arxiv.org/abs/2511.10800}{arXiv:2511.10800}.
 \bibitem{Lechner} G.~Lechner, \emph{Construction of quantum field
 theories with factorizing S-matrices}, Comm. Math. Phys. \textbf{277}
 (2008), 821--860.
@@ -1814,9 +2988,21 @@ values of local fields in quantum sine-Gordon model}, Nucl. Phys. B
 \bibitem{Niedermaier} M.~Niedermaier, \emph{Parametric holomorphy?
 Triviality versus duality in sinh-Gordon},
 \href{https://arxiv.org/abs/hep-th/9909170}{arXiv:hep-th/9909170}.
+\bibitem{PZ} S.~Penati and D.~Zanon, \emph{Quantum integrability
+in two-dimensional systems with boundary},
+\href{https://arxiv.org/abs/hep-th/9501105}{arXiv:hep-th/9501105}.
+\bibitem{Polvara} D.~Polvara, \emph{One-loop inelastic amplitudes
+from tree-level elasticity in 2d},
+\href{https://arxiv.org/abs/2302.04709}{arXiv:2302.04709}.
 \bibitem{RV} R.~Rhodes and V.~Vargas, \emph{Gaussian multiplicative
 chaos and applications: a review}, Probab. Surv. \textbf{11} (2014),
 315--392. \href{https://arxiv.org/abs/1305.6221}{arXiv:1305.6221}.
+\bibitem{RS} V.~Rosenhaus and M.~Smolkin, \emph{Integrability and
+renormalization under $T\bar T$}, Phys. Rev. D \textbf{102} (2020),
+065009. \href{https://arxiv.org/abs/1909.02640}{arXiv:1909.02640}.
+\bibitem{Spencer} T.~Spencer, \emph{The absence of even bound states
+for $\lambda(\phi^4)_2$}, Comm. Math. Phys. \textbf{39} (1974),
+77--79. \href{https://doi.org/10.1007/BF01609172}{doi:10.1007/BF01609172}.
 \bibitem{Sus} \emph{A susceptibility deficit for the two-dimensional
 sinh--Gordon field}, working note, \nolinkurl{shgcrit.tex}.
 \bibitem{Teschner} J.~Teschner, \emph{On the spectrum of the
