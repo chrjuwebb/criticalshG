@@ -1,0 +1,1082 @@
+\documentclass[11pt,a4paper]{amsart}
+
+%%%%%%%%%%% Packages %%%%%%%%%%%%%%%%%
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}	
+\RequirePackage[OT1]{fontenc}
+\RequirePackage{amsthm,amsmath}
+\RequirePackage[colorlinks,citecolor=blue,urlcolor=blue]{hyperref}
+\RequirePackage{cleveref}
+\RequirePackage[numbers]{natbib}
+\usepackage{fullpage}
+\usepackage[notref, notcite]{showkeys} %Comment to hide all the labels in the file
+
+%%%%%%%%%%% Lemmas, Props, etc %%%%%%%%%%%%%%%%%
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{assumption}[theorem]{Assumption}
+
+%%%%%%%%%%% Symbols %%%%%%%%%%%%%%%%%
+	
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Nz}{\mathbb{N}_0}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\renewcommand{\O}{\mathcal{O}}
+\renewcommand{\Re}{\mathrm{Re} \,}
+\renewcommand{\Im}{\mathrm{Im} \,}
+\renewcommand{\epsilon}{\varepsilon}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\red}{\color{red}}
+\newcommand{\blue}{\color{blue}}
+\newcommand{\ap}{\mathrm{ap}}
+
+
+%%%%%%%%%%%%% QFT notation %%%%%%%%%%%%%%%%
+
+\def\:{\mathop{:}}
+\newcommand{\gff}{\mathrm{GFF}}
+\newcommand{\shg}{\mathrm{SHG}}
+\newcommand{\gffcf}[1]{\left\langle#1\right\rangle_{\gff}}
+\newcommand{\mcf}[1]{\left\langle#1\right\rangle_{\mathrm{M}}}
+
+%%%%%%%%%%%%%Discrete notation%%%%%%%%%%%%%
+\newcommand{\inteps}{\int^{(\epsilon)}}
+\newcommand{\ipeps}[1]{\left(#1\right)_\Lambda}
+
+%%%%%%%%%%%%% Equation and thm numbering %%%%%%%%%%
+
+\numberwithin{equation}{section}
+\numberwithin{theorem}{section}
+	
+%%%%%%%%%% Comments etc %%%%%%%%%
+
+\providecommand{\commentwb}[1]{\begin{quote} \blue \textbf{Comment from CW:} #1 \end{quote}}	
+	
+\title{The critical and supercritical sinh-Gordon models are massive}
+	
+\begin{document}	
+
+
+
+\begin{abstract}
+This note is an attempt at a human digestion of an AI proof of existence of a mass for the continuum (infinite volume) sinh-Gordon model for all parameter values (including the critical point and the supercritical regime). The main idea is to prove a bound on the susceptibility on a massive finite volume regularization of the model then make use of an argument from \cite{ABBD} which shows that the model is massive. We do not actually construct the limiting theory, but prove estimates that are uniform in the lattice mesh and volume. We also do not prove that the limiting field is non-trivial.
+\end{abstract}
+
+\maketitle
+
+
+\commentwb{Would be nice to add existence, non-triviality, and massiveness of the continuum theory}
+
+\section{Introduction: the model, some notation, and the main results}
+
+In this section, we define the model we study, state our main result, and give an outline of the proof.
+
+\subsection{The massless and massive sinh-Gordon models on a discrete torus}
+
+To define our model, let $\epsilon\in(0,1)$ and $L\geq 1$ be such that $\frac{L}{\epsilon}$ is an integer. Then set $\Lambda=\Lambda_{\epsilon,L}=(\epsilon\Z/L\Z)^2$ (the discrete 2d torus with lattice mesh $\epsilon$ and side length $L$). Let $b,\mu>0$ and 
+\begin{equation}\label{le:mueps}
+        \mu_\epsilon=\mu_\epsilon(b):=\begin{cases}
+        \mu \epsilon^{2b^2}, & b\in (0,1)\\
+        \mu\sqrt{\log \epsilon^{-1}}\epsilon^2, & b=1\\
+        \mu(\log \epsilon^{-1})^{3b/2}\epsilon^{4b-2}, & b>1
+        \end{cases}
+\end{equation}
+$b$ is the \emph{dimensionless coupling constant} of the model and $\mu_\epsilon(b)$ the \emph{renormalized strength of interaction}.
+
+We also need some notation for discrete differentiation and integration on $\Lambda$. More precisely, we introduce the rescaled positive semidefinite \emph{lattice Laplacian}: for $f\in \R^{\Lambda}$ 
+\begin{equation}
+(Af)(x)=-\frac{1}{2\pi}(\Delta_\epsilon f)(x):=-\frac{1}{2\pi \epsilon^2}\sum_{\substack{y\in \Lambda:\\ y\sim x}}(f(y)-f(x))
+\end{equation}
+($y\sim x$ means that $y$ is a nearest neighbour of $x$ on the discrete torus) along with the \emph{discrete $L^2$ inner product} on $\Lambda$:
+\begin{equation}
+(f,g)=\inteps_\Lambda f(x)g(x)dx:=\epsilon^2\sum_{x\in \Lambda}f(x)g(x).
+\end{equation}
+We also introduce the \emph{sinh-Gordon potential}: for $\varphi\in \R^{\Lambda}$,
+\begin{equation}
+V(\varphi):=\inteps_\Lambda \cosh(2b\varphi(x))dx=\epsilon^2 \sum_{x\in \Lambda}\cosh(2b \varphi(x)).
+\end{equation}
+Finally, we define the (finite volume, lattice) \emph{massless sinh-Gordon model} to be the probability measure on $\R^\Lambda$ given by 
+\begin{equation}\label{eq:shg}
+\nu_{\shg}(d\varphi)=\nu_{\shg(b,\mu|\Lambda)}(d\varphi)=\frac{1}{Z_{\shg(b,\mu|\Lambda)}}e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V(\varphi)}d\varphi,
+\end{equation}
+where $d\varphi$ is the Lebesgue measure on $\R^{\Lambda}$, and $Z_{\shg(b,\mu|\Lambda)}\in(0,\infty)$ is a normalization constant.\footnote{While it is perhaps obvious to the reader that this normalization constant is finite due to the $V$-term, we discuss this further in Appendix \ref{app:shg}, where we record some properties of this model.}
+
+While this model is our main interest, we will also need the (finite volume, lattice) \emph{massive sinh-Gordon model}, which is the probability measure on $\R^\Lambda$ given by 
+\begin{equation}\label{eq:mshg}
+\nu_{\shg(t)}(d\varphi)=\nu_{\shg(b,\mu|\Lambda,t)}(d\varphi)=\frac{1}{Z_{\shg(b,\mu|\Lambda,t)}}e^{-\frac{1}{2}(\varphi,(A+\frac{1}{t})\varphi)-\frac{\mu_\epsilon}{4b^2}V(\varphi)}d\varphi,
+\end{equation}
+where the (bare) mass of the model is $t^{-1/2}$ (with $t\in(0,\infty)$) -- for our purposes, it is convenient to parametrize the mass in this way. 
+
+We write expectation with respect to $\nu_{\shg(t)}$ as follows:
+\begin{equation}
+\langle F(\varphi)\rangle_{\shg(t)}=\int_{\R^\Lambda} F(\varphi) d\nu_{\shg(t)}
+\end{equation}
+and we define $\langle F(\varphi)\rangle_{\shg}$ similarly. While we do not really need it, we note that for any bounded measurable $F$, 
+\begin{equation}
+\lim_{t\to\infty}\langle F(\varphi)\rangle_{\shg(t)}=\langle F(\varphi)\rangle_{\shg}.
+\end{equation}
+
+We note that $A+\frac{1}{t}$ is (strictly) positive definite on $\R^\Lambda$ so we can define the massive free field on $\R^\Lambda$ to be the probability measure 
+\begin{equation}
+\nu_{\gff(t)}(d\varphi)=\nu_{\gff(\Lambda,t)}(d\varphi)=\frac{1}{Z_{\gff(\Lambda,t)}}e^{-\frac{1}{2}(\varphi,(A+\frac{1}{t})\varphi)}d\varphi
+\end{equation}
+and write 
+\begin{equation}
+\langle F(\varphi)\rangle_{\gff(t)}=\int_{\R^\Lambda}F(\varphi)d\nu_{\gff(t)}.
+\end{equation}
+
+\subsection{The main results}
+
+Ideally, we would like to prove that as $\epsilon\to 0$ (the continuum limit) and $L\to\infty$ (the infinite volume limit), the measures $\nu_{\shg(b,\mu|\Lambda)}$ converge to a non-trivial measure which satisfies all the axioms of a Euclidean field theory, and has exponential decay of correlations. To keep the discussion short however, we will focus on proving that the two-point function of $\nu_{\shg(b,\mu|\Lambda)}$ has exponential decay uniformly in $\epsilon$ (small) and $L$ (large). Following an argument from \cite[Proof of Theorem 2.1]{ABBD}, this actually follows immediately from a (uniform) susceptibility bound for $\nu_{\shg(t)}$ for suitable $t$.
+
+To state this bound, we introduce the following notation: for $x\in \Lambda$, we write the two-point function as
+\begin{equation}\label{eq:St}
+S_t(x)=\langle \varphi(0)\varphi(x)\rangle_{\shg(t)}
+\end{equation}
+and the susceptibility as
+\begin{equation}\label{eq:chi}
+\chi_t=\inteps_\Lambda S_t(x)dx.
+\end{equation}
+
+We also introduce notation for the physical length scale of the model:
+\begin{equation}\label{eq:ell}
+\ell=\ell(b,\mu)=\left(\frac{8b^2}{\mu}\right)^{\frac{1}{d_b}}, \quad where \quad d_b=\begin{cases}
+2+2b^2, & b\in(0,1)\\
+4, & b=1\\
+4b, & b>1
+\end{cases}.
+\end{equation}
+
+With this notation in hand, we can state the susceptibility bound that is our main technical tool.
+
+\begin{proposition}\label{pr:susc}
+For each $b,\mu>0$ there exist $K_b>1$ and $\delta_b\in(0,1)$ (only depending on $b$) and $\epsilon_0(b,\mu)>0$ (only depending on $b$ and $\mu$) with the following property: for $t_0=K_b \ell^2$ and $0<\epsilon\leq \epsilon_0(b,\mu)$ and $L\geq 8\ell$
+\begin{equation}
+1-\frac{\chi_{t_0}}{t_0}\geq \delta_b.
+\end{equation} 
+\end{proposition}
+As an immediate consequence of this, \cite[Proof of Theorem 2.1]{ABBD} implies the following result.
+\begin{corollary}\label{cor:main}
+For $b,\mu>0$ and $f\in C_c^\infty(\R^2)$, there exist constants $c_b,C_{b,\mu,f}>0$ (independent of $\epsilon\in(0,\epsilon_0(b,\mu))$, $L\geq 8\ell$) such that for $x,y\in \Lambda$ with $1\leq |x-y|\ll L$   
+\begin{equation}
+|\langle (\varphi,f_x)(\varphi,f_y)\rangle_{\shg}|\leq C_{b,\mu,f}e^{-c_b \mu^{1/d_b}|x-y|}.
+\end{equation} 
+Here $f_x(z)=f(z-x)$.
+\end{corollary}
+\commentwb{Not super happy with the statement. Would be nicer to talk about the massless, continuum, infinite volume measure and discuss the mass gap for it. Also don't like the $|x-y|\ll L$ condition (implies a limit, but in the statement there isn't one)}
+
+\subsection{The outline of the proof: the main lemmas}\label{sec:lemmas}
+
+In this section, we detail the main lemmas we need for the proof of Proposition \ref{pr:susc}.
+
+The first lemma shows that for the bound of Proposition \ref{pr:susc}, it is in fact sufficient to reduce the integral in \eqref{eq:chi} to a square whose side length is (roughly) the physical length scale $\ell$. We need to introduce some notation for this. For the remainder of this note, let $\epsilon\in(0,\ell/2)$, set $n=\lfloor \frac{\ell}{\epsilon}\rfloor$, $r=n\epsilon$ (so that $\ell/2\leq r\leq \ell$), and let $B=\{0,\epsilon,...,r-\epsilon\}^2$. For $\varphi\in \R^\Lambda$, define the block average as follows:
+\begin{equation}\label{eq:Bave}
+\bar \varphi_B=r^{-2}\inteps_B \varphi(x)dx.
+\end{equation} 
+
+With this notation, we have the following susceptibility estimate. 
+\begin{lemma}\label{le:susc}
+For each $t>0$
+\begin{equation}
+t-\chi_t\geq r^2(\langle \bar\varphi_B^2\rangle_{\gff(t)}-\langle \bar\varphi_B^2\rangle_{\shg(t)}).
+\end{equation}
+\end{lemma}
+
+The GFF-variance here is simpler to bound, and we have the following estimate for it.
+\begin{lemma}\label{le:gffvar}
+There exist universal constants $c,c'>0$ so that for each $t>0$ 
+\begin{equation}
+\langle \bar\varphi_B^2\rangle_{\gff(t)}\geq c\log\left(1+c'\frac{t}{r^2}\right).
+\end{equation}
+\end{lemma}
+
+The massive sinh-Gordon variance is more complicated to bound, but our first remark is that we can upper bound it by restricting the interaction potential $V$ to the block $B$ and removing the mass $t$. This is stated precisely in the following lemma.
+\begin{lemma}\label{le:shgblock}
+For each $t>0$ we have 
+\begin{equation}
+\langle \bar\varphi_B^2\rangle_{\shg(t)}\leq \frac{\int_{\R^\Lambda} \bar \varphi_B^2 e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi}{\int_{\R^\Lambda}e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi},
+\end{equation}
+where 
+\begin{equation}
+V_B(\varphi)=\inteps_B \cosh(2b\varphi(x))dx
+\end{equation}
+and both the numerator and denominator are finite.
+\end{lemma}
+
+Next we need a result which on the right hand side of Lemma \ref{le:shgblock} decomposes $\varphi$ into its zero mode and fluctuating part $\bar\varphi_B+(\varphi-\bar\varphi_B)$ and an associated decomposition of the integral.
+\begin{lemma}\label{le:decomp}
+We have 
+\begin{equation}
+\frac{\int_{\R^\Lambda} \bar \varphi_B^2 e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi}{\int_{\R^\Lambda}e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi}=\frac{\int_{\R}v^2 g(v)dv}{\int_{\R}g(v)dv},
+\end{equation}
+where for each $v\in \R$
+\begin{equation}
+g(v)=\left\langle e^{-e^{2b v}D_+-e^{-2bv}D_-}\right\rangle_{\gff_{\Lambda,B}},
+\end{equation}
+where $\langle \cdot\rangle_{\gff_{\Lambda,B}}$ denotes expectation with respect to the law of the centered Gaussian process $\psi$ on $\R^\Lambda$ with covariance 
+\begin{equation}
+\langle \psi(x)\psi(y)\rangle_{\gff_{\Lambda,B}}=\langle (\Phi(x)-\bar \Phi_B)(\Phi(y)-\bar\Phi_B)\rangle_{\gff_\Lambda},
+\end{equation}
+with $\Phi$ and $\langle \cdot \rangle_{\gff_\Lambda}$ as in Lemma \ref{le:zeromode}, and
+\begin{equation}
+D_\pm=D_\pm(\psi)=\frac{\mu }{8b^2}\left(\log \frac{1}{\epsilon}\right)^{p_b}\epsilon^{d_b}\sum_{x\in B}e^{\pm 2b \psi(x)}.
+\end{equation}
+with 
+\begin{equation}
+p_b=\begin{cases}
+0, & b\in(0,1)\\
+\frac{1}{2}, & b=1\\
+\frac{3b}{2}, & b>1
+\end{cases} \qquad \text{and} \qquad d_b=\begin{cases}
+2+ 2b^2, & b\in(0,1)\\
+4, & b=1\\
+4b, & b>1
+\end{cases}.
+\end{equation}
+\end{lemma} 
+
+The final estimate we need is as follows. 
+\begin{lemma}\label{le:gvar}
+For $b,\mu>0$, there exist $M_b\in(0,\infty)$ depending only on $b$ and $\epsilon_0(b,\mu)>0$ such that for $0<\epsilon\leq \epsilon_0(b,\mu)$ and $L\geq 8\ell$
+\begin{equation}
+\frac{\int_{\R}v^2 g(v)dv}{\int_{\R}g(v)dv}\leq M_b.
+\end{equation}
+\end{lemma}
+
+\subsection{Proof of Proposition \ref{pr:susc} assuming the lemmas}
+
+In this section, we prove Proposition \ref{pr:susc} assuming the lemmas from Section \ref{sec:lemmas}
+
+\begin{proof}[Proof of Proposition \ref{pr:susc}]
+Starting from Lemma \ref{le:susc} and Lemma \ref{le:gffvar}, we find for each $t>0$
+\begin{equation}
+t-\chi_t\geq r^2\left(c\log\left(1+c'\frac{t}{r^2}\right)-\langle \bar \varphi_B^2\rangle_{\shg(t)}\right).
+\end{equation}
+Plugging in Lemma \ref{le:shgblock} and Lemma \ref{le:decomp}, we have 
+\begin{equation}
+t-\chi_t\geq r^2\left(c\log\left(1+c'\frac{t}{r^2}\right)-\frac{\int_{\R}v^2 g(v)dv}{\int_{\R}g(v)dv}\right)
+\end{equation}
+Finally, Lemma \ref{le:gvar} implies that for each $b,\mu>0$ there exist $M_b\in(0,\infty)$ and $\epsilon_0(b,\mu)>0$ such that for $0<\epsilon\leq \epsilon_0(b,\mu)$ and $L\geq 8\ell$, we have the bound
+\begin{equation}
+t-\chi_t\geq r^2\left(c\log\left(1+c'\frac{t}{r^2}\right)-M_b\right).
+\end{equation}
+Let us now choose $K_b>1$ so large that $c\log(1+c'K_b)\geq M_b+1$. We then set $t=t_0=K_b\ell^2$. As $\frac{\ell}{2}\leq r\leq \ell$, we have 
+\begin{equation}
+c\log\left(1+c'\frac{t_0}{r^2}\right)\geq c\log \left(1+c'\frac{K_b\ell^2}{\ell^2}\right)\geq M_b+1,
+\end{equation}
+which yields 
+\begin{equation}
+t_0-\chi_{t_0}\geq \frac{\ell^2}{4},
+\end{equation}
+or 
+\begin{equation}
+1-\frac{\chi_{t_0}}{t_0}\geq \frac{1}{4K_b}=:\delta_b\in(0,1/4).
+\end{equation}
+This concludes the proof.
+\end{proof}
+
+\commentwb{Add proof of mass gap and non-triviality?}
+
+\section{Proving the lemmas}
+
+In this section, we use some basic facts about the model, some basic correlation inequalities, and basic properties of Gaussian multiplicative chaos (all recorded in the appendices) to prove our main lemmas. 
+
+\subsection{Proof of Lemma \ref{le:susc}}
+
+In this section, we use the Griffiths inequality from Appendix \ref{app:griffiths} to prove Lemma \ref{le:susc}.
+
+\begin{proof}[Proof of Lemma \ref{le:susc}]
+We begin by noting that from Lemma \ref{le:mcov}, since $\frac{1}{L^2} \inteps_\Lambda e^{2\pi ik\cdot \frac{x}{L}}dx=\delta_{k,(0,0)}$, we have for each $y\in \Lambda$ 
+\begin{equation}
+\inteps_\Lambda\langle \varphi(x)\varphi(y)\rangle_{\gff(t)}dx=t.
+\end{equation}
+Similarly, we note by Lemma \ref{le:ti} that 
+\begin{equation}
+\chi_t=\inteps_\Lambda \langle \varphi(x)\varphi(0)\rangle_{\shg(t)}dx=\inteps_\Lambda \langle \varphi(x-y)\varphi(0)\rangle_{\shg(t)}dx=\inteps_\Lambda \langle \varphi(x)\varphi(y)\rangle_{\shg(t)}dx.
+\end{equation}
+Thus we can write 
+\begin{equation}
+t-\chi_t=\inteps_\Lambda(\langle \varphi(x)\varphi(y)\rangle_{\gff(t)}-\langle \varphi(x)\varphi(y)\rangle_{\shg(t)})dx.
+\end{equation}
+By Lemma \ref{le:2ptineq}, we see that the integrand is non-negative, so we can lower bound this by restricting the integration region:
+\begin{equation}
+t-\chi_t\geq\inteps_B(\langle \varphi(x)\varphi(y)\rangle_{\gff(t)}-\langle \varphi(x)\varphi(y)\rangle_{\shg(t)})dx.
+\end{equation}
+This holds for each $y\in \Lambda$ so we can average over $y\in B$ to find 
+\begin{equation}
+t-\chi_t\geq\inteps_B(\langle \varphi(x)\bar\varphi_B\rangle_{\gff(t)}-\langle \varphi(x)\bar\varphi_B\rangle_{\shg(t)})dx=r^2 (\langle \bar\varphi_B\bar\varphi_B\rangle_{\gff(t)}-\langle\bar\varphi_B\bar\varphi_B\rangle_{\shg(t)}),
+\end{equation}
+which is the claim.
+\end{proof}
+
+\subsection{Proof of Lemma \ref{le:gffvar}}
+
+The proof of Lemma \ref{le:gffvar} relies simply on estimating $(A+\frac{1}{t})^{-1}$.
+\begin{proof}[Proof of Lemma \ref{le:gffvar}]
+By definition 
+\begin{equation}
+\langle \bar \varphi_B^2\rangle_{\gff(t)}=r^{-4}\inteps_B\inteps_B \langle \varphi(x)\varphi(y)\rangle_{\gff(t)}dxdy.
+\end{equation}
+We then recall the basic fact that if we write for this proof $A_\Lambda$ for our rescaled positive torus Laplacian and $A_{\epsilon \Z^2}$ for the rescaled positive Laplacian on all of $\epsilon\Z^2$, then for $x,y\in \Lambda$
+\commentwb{Reference?}
+\begin{equation}
+(A_\Lambda+t^{-1})^{-1}(x,y)=\sum_{n\in \Z^2}(A_{\epsilon\Z^2}+t^{-1})^{-1}(x,y+Ln).
+\end{equation}
+Moreover, since $(A_{\epsilon\Z^2}+t^{-1})^{-1}(x,y)\geq 0$ for all $x,y\in\epsilon \Z^2$, we see that
+\commentwb{Reference/explanation for positivity?} 
+\begin{equation}
+\langle \varphi(x)\varphi(y)\rangle_{\gff(t)}\geq (A_{\epsilon\Z^2}+t^{-1})^{-1}(x,y).
+\end{equation}
+Finally, we point out that Fourier transforming, one finds
+\begin{equation}
+(A_{\epsilon\Z^2}+t^{-1})^{-1}(x,y)=\int_{[-\frac{\pi}{\epsilon},\frac{\pi}{\epsilon}]^2}\frac{e^{ip\cdot(x-y)}}{\frac{1}{t}+\frac{2}{\pi\epsilon^2}(\sin^2 \frac{\epsilon  p_1}{2}+\sin^2 \frac{\epsilon p_2}{2})}\frac{dp}{(2\pi)^2}.
+\end{equation}
+Thus we find
+\begin{align}
+\langle \bar \varphi_B^2\rangle_{\gff(t)}\geq \int_{[-\frac{\pi}{\epsilon},\frac{\pi}{\epsilon}]^2}\frac{|u_B(p)|^2}{\frac{1}{t}+\frac{2}{\pi\epsilon^2}(\sin^2 \frac{\epsilon  p_1}{2}+\sin^2 \frac{\epsilon p_2}{2})}\frac{dp}{(2\pi)^2},
+\end{align}
+where 
+\begin{equation}
+u_B(p)=r^{-2}\inteps_B e^{ip\cdot x}dx.
+\end{equation}
+We then note that for $x\in B$, $|x|\leq \sqrt{2}r$ so by the triangle inequality
+\begin{equation}
+|u_B(p)-1|\leq r^{-2}\inteps_B|e^{ip\cdot x}-1|dx\leq \sqrt{2}|p|r.
+\end{equation}
+Thus $|u_B(p)|\geq \frac{1}{2}$ for $|p|\leq \frac{1}{2\sqrt{2}r}$ and 
+\begin{align}
+\langle \bar \varphi_B^2\rangle_{\gff(t)}&\geq \frac{1}{16\pi^2} \int_{|p|\leq \frac{1}{2\sqrt{2}r}}\frac{1}{\frac{1}{t}+\frac{2}{\pi\epsilon^2}(\sin^2 \frac{\epsilon p_1}{2}+\sin^2 \frac{\epsilon p_2}{2})}dp\\
+&\geq \frac{1}{16\pi^2} \int_{|p|\leq \frac{1}{2\sqrt{2}r}}\frac{1}{\frac{1}{t}+\frac{1}{2\pi}|p|^2}dp\\
+&=\frac{1}{8\pi}\int_0^{\frac{1}{2\sqrt{2}r}} \frac{\rho}{\frac{1}{t}+\frac{1}{2\pi}\rho^2}d\rho\\
+&=\frac{1}{8}\log \left(1+\frac{t}{16\pi r^2}\right).
+\end{align}
+Note that by definition, $\epsilon\leq r$, so $\frac{1}{2\sqrt{2}r}\leq \frac{\pi}{\epsilon}$ and the restriction of the domain of integration is fine, and that we also used the fact that $|\sin y|\leq |y|$ for all $y\in \R$. This concludes the proof.
+\end{proof}
+
+\subsection{Proof of Lemma \ref{le:shgblock}}
+
+This follows from Griffiths' inequality.
+\begin{proof}[Proof of Lemma \ref{le:shgblock}]
+This follows immediately from Lemma \ref{le:massB} after averaging over $x,y\in B$.
+\end{proof}
+
+\subsection{Proof of Lemma \ref{le:decomp}}
+
+This proof is basically the same as that of Lemma \ref{le:zeromode}.
+
+\commentwb{Should maybe formulate Lemma \ref{le:zeromode} for general $B\subset \Lambda$?}
+
+\begin{proof}[Proof of Lemma \ref{le:decomp}]
+Arguing exactly as in Lemma \ref{le:zeromode}, one finds 
+\begin{align}
+\frac{\int_{\R^\Lambda}\bar \varphi_B^2 e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi}{\int_{\R^\Lambda} e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi}=\frac{\int_{\R}\langle(c+\bar\Phi_B)^2e^{-\frac{\mu_\epsilon}{8b^2}e^{2bc}V_{B,+}(\Phi)-\frac{\mu_\epsilon}{8b^2}e^{-2bc}V_{B,-}(\Phi)}\rangle_{\gff_\Lambda}dc}{\int_{\R}\langle e^{-\frac{\mu_\epsilon}{8b^2}e^{2bc}V_{B,+}(\Phi)-\frac{\mu_\epsilon}{8b^2}e^{-2bc}V_{B,-}(\Phi)}\rangle_{\gff_\Lambda}dc}.
+\end{align}
+with all integrals finite and $V_{B,\pm}(\Phi)=\inteps_B e^{\pm2b\Phi(x)}dx$. By Fubini, we can perform the $c$-integrals first, shift $c$ by $\bar\Phi_B$, and then again swap the order of integrals to find
+\begin{align}
+\frac{\int_{\R^\Lambda}\bar \varphi_B^2 e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi}{\int_{\R^\Lambda} e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi}=\frac{\int_{\R}c^2\langle e^{-\frac{\mu_\epsilon}{8b^2}e^{2bc}V_{B,+}(\Phi-\bar\Phi_B)-\frac{\mu_\epsilon}{8b^2}e^{-2bc}V_{B,-}(\Phi-\bar \Phi_B)}\rangle_{\gff_\Lambda}dc}{\int_{\R}\langle e^{-\frac{\mu_\epsilon}{8b^2}e^{2bc}V_{B,+}(\Phi-\bar \Phi_B)-\frac{\mu_\epsilon}{8b^2}e^{-2bc}V_{B,-}(\Phi-\bar \Phi_B)}\rangle_{\gff_\Lambda}dc}.
+\end{align}
+This is precisely the claim.
+\end{proof}
+
+\subsection{Proof of Lemma \ref{le:gvar}}
+
+In this section, we prove our final ingredient for Proposition \ref{pr:susc} through multiplicative chaos estimates detailed in Appendix \ref{app:gmc}.
+
+\begin{proof}[Proof of Lemma \ref{le:gvar}]
+We begin by applying Proposition \ref{pr:gmcmain} to find $H=H(b)$ such that $\P_{\gff_{\Lambda,B}}(D_+ ,D_-\leq H)\geq \frac{1}{2}$ for $L\geq 8\ell$ and $0<\epsilon<\epsilon_0(b,\mu)$. We then have 
+\begin{align}
+g(0)&=\langle e^{-D_+-D_-}\rangle_{\gff_{\Lambda,B}}\\
+&\geq \langle \1\{D_+,D_- \leq H\}e^{-D_+-D_-}\rangle_{\gff_{\Lambda,B}}\\
+&\geq e^{-2H}\P_{\gff_{\Lambda,B}}(D_+,D_-\leq H)\\
+&\geq \frac{1}{2}e^{-2H}\\
+&=:c_0(b).
+\end{align}
+
+Let us then choose $h=h(b)>0$ such that $\P_{\gff_{\Lambda,B}}(D_+<h)\leq \frac{c_0(b)}{4}$ (possibly decreasing $\epsilon_0$). For $v\geq 0$, we thus have 
+\begin{align}
+g(v)&=\langle e^{-e^{2bv}D_+-e^{-2bv}D_-}\rangle_{\gff_{\Lambda,B}}\\
+&=\langle \1\{D_+<h\} e^{-e^{2bv}D_+-e^{-2bv}D_-}\rangle_{\gff_{\Lambda,B}}+\langle \1\{D_+\geq h\} e^{-e^{2bv}D_+-e^{-2bv}D_-}\rangle_{\gff_{\Lambda,B}}\\
+&\leq \P_{\gff_{\Lambda,B}}(D_+<h)+e^{-he^{2bv}}\\
+&\leq \frac{c_0(b)}{4}+e^{-he^{2bv}}.
+\end{align}
+Now choose $v_0=v_0(b)>0$ such that for $v\geq v_0$, $e^{-he^{2bv}}\leq \frac{c_0(b)}{4}$ so that for $v\geq v_0(b)$, 
+\begin{equation}
+g(v)\leq \frac{g(0)}{2}.
+\end{equation}
+Now using log-concavity of $g$, namely Lemma \ref{le:logcon}, we have for $v\geq 0$
+\begin{equation}
+\log g(v)\geq \frac{v_0}{v+v_0}\log g(0)+\frac{v}{v+v_0}\log g(v+v_0)
+\end{equation}
+and
+\begin{equation}
+\log g(v_0)\geq \frac{v}{v+v_0}\log g(0)+\frac{v_0}{v+v_0}\log g(v+v_0).
+\end{equation}
+Adding these inequalities and exponentiating yields 
+\begin{equation}
+g(v)g(v_0)\geq g(0)g(v+v_0),
+\end{equation}
+or in other words, for each $v\geq 0$
+\begin{equation}
+\frac{g(v+v_0)}{g(v)}\leq \frac{g(v_0)}{g(0)}\leq \frac{1}{2}.
+\end{equation}
+Thus we have for each $s\geq 0$ 
+\begin{equation}
+\int_{s+v_0}^\infty g(v)dv\leq \frac{1}{2}\int_s^\infty g(v)dv,
+\end{equation}
+from which we find by induction that for each $k\geq 0$ 
+\begin{equation}
+\int_{kv_0}^\infty g(v)dv\leq 2^{-k}\int_0^\infty g(v)dv.
+\end{equation}
+
+Finally, noting that $\psi$ is a centered Gaussian field, we have $(D_+,D_-)\stackrel{d}{=}(D_-,D_+)$, so we see that $g(-v)=g(v)$ and 
+\begin{align}
+\frac{\int_{\R}v^2 g(v)dv}{\int_{\R}g(v)dv}&=\frac{\int_0^\infty v^2 g(v)dv}{\int_0^\infty  g(v)dv}\\
+&=\frac{\int_0^\infty 2s \int_s^\infty g(v)dvds}{\int_0^\infty g(v)dv}\\
+&=\sum_{k=0}^\infty \int_{kv_0}^{(k+1)v_0}2s\frac{\int_s^\infty g(v)dv}{\int_0^\infty g(v)dv}ds\\
+&\leq \sum_{k=0}^\infty \int_{kv_0}^{(k+1)v_0}2s\frac{\int_{kv_0}^\infty g(v)dv}{\int_0^\infty g(v)dv}ds\\
+&\leq \sum_{k=0}^\infty(((k+1)v_0)^2-(kv_0)^2)2^{-k}\\
+&=v_0^2\sum_{k=0}^\infty (2k+1)2^{-k}\\
+&=6v_0^2.
+\end{align}
+This concludes the proof.
+\end{proof}
+\appendix 
+
+\section{Basic properties of the massless and massive sinh-Gordon model}\label{app:shg}
+
+In this appendix, we record some basic properties of the measures \eqref{eq:shg} and \eqref{eq:mshg}. We begin by proving that the model \eqref{eq:shg} is well defined, namely that $Z_{\shg(b,\mu|\Lambda)}\in(0,\infty)$. At the same time, we will prove a convenient decomposition for the model in terms of the zero mode of the field (its spatial average over $\Lambda$) and its fluctuating part -- this decomposition is particularly convenient for the massless model.
+\begin{lemma}\label{le:zeromode}
+For any $b,\mu>0$, $Z_{\shg(b,\mu|\Lambda)}\in(0,\infty)$. Moreover, for any bounded measurable $F:\R^{\Lambda}\to \R$, 
+\begin{equation}\label{eq:mdecomp}
+\langle F(\varphi)\rangle_{\shg}=\frac{\int_{\R}\left\langle F(c+\Phi) e^{-\frac{\mu_\epsilon}{8b^2}e^{2bc}V_+(\Phi)-\frac{\mu_\epsilon}{8b^2}e^{-2bc}V_-(\Phi)}\right\rangle_{\gff_\Lambda}dc}{\int_{\R}\left\langle e^{-\frac{\mu_\epsilon}{8b^2}e^{2bc}V_+(\Phi)-\frac{\mu_\epsilon}{8b^2}e^{-2bc}V_-(\Phi)}\right\rangle_{\gff_\Lambda}dc},
+\end{equation}
+where $\Phi$ is the massless free field with zero spatial average on $\Lambda$ namely a centered Gaussian process on $\Lambda$ with covariance 
+\begin{equation}
+\langle \Phi(x)\Phi(y)\rangle_{\gff_\Lambda}=\frac{1}{L^2}\sum_{k\in \{0,...,N-1\}^2\setminus\{(0,0)\}}\frac{\pi\epsilon^2e^{2\pi i k \cdot \frac{x-y}{L}}}{2(\sin^2 \frac{\pi k_1}{N}+\sin^2 \frac{\pi k_2}{N})},
+\end{equation}
+with $N=\frac{L}{\epsilon}$, $\langle \cdot \rangle_{\gff_\Lambda}$ denotes expectation with respect to the law of $\Phi$, and $V_\pm(\Phi)=\inteps_\Lambda e^{\pm 2b\Phi(x)}dx$. All quantities appearing here are finite.
+\end{lemma}
+\begin{proof}
+Consider on $\R^{\Lambda}$ the linear mapping $P:\R^\Lambda\to \R$, 
+\begin{equation}
+P\varphi=\frac{1}{L^2}\inteps_\Lambda \varphi(x)dx.
+\end{equation}
+Note that this is an orthogonal projection (orthogonality with respect to the $L^2$/Euclidean inner product on $\R^\Lambda$) so if we write $\R^\Lambda_0=\{\varphi\in \R^\Lambda: P\varphi=0\}$, then we have $\R^\Lambda=\R\oplus \R^\Lambda_0$. This means that writing $\varphi=(P\varphi)+(1-P)\varphi=c+\Phi$, $d\varphi$ can be decomposed into $N dcd\Phi$, where $dc$ is the Lebesgue measure on $\R$ and $d\Phi$ the Lebesgue measure on $\R^\Lambda_0$ (the factor $N$ comes from the fact that we project onto the constant vector $1$ instead of the constant unit vector $\frac{1}{N}$). Moreover, since for any constant $c$, $\Delta_\epsilon c=0$, we see (by self-adjointness of $\Delta_\epsilon$) that $(\varphi,\Delta_\epsilon\varphi)=(\Phi,\Delta_\epsilon\Phi)$. We thus have
+\begin{equation}
+e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V(\varphi)}d\varphi=Ne^{-\frac{1}{2}(\Phi,A\Phi)-\frac{\mu_\epsilon}{8b^2}e^{2bc}V_+(\Phi)-\frac{\mu_\epsilon}{8b^2}e^{-2bc}V_-(\Phi)}dcd\Phi.
+\end{equation}
+Next we recall that $A$ is strictly positive definite on $\R_0^\Lambda$ and has inverse
+\begin{equation}
+A^{-1}(x,y)=\frac{1}{L^2}\sum_{k\in \{0,...,N-1\}^2\setminus\{(0,0)\}}\frac{\pi\epsilon^2e^{2\pi i k \cdot \frac{x-y}{L}}}{2(\sin^2 \frac{\pi k_1}{N}+\sin^2 \frac{\pi k_2}{N})}.
+\end{equation}
+\commentwb{Reference?}
+Thus we can view $e^{-\frac{1}{2}(\Phi,A\Phi)}d\Phi$ as the unnormalized density of a centered Gaussian process on $\Lambda$, which is precisely the massless free field with zero spatial average on $\Lambda$ from the statement of the lemma. The only thing that remains to be checked is that 
+\begin{equation}
+Z_{\shg(b,\mu|\Lambda)}=NZ_0 \int_{\R}\left\langle e^{-\frac{\mu_\epsilon}{8b^2}e^{2bc}V_+(\Phi)-\frac{\mu_\epsilon}{8b^2}e^{-2bc}V_-(\Phi)}\right\rangle_{\gff_\Lambda}dc 
+\end{equation}
+is finite and strictly positive. Here $Z_0=\int_{\R^\Lambda_0}e^{-\frac{1}{2}(\Phi,A\Phi)}d\Phi\in(0,\infty)$. Note that in \eqref{eq:mdecomp}, $NZ_0$ cancels in the numerator and denominator.
+
+To do this, we note that by Jensen's inequality, (since $\frac{1}{L^2}\inteps_\Lambda dx=1$ and $\inteps_\Lambda\Phi(x)dx=0$) 
+\begin{equation}
+V_\pm(\Phi)=\inteps_\Lambda e^{\pm 2b\Phi(x)}dx=L^2 \frac{1}{L^2}\inteps_\Lambda e^{\pm 2b\Phi(x)}dx\geq L^2 e^{\pm 2b\frac{1}{L^2}\inteps_\Lambda \Phi(x)dx}=L^2.
+\end{equation}
+Thus for each $c\in \R$
+\begin{equation}
+0<\left\langle e^{-\frac{\mu_\epsilon}{8b^2}e^{2bc}V_+(\Phi)-\frac{\mu_\epsilon}{8b^2}e^{-2bc}V_-(\Phi)}\right\rangle_{\gff_\Lambda}=: h(c)\leq e^{-\frac{\mu_\epsilon}{4b^2}L^2\cosh(2b c)},
+\end{equation}
+where strict positivity follows from the $\Phi$-integrand being almost surely strictly positive. Now using the bound $\cosh(2bc)\geq 1+2b^2 c^2$, we see that 
+\begin{equation}
+0<Z_{\shg(b,\mu|\Lambda)}=NZ_0\int_{\R}h(c)dc\leq NZ_0 \int_{\R} e^{-\frac{\mu_\epsilon}{4b^2}L^2(1+2b^2c^2)}dc<\infty
+\end{equation}
+which concludes the proof.
+\end{proof}
+
+Next we record the simple fact that the two-point function of the model is translation invariant.
+\begin{lemma}\label{le:ti}
+For $x,y\in \Lambda$ and $t>0$, we have 
+\begin{equation}
+\langle \varphi(x)\varphi(y)\rangle_{\shg}=\langle \varphi(x-y)\varphi(0)\rangle_{\shg} \qquad \text{and} \qquad \langle \varphi(x)\varphi(y)\rangle_{\shg(t)}=\langle \varphi(x-y)\varphi(0)\rangle_{\shg(t)}.
+\end{equation}
+We also have for each $t>0$
+\begin{equation}
+\langle \varphi(x)\varphi(y)\rangle_{\gff(t)}=\langle \varphi(x-y)\varphi(0)\rangle_{\gff(t)}.
+\end{equation}
+\end{lemma} 
+\begin{proof}
+Consider for any $a\in \Lambda$, the mapping $T_a:\R^{\Lambda}\to \R^{\Lambda}$, $(T_a\varphi)(x)=\varphi(x-a)$. This satisfies $(T_a\varphi,A T_a\varphi)=(\varphi,A\varphi)$ and $V(T_a\varphi)=V(\varphi)$. Moreover, if we make the change of variables $\varphi\mapsto T_a\varphi$ in our integral, this mapping has absolute Jacobian one, so 
+\begin{align}
+\langle \varphi(x)\varphi(y)\rangle_{\shg}=\langle (T_a\varphi)(x)(T_a\varphi)(y)\rangle_{\shg}.
+\end{align}
+Choosing $a=y$ yields the claim for the massless sinh-Gordon model. The argument for the massive models is essentially the same.
+\end{proof}
+
+Finally, we record a Fourier representation for $(A+t^{-1})^{-1}$.
+\begin{lemma}\label{le:mcov}
+For $x,y\in \Lambda$ and $t>0$
+\begin{equation}
+\langle \varphi(x)\varphi(y)\rangle_{\gff(t)}=(A+t^{-1})^{-1}(x,y)=\frac{1}{L^2}\sum_{k=(k_1,k_2)\in \{0,...,N-1\}^2}\frac{e^{2\pi i k\cdot \frac{(x-y)}{L}}}{t^{-1}+\frac{2}{\pi\epsilon^2}(\sin^2 \frac{\pi k_1}{N}+\sin^2 \frac{\pi k_2}{N})},
+\end{equation}
+where $N=\frac{L}{\epsilon}$.
+\end{lemma}
+\begin{proof}
+This follows directly from the definition of the massive free field and the definition of $A$. 
+\commentwb{Refer to say Glimm and Jaffe?}
+\end{proof}
+
+\section{The Griffiths inequality}\label{app:griffiths}
+
+In this section, we recall the second Griffiths inequality and some of its consequences for us. For a proof, see e.g. \cite{Gin} or \cite[Proposition 2.2]{Bau}.
+
+\commentwb{I suppose should in principle justify smoothness in the interpolation parameter and continuity at zero}
+
+\begin{lemma}\label{le:gr2}
+Let $S$ be a finite graph\footnote{We abuse notation and write $S$ also for both the edge and vertex sets of the graph.} and $\nu$ be a probability measure on $\R^{S}$ of the form 
+\begin{equation}
+\nu(d\varphi)=\frac{1}{Z}e^{\sum_{(x,y)\in S}J_{xy}\varphi(x)\varphi(y)}\prod_{x\in S}\rho_x(d\varphi(x)),
+\end{equation}
+where $J_{xy}\geq 0$ for all edges $(x,y)$, $\rho_x$ is an even positive measure on $\R$ for which the partition function $Z$ and the moments below are finite. For multi-indices $\alpha\in \N^{S}$ (with $0$ understood as a natural number), write $\varphi^\alpha=\prod_{x\in S}\varphi(x)^{\alpha_x}$. Then for any $\alpha,\beta\in \N^S$ 
+\begin{equation}
+\langle \varphi^\alpha\varphi^\beta\rangle_\nu-\langle \varphi^\alpha\rangle_\nu\langle \varphi^\beta\rangle_\nu\geq 0.
+\end{equation}
+\end{lemma}
+Since 
+\begin{equation}
+-\frac{1}{2}(\varphi,A\varphi)=\frac{1}{4\pi}\epsilon^2 \sum_{x\in \Lambda}\varphi(x)\epsilon^{-2}\sum_{\substack{y\in \Lambda:\\ y\sim x}}(\varphi(y)-\varphi(x))=\frac{1}{4\pi}\sum_{x\sim y}\varphi(x)\varphi(y)-\frac{1}{\pi}\sum_{x\in \Lambda}\varphi(x)^2,
+\end{equation}
+we see that $\nu_{\shg(t)}$ satisfies the conditions of Lemma \ref{le:gr2} for every $t>0$.
+
+As a consequence of this, we find the following key inequality for the proof of Lemma \ref{le:susc}.
+\begin{lemma}\label{le:2ptineq}
+For each $x\in\Lambda$ and $t>0$
+\begin{equation}
+\langle \varphi(x)\varphi(0)\rangle_{\gff(t)}-\langle \varphi(x)\varphi(0)\rangle_{\shg(t)}\geq 0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We begin by noting that 
+\begin{align}
+\notag&\partial_\mu \langle \varphi(x)\varphi(0)\rangle_{\shg(b,\mu|\Lambda,t)}\\
+&=-\frac{\mu_\epsilon}{4b^2\mu}\inteps_\Lambda\left(\langle \varphi(x)\varphi(0)\cosh(2b\varphi(u))\rangle_{\shg(b,\mu|\Lambda,t)}-\langle \varphi(x)\varphi(0)\rangle_{\shg(b,\mu|t,\Lambda)}\langle \cosh(2b\varphi(u))\rangle_{\shg(b,\mu|\Lambda,t)}\right)du.\label{eq:muder}
+\end{align}
+Writing $\cosh(2b\varphi(u))=\sum_{j=0}^\infty \frac{(2b)^{2j}}{(2j)!}\varphi(u)^{2j}$, applying Fubini\footnote{Which is justified by dominated convergence and the fact that the unnormalized density of $\nu_{\shg(t)}$ can be bounded by simply the Gaussian part which has exponential moments.} and Lemma \ref{le:gr2}, we see that the integrand in \eqref{eq:muder} is non-negative. Thus 
+\begin{equation}
+\langle \varphi(x)\varphi(0)\rangle_{\shg(b,\mu|\Lambda,t)}-\langle \varphi(x)\varphi(0)\rangle_{\gff(t)}=\int_0^\mu \partial_s \langle \varphi(x)\varphi(0)\rangle_{\shg(b,s|\Lambda,t)}ds\leq 0.
+\end{equation}
+\end{proof}
+
+We also need the following consequence of Lemma \ref{le:gr2}.
+\begin{lemma}\label{le:massB}
+For any non-empty $B\subset \Lambda$, $t>0$ and $x,y\in \Lambda$, we have 
+\begin{align}
+\langle \varphi(x)\varphi(y)\rangle_{\shg(t)}\leq \frac{\int_{\R^\Lambda} \varphi(x)\varphi(y) e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi}{\int_{\R^\Lambda} e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi},
+\end{align}
+where 
+\begin{equation}
+V_B(\varphi)=\inteps_B \cosh(2b\varphi(x))dx. 
+\end{equation}
+Moreover, the right hand side is finite.
+\end{lemma}
+\begin{proof}
+Define for $s\in[0,1]$, $H_s:\R^\Lambda\to \R$ by 
+\begin{equation}
+H_s(\varphi)=\frac{1}{2}(\varphi,A\varphi)+\frac{\mu_\epsilon}{4b^2}V_B(\varphi)+s\left(\frac{1}{2t}(\varphi,\varphi)+\frac{\mu_\epsilon}{4b^2}V_{\Lambda\setminus B}(\varphi)\right),
+\end{equation}
+where $V_{\Lambda\setminus B}(\varphi)=\inteps_{\Lambda\setminus B}\cosh(2b\varphi(x))dx$. Note that 
+\begin{equation}
+H_0(\varphi)=\frac{1}{2}(\varphi,A\varphi)+\frac{\mu_\epsilon}{4b^2}V_B(\varphi)
+\end{equation}
+while 
+\begin{equation}
+H_1(\varphi)=\frac{1}{2}(\varphi,(A+t^{-1})\varphi)+\frac{\mu_\epsilon}{4b^2}V(\varphi).
+\end{equation}
+Consider then 
+\begin{equation}
+h(s)=\frac{\int_{\R^\Lambda}\varphi(x)\varphi(y)e^{-H_s(\varphi)}d\varphi}{\int_{\R^\Lambda}e^{-H_s(\varphi)}d\varphi}.
+\end{equation}
+Finiteness of this for each $s\in[0,1]$ and $B\subset \Lambda$ nonempty is checked with a simple adaptation (involving Cauchy-Schwarz and the same Jensen argument) of the proof of Lemma \ref{le:zeromode}.
+
+Differentiating with respect to $s$ we find 
+\begin{align}
+h'(s)&=-\frac{1}{2t}\inteps_\Lambda (\langle \varphi(x)\varphi(y)\varphi(u)^2\rangle_s-\langle \varphi(x)\varphi(y)\rangle_s\langle\varphi(u)^2\rangle_s)du\\
+&\quad -\frac{\mu_\epsilon}{4b^2}\inteps_{\Lambda\setminus B}(\langle \varphi(x)\varphi(y)\cosh(2b\varphi(u))\rangle_s-\langle \varphi(x)\varphi(y)\rangle_s\langle\cosh(2b\varphi(u))\rangle_s)du, 
+\end{align}
+where $\langle F(\varphi)\rangle_s=\frac{\int_{\R^\Lambda}F(\varphi)e^{-H_s(\varphi)}d\varphi}{\int_{\R^\Lambda} e^{-H_s(\varphi)}d\varphi}$. Just as in the proof of Lemma \ref{le:2ptineq}, we can series expand $\cosh(2b\varphi(u))$ and apply Lemma \ref{le:gr2} to deduce that $h'(s)\leq 0$ for all $s\in[0,1]$ so 
+\begin{equation}
+\langle \varphi(x)\varphi(y)\rangle_{\shg(t)}=h(1)\leq h(0)= \frac{\int_{\R^\Lambda} \varphi(x)\varphi(y) e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi}{\int_{\R^\Lambda} e^{-\frac{1}{2}(\varphi,A\varphi)-\frac{\mu_\epsilon}{4b^2}V_B(\varphi)}d\varphi},
+\end{equation}
+which is the claim.
+\end{proof}
+
+\section{Prékopa's marginal log-concavity theorem}
+
+In our proof of Lemma \ref{le:gvar}, we will make use of a convexity argument that is most conveniently proven with Prékopa's marginal log-concavity theorem. For this, we need the definition of a log-concave function. 
+
+A function $f:\R^n\to [0,\infty)$ is log-concave if for each $x,y\in \R^n$ and $\lambda\in(0,1)$ we have 
+\begin{equation}
+f(\lambda x+(1-\lambda)y)\geq f(x)^\lambda f(y)^{1-\lambda}.
+\end{equation}
+
+The result we need is \cite[Theorem 6]{Pre} (where a proof can be found):
+\begin{lemma}\label{le:pre}
+Let $f:\R^{n+m}\to [0,\infty)$ be log-concave and $A$ a convex subset of $\R^m$. Then the function $x\mapsto \int_{A}f(x,y)dy$ is log-concave on $\R^n$.
+\end{lemma}
+
+The result we use this for is given in the following lemma. 
+\begin{lemma}\label{le:logcon}
+The function $g$ from Lemma \ref{le:decomp} is log-concave.
+\end{lemma}
+\begin{proof}
+Note that by construction $\psi$ takes values in $\mathcal H_B=\{\varphi\in \R^{\Lambda}: \bar \varphi_B=0\}$ (which is isomorphic to $\R^m$ for a suitable $m$), and on this space, the law of $\psi$ can be written as 
+\begin{equation}
+\P(d\psi)=\frac{1}{Z}e^{-\frac{1}{2}(\psi,A\psi)}d\psi,
+\end{equation}
+where $d\psi$ is the Lebesgue measure on $\mathcal H_B$.
+
+If we write $U:\R^m\to \mathcal H_B$ and $U z=\psi$ for the linear isomorphism above, we can write 
+\begin{equation}
+g(v)=\frac{1}{Z}\int_{\R^m}e^{-H(v,z)}dz,
+\end{equation}
+where 
+\begin{equation}
+H(v,z)=\frac{1}{2}(Uz,AUz)+\frac{\mu_\epsilon}{4b^2}\inteps_B\cosh(2b(v+(Uz)(x)))dx.
+\end{equation}
+To apply Lemma \ref{le:pre} to deduce that $g$ is log-concave, we thus need to show that $(v,z)\mapsto H(v,z)$ is convex. Thus pick $u,v\in\R$, $z,w\in \R^m$, and $\lambda\in(0,1)$. We have 
+\begin{align}
+H(\lambda u+(1-\lambda)v,\lambda z+(1-\lambda)w)&=\frac{1}{2}(\lambda Uz+(1-\lambda)Uw,A(\lambda Uz+(1-\lambda)Uw))\\
+&\quad +\frac{\mu_\epsilon}{4b^2}\inteps_B\cosh(2b(\lambda(u+(Uz)(x))+(1-\lambda)(v+(Uw)(x))))dx\\
+&=\frac{\lambda}{2}(Uz,AUz)+\frac{1-\lambda}{2}(Uw,AUw)-\frac{\lambda(1-\lambda)}{2}(U(z-w),AU(z-w))\\
+&\quad +\frac{\mu_\epsilon}{4b^2}\inteps_B\cosh(2b(\lambda(u+(Uz)(x))+(1-\lambda)(v+(Uw)(x))))dx.
+\end{align}
+Since $y\mapsto \cosh (2by)$ is convex  and $A$ is positive semidefinite, we find 
+\begin{equation}
+H(\lambda u+(1-\lambda)v,\lambda z+(1-\lambda)w)\leq \lambda H(u,z)+(1-\lambda)H(v,w),
+\end{equation}
+namely $H$ is convex, so $e^{-H}$ is log-concave and Lemma \ref{le:pre} implies that $g$ is log-concave.
+\end{proof}
+
+\section{Some basic facts about Gaussian fields and Gaussian multiplicative chaos}\label{app:gmc}
+
+The goal of this appendix is to prove the following proposition needed for the proof of Lemma \ref{le:gvar}
+\begin{proposition}\label{pr:gmcmain}
+For each $b>0$ and $\rho\in(0,1)$ there exist $h=h(b,\rho)$, $H=H(b,\rho)$ (only depending on $b$ and $\rho$) such that $0<h<H$, and for every $\mu>0$, $\epsilon_0=\epsilon_0(b,\mu,\rho)$ (only depending on $b,\mu,\rho$ -- the dependence on $\mu$ coming through $\ell$, which $B$ depends on) such that for $D_\pm$ from Lemma \ref{le:decomp}, we have for $0<\epsilon<\epsilon_0(b,\mu,\rho)$ and $L\geq 8\ell$, 
+\begin{equation}
+\P_{\gff_{\Lambda,B}}(D_\pm<h)+\P_{\gff_{\Lambda,B}}(D_\pm>H)\leq \rho.
+\end{equation}
+\end{proposition}
+
+This relies heavily on estimates for Gaussian multiplicative chaos measures. These estimates have been established in the literature only for a particular class of logarithmically correlated fields, so we will need some covariance estimates and comparison arguments to extend them to our setting.
+
+We begin by defining a Gaussian field on the unit (half open) square $[0,1)^2$ by rescaling the field $\psi$ from Lemma \ref{le:decomp} first to a discrete half open unit square and then extending it to the continuum square. We also establish some covariance estimates for this field. 
+\begin{lemma}\label{le:Xfield}
+For $x\in [\frac{j}{n},\frac{j+1}{n})\times [\frac{k}{n},\frac{k+1}{n})$ with $0\leq j,k<n$, set 
+\begin{equation}
+X(x)=\psi\left(r\frac{j}{n},r\frac{k}{n}\right).
+\end{equation}
+Then for $L\geq 8\ell$ and $\epsilon\leq r$
+\begin{equation}
+\E[X(x)X(y)]=\log \frac{1}{|x-y|\vee \frac{1}{n}}+O(1)
+\end{equation}
+where the implied constant is universal.
+\end{lemma}
+
+\commentwb{Should rather give a reference for the first part below. Must exist somewhere.}
+
+\begin{proof}
+We begin by estimating $\langle \Phi(x)\Phi(y)\rangle_{\gff_\Lambda}$ on $B$ (since $\psi(x)=\Phi(x)-\bar \Phi_B$). For this, Lemma \ref{le:zeromode} implies that 
+\begin{equation}
+\langle \Phi(x)\Phi(y)\rangle_{\gff_\Lambda}=\frac{1}{L^2}\sum_{k\in K_N}\frac{\pi\epsilon^2 e^{2\pi i k\cdot \frac{x-y}{L}}}{2(\sin^2 \frac{\pi k_1}{N}+\sin^2 \frac{\pi k_2}{N})},
+\end{equation}
+where $K_N=(\Z\cap [-\frac{N}{2},\frac{N}{2}))^2\setminus\{(0,0)\}$ (where we shifted the summation range of $k$ by periodicity). Note that for $k\in K_N$, 
+\begin{equation}
+\sin^2 \frac{\pi k_1}{N}+\sin^2 \frac{\pi k_2}{N}\geq c\frac{|k|^2}{N^2} \quad \text{and} \quad \left|\sin^2 \frac{\pi k_1}{N}+\sin^2 \frac{\pi k_2}{N}-\pi^2 \frac{|k|^2}{N^2}\right|\leq C\frac{|k|^4}{N^4}
+\end{equation}
+for universal $c,C>0$. Thus (recalling that $N=\frac{L}{\epsilon}$), for $k\in K_N$
+\begin{align}
+\left|\frac{\pi\epsilon^2}{2L^2(\sin^2\frac{\pi k_1}{N}+\sin^2 \frac{\pi k_2}{N})}-\frac{1}{2\pi |k|^2}\right|\leq \frac{C}{N^2}
+\end{align}
+for a universal $C>0$. Since there are roughly $N^2$ terms in the sum over $k$, we see that 
+\begin{equation}
+\langle \Phi(x)\Phi(y)\rangle_{\gff_\Lambda}=\sum_{k\in K_N} \frac{e^{2\pi i k\cdot \frac{x-y}{L}}}{2\pi |k|^2}+O(1)
+\end{equation}
+with an implied constant that is universal.
+
+Next we note that since 
+\begin{equation}
+\sum_{k\in K_N}\frac{1-e^{-\frac{|k|^2}{N^2}}}{|k|^2}=O(1) \qquad \text{and} \qquad \sum_{k\in \Z^2\setminus (K_N\cup \{(0,0)\})}\frac{e^{-\frac{|k|^2}{N^2}}}{|k|^2}=O(1)
+\end{equation}
+(the first estimate following from $0\leq 1-e^{-x}\leq x$ for $x\geq 0$ and the sum having roughly $N^2$ terms and the second one from for example decomposing the sum into discrete annuli with radii $(2^{j-1}N,2^jN)$), we have 
+\begin{align}
+\langle \Phi(x)\Phi(y)\rangle_{\gff_\Lambda}=\sum_{k\in \Z^2\setminus \{(0,0)\}}\frac{e^{2\pi i k\cdot \frac{x-y}{L}}}{2\pi |k|^2}e^{-\frac{|k|^2}{N^2}}+O(1)
+\end{align}
+with a universal implied constant. For the sum here, we note that $\frac{1}{|k|^2}e^{-\frac{|k|^2}{N^2}}=\int_{N^{-2}}^\infty e^{-s|k|^2}ds$, so 
+\begin{equation}
+\langle \Phi(x)\Phi(y)\rangle_{\gff_\Lambda}=\frac{1}{2\pi}\int_{N^{-2}}^\infty \left(\sum_{k\in \Z^2} e^{2\pi i k\cdot \frac{x-y}{L}} e^{-s|k|^2}-1\right)ds+O(1).
+\end{equation}
+We split this integral into two parts: $s\leq 1$ and $s>1$. For $s>1$, we note that 
+\begin{align}
+\int_1^\infty \left|\sum_{k\in \Z^2}e^{2\pi i k\cdot \frac{x-y}{L}}e^{-s|k|^2}-1\right|ds\leq \sum_{k\in \Z^2\setminus \{(0,0)\}} \frac{1}{|k|^2}e^{-|k|^2}<\infty
+\end{align}
+so in fact 
+\begin{align}
+\langle \Phi(x)\Phi(y)\rangle_{\gff_\Lambda}=\frac{1}{2\pi}\int_{N^{-2}}^1 \sum_{k\in \Z^2} e^{2\pi i k\cdot \frac{x-y}{L}} e^{-s|k|^2}ds+O(1)
+\end{align}
+again with a universal constant. 
+
+To estimate this remaining integral, we note that Poisson summation yields
+\begin{equation}
+\sum_{k\in \Z^2} e^{2\pi i k\cdot \frac{x-y}{L}} e^{-s|k|^2}=\frac{\pi}{s}\sum_{m\in \Z^2}e^{-\frac{\pi^2}{s}|\frac{x-y}{L}-m|^2}.
+\end{equation}
+Now note that for $x,y\in B$ and $L\geq 8\ell$, $\frac{|x-y|}{L}\leq \frac{\sqrt{2}\ell}{L}\leq \frac{\sqrt{2}}{8}$. So for $m\neq (0,0)$, $|\frac{x-y}{L}-m|\geq \frac{1}{\sqrt{2}}|m|$ and 
+since 
+\begin{align}
+\int_0^1 \frac{1}{s}\sum_{m\in \Z^2\setminus \{(0,0)\}}e^{-\frac{\pi^2}{2s}|m|^2}ds&=\sum_{m\in \Z^2\setminus \{(0,0)\}}\int_0^{|m|^{-2}}\frac{1}{s}e^{-\frac{\pi^2}{2s}}ds\\
+&=\sum_{m\in \Z^2\setminus \{(0,0)\}}\int_{|m|^{2}}^\infty \frac{1}{s}e^{-\frac{\pi^2}{2}s}ds\\
+&\leq \sum_{m\in \Z^2\setminus \{(0,0)\}}\frac{2}{\pi}e^{-\frac{\pi^2}{2}|m|^2}\\
+&<\infty.
+\end{align}
+So we actually have 
+\begin{align}
+\langle \Phi(x)\Phi(y)\rangle_{\gff_\Lambda}=\frac{1}{2\pi}\int_{N^{-2}}^1\frac{\pi}{s}e^{-\frac{\pi^2}{s}\frac{|x-y|^2}{L^2}}ds+O(1),
+\end{align}
+still with an implied constant that is universal.
+
+Consider now two cases: i) $|x-y|\leq \epsilon$ (so that $\frac{|x-y|^2}{L^2}\leq \frac{1}{N^2}$) and ii) $|x-y|>\epsilon$ (so that $\frac{|x-y|^2}{L^2}>N^{-2}$). In case i), we have $|e^{-\frac{\pi^2}{s}\frac{|x-y|^2}{L^2}}-1|\leq \frac{\pi^2}{s}\frac{|x-y|^2}{L^2}$ so 
+\begin{align}
+\left|\frac{1}{2}\int_{N^{-2}}^1 \frac{1}{s}e^{-\frac{\pi^2}{s}\frac{|x-y|^2}{L^2}}ds-\frac{1}{2}\int_{N^{-2}}^1 \frac{ds}{s}\right|\leq \frac{\pi^2}{2}\frac{|x-y|^2}{L^2}\int_{N^{-2}}^1 \frac{1}{s^2}ds\leq \frac{\pi^2}{2}\frac{|x-y|^2}{L^2}(N^2-1)\leq \frac{\pi^2}{2}.
+\end{align}
+Thus for $|x-y|\leq \epsilon$, we have 
+\begin{equation}
+\langle \Phi(x)\Phi(y)\rangle_{\gff_\Lambda}=\frac{1}{2}\int_{N^{-2}}^1 \frac{ds}{s}+O(1)=\log N+O(1)=\log \frac{L}{\epsilon}+O(1)
+\end{equation}
+with a universal constant.
+
+Consider then case ii). Here we split the integral at $\frac{|x-y|^2}{L^2}$ (note that $\frac{|x-y|^2}{L^2}\leq \frac{1}{32}$ so always $\frac{|x-y|^2}{L^2}<1$):
+\begin{align}
+\frac{1}{2}\int_{N^{-2}}^1 \frac{1}{s}e^{-\frac{\pi^2}{s}\frac{|x-y|^2}{L^2}}ds=\frac{1}{2}\int_{N^{-2}}^{\frac{|x-y|^2}{L^2}} \frac{1}{s}e^{-\frac{\pi^2}{s}\frac{|x-y|^2}{L^2}}ds+\frac{1}{2}\int_{\frac{|x-y|^2}{L^2}}^1 \frac{1}{s}e^{-\frac{\pi^2}{s}\frac{|x-y|^2}{L^2}}ds.
+\end{align}
+For the first integral, we use the change of variables $u=\frac{|x-y|^2}{L^2}\frac{1}{s}$ and 
+\begin{align}
+\frac{1}{2}\int_{N^{-2}}^{\frac{|x-y|^2}{L^2}} \frac{1}{s}e^{-\frac{\pi^2}{s}\frac{|x-y|^2}{L^2}}ds=\frac{1}{2}\int_1^{N^2 \frac{|x-y|^2}{L^2}}\frac{1}{u}e^{-\pi^2 u}du
+\end{align}
+which is uniformly bounded in everything (simply by extending the upper limit of the integral to $\infty$). For the second integral, we have as before 
+\begin{equation}
+\frac{1}{2}\int_{\frac{|x-y|^2}{L^2}}^1 \frac{1}{s}e^{-\frac{\pi^2}{s}\frac{|x-y|^2}{L^2}}ds=\frac{1}{2}\int_{\frac{|x-y|^2}{L^2}}^1 \frac{1}{s}ds+\frac{1}{2}\int_{\frac{|x-y|^2}{L^2}}^1 \frac{1}{s}(e^{-\frac{\pi^2}{s}\frac{|x-y|^2}{L^2}}-1)ds=\log \frac{L}{|x-y|}+O(1).
+\end{equation}
+with a uniform implied constant. We conclude that for $x,y\in B$, $L\geq 8\ell$ and $\epsilon\leq r$, 
+\begin{equation}\label{eq:Phiest}
+\langle \Phi(x)\Phi(y)\rangle_{\gff_{\Lambda}}=\log \frac{L}{|x-y|\vee \epsilon}+O(1),
+\end{equation}
+where the implied constant is universal.
+
+We now move to the field $\psi$. Using \eqref{eq:Phiest} and the fact that $\psi(x)=\Phi(x)-\bar\Phi_B$, we have 
+\begin{align}
+\langle \psi(x)\psi(y)\rangle_{\gff_{\Lambda,B}}&=\log \frac{L}{|x-y|\vee \epsilon}-r^{-2}\inteps_B \log \frac{L}{|x-u|\vee \epsilon}du-r^{-2}\inteps_B \log \frac{L}{|v-y|\vee \epsilon}dv\\
+&\quad+r^{-4}\inteps_B\inteps_B \log \frac{L}{|u-v|\vee \epsilon}dudv+O(1)\\
+&=\log \frac{r}{|x-y|\vee \epsilon}-r^{-2}\inteps_B \log \frac{r}{|x-u|\vee \epsilon}du-r^{-2}\inteps_B \log \frac{r}{|v-y|\vee \epsilon}dv\\
+&\quad+r^{-4}\inteps_B\inteps_B \log \frac{r}{|u-v|\vee \epsilon}dudv+O(1)
+\end{align}
+with a universal implied constant (we could have replaced $L$ by any positive constant as they all cancel, but $r$ will be convenient for us). 
+
+To estimate this, we note first of all that for $x,y\in B$, $|x-y|\leq \sqrt{2}r$ so $\log \frac{r}{|x-y|\vee \epsilon}\geq -\frac{1}{2}\log 2$, and everything is bounded from below by a universal constant. Thus for the integrals over $B$, at the cost of a universal $O(1)$ error, we can replace $\log \rho$ by $\log_+\rho=\max(0,\log \rho)$. Moreover, since $\log_+\frac{r}{|x-y|\vee \epsilon}\leq \log \frac{r}{\epsilon}=\log n$, we have 
+\begin{align}
+r^{-2}\inteps_B \log_+ \frac{r}{|x-u|\vee \epsilon}du =\int_0^{\log n} r^{-2}\inteps_B \1\left\{\log_+\frac{r}{|x-u|\vee \epsilon}>s\right\}duds
+\end{align}
+For $s>0$, $\log_+\frac{r}{|x-u|\vee\epsilon}>s$ is equivalent to $|x-u|\vee \epsilon< re^{-s}$. Moreover, for $s<\log n$, $re^{-s}>\epsilon$, so the condition is equivalent to $|x-u|<re^{-s}$, or 
+\begin{align}
+r^{-2}\inteps_B \log_+ \frac{r}{|x-u|\vee \epsilon}du =\int_0^{\log n} r^{-2}\inteps_B \1\left\{|x-u|<re^{-s}\right\}duds.
+\end{align}
+For a lattice of mesh $\epsilon$, there exists a universal constant $C>0$ such that there are at most $C(1+\frac{R}{\epsilon})^2$ points in a disk of (Euclidean) radius $R$, so for each $x\in B$
+\begin{equation}
+r^{-2}\inteps_B \1\left\{|x-u|<re^{-s}\right\}du\leq C r^{-2}\epsilon^2\left(1+\frac{re^{-s}}{\epsilon}\right)^2=C \frac{1}{n^2}\left(1+ne^{-s}\right)^2\leq 2C(n^{-2}+e^{-2s}).
+\end{equation}
+Thus 
+\begin{align}
+r^{-2}\inteps_B \log_+ \frac{r}{|x-u|\vee \epsilon}du\leq 2C\int_0^{\log n}(n^{-2}+e^{-2s})ds=O(1)
+\end{align}
+with a uniform implied constant. We conclude that for $x,y\in B$, $\epsilon\leq r$ and $L\geq 8\ell$
+\begin{equation}
+\langle \psi(x)\psi(y)\rangle_{\gff_{\Lambda,B}}=\log \frac{r}{|x-y|\vee \epsilon}+O(1),
+\end{equation}
+which means that for $x,y\in \frac{1}{r}B$
+\begin{equation}
+\E[X(x)X(y)]=\log \frac{1}{|x-y|\vee \frac{1}{n}}+O(1)
+\end{equation}
+(with a universal implied constant). As $X$ is constant on squares of side length $\frac{1}{n}$, this generalizes to all $x',y'\in [0,1)^2$. More precisely, if for $x\in [0,1)^2$ we write $\pi_n(x)$ for the lower left corner of the cell containing $x$, then $|\pi_n(x)-\pi_n(y)|\vee n^{-1}\asymp |x-y|\vee n^{-1}$ since $||\pi_n(x)-\pi_n(y)|-|x-y||\leq \frac{2\sqrt{2}}{n}$.
+\end{proof}
+
+To prove Proposition \ref{pr:gmcmain}, we will rely on a certain reference field for which such results are known, and then compare $X$ to this reference field. The reference field we consider is a so-called $\star$-scale invariant field. To be more precise, let $k:\R^2\to [0,\infty)$ be radially symmetric, positive definite, smooth, have support in the closed unit disk, and $k(0)=1$.  We then consider a centered Gaussian field on $(0,\infty)\times \R^2$ with covariance 
+\begin{equation}
+\E[Z_t(x)Z_s(y)]=\int_0^{s\wedge t}k(e^a(x-y))da. 
+\end{equation}
+Note that by smoothness of $k$, $x\mapsto Z_t(x)$ is almost surely continuous. 
+\commentwb{References for existence of $k$ etc. Also covariance estimate surely exists.}
+
+We start our discussion about this field with a covariance calculation.
+\begin{lemma}\label{le:Zcov}
+For $x,y\in[0,1]^2$ and $t>0$, we have 
+\begin{equation}
+\E[Z_t(x)Z_t(y)]=\log \frac{1}{|x-y|\vee e^{-t}}+O(1)
+\end{equation}
+where the implied constant depends only on $k$. Moreover, $\E[Z_t(x)^2]=t$ for all $t>0$ and $x\in\R^2$.
+\end{lemma}
+\begin{proof}
+We consider three cases here: i) $|x-y|\leq e^{-t}$, ii) $1\geq |x-y|\geq e^{-t}$, and iii) $|x-y|\geq 1$. In case i), we have by smoothness of $k$ and the fact that $k(0)=1$
+\begin{equation}
+|\E[Z_t(x)Z_t(y)]-t|\leq \int_0^t |k(e^{a}(x-y))-k(0)|da\leq C_k |x-y|\int_0^t e^a da\leq C_k |x-y|e^t\leq C_k
+\end{equation}
+which establishes the claim for $|x-y|\leq e^{-t}$.
+
+For $1\geq |x-y|\geq e^{-t}$, we split the integral at $a=\log \frac{1}{|x-y|}$:
+\begin{equation}
+\E[Z_t(x)Z_t(y)]=\int_0^{\log \frac{1}{|x-y|}}k(e^a(x-y))da+\int_{\log \frac{1}{|x-y|}}^\infty k(e^{a}(x-y))da.
+\end{equation}
+With the same argument as in case i), we see that the first integral is $\log \frac{1}{|x-y|}+O(1)$. For the second integral, we note that for $a>\log \frac{1}{|x-y|}$, $e^{a}|x-y|\geq 1$ and $k$ has support in the closed unit disk, so the second integral vanishes. 
+
+For $|x-y|\geq 1$, we note that the covariance is zero (by the fact that $k$ has support in the closed unit disk) while the logarithm is bounded.
+
+For the final claim, we note that $\E[Z_t(x)^2]=\int_0^t k(0)da=t$. This concludes the proof.
+\end{proof}
+
+We now summarize the main results from the theory of Gaussian multiplicative chaos that we will need. For this purpose, introduce for $t,b>0$
+\begin{equation}
+M_t^\pm(b)=\begin{cases}
+ \int_{[0,1]^2}e^{\pm2bZ_t(x)-2b^2 t}dx, & b\in(0,1)\\
+ \sqrt{t}\int_{[0,1]^2}e^{\pm 2Z_t(x)-2t}dx, & b=1\\
+ t^{\frac{3b}{2}}e^{2(1-b)^2t}\int_{[0,1]^2}e^{\pm 2b Z_t(x)-2b^2t}dx, & b>1
+ \end{cases}.
+\end{equation}
+
+The main fact we need about these random variables is an analogue of Proposition \ref{pr:gmcmain}.
+\begin{lemma}\label{le:gmc}
+For each $b>0$, as $t\to \infty$,  $M_t^\pm(b)$ converges in law to a random variable which is almost surely positive and almost surely finite.
+\end{lemma}
+\begin{proof}
+These are all results that are basically established in the Gaussian multiplicative chaos literature, and here we simply point to the relevant references and elaborate slightly. More generally, the theory of Gaussian multiplicative chaos is about constructing and studying random measures which are obtained by exponentiating logarithmically correlated random fields, and the theory works in arbitrary dimension and is far more general than what we need. Note that the normalization typically used in the literature is for objects of the form $e^{\pm\gamma Z_t(x)}$ instead of $e^{\pm 2bZ_t(x)}$. In the $\gamma$-normalization, the critical point in two dimensions is $\gamma=2$, which corresponds to $b=1$. We also point out that since $Z_t$ is a centered Gaussian process $M_t^+(b)\stackrel{d}{=}M_t^-(b)$, so one typically considers only the $+$-case.
+
+The case $b\in(0,1)$ is the so-called subcritical regime, and here the existence of a limit goes back to Kahane's seminal work \cite{Kahane}. The basic theory is also reviewed in \cite{RV}. Since the setting in \cite{Kahane} is not exactly the one we use, we give a rough outline of the proof here. One readily checks that for $b\in(0,1)$, $(M_t^{\pm}(b))_t$ is a positive martingale, so it converges almost surely to some (almost surely finite and non-negative) random variable $M_\infty^\pm(b)$. While used for a different regularization scheme, one can readily adapt (and even simplify) the argument of \cite[Section 3]{Ber} to prove that $(M_t^\pm(b))_t$ is uniformly integrable, so we have also convergence in $L^1$, and $\E[M_\infty^\pm (b)]=1$. To see that $M_\infty^\pm(b)>0$ almost surely, we note that $\{M_\infty^\pm(b)>0\}$ is a tail event so by the Kolmogorov 0-1 law, it has probability zero or one (note that $\mathcal F_n=\sigma(Z_{n+1}-Z_n)$ are independent due to the covariance structure of the field). Since $\E[M_\infty^\pm(b)]=1$, we see that this probability must be one. This concludes our discussion of the case $b\in(0,1)$.
+
+The case $b=1$ is exactly \cite[Theorem 4 and Theorem 5]{DRSV1} (with \cite[Theorem 4]{DRSV1} being actually the main result of \cite{DRSV2}). Or to be precise, they actually prove convergence in probability, which is stronger than the convergence in law we need. We emphasize that the results in \cite{DRSV1,DRSV2} are exactly for the $\star$-scale invariant case, which is the reason we use this reference field.
+
+The case $b>1$ is discussed in \cite{MRV} and \cite{BH}. Again in \cite{MRV}, the setting is exactly that of $\star$-scale invariant fields (with weaker assumptions on $k$), so the main results apply directly to us (\cite{BH} uses a different regularization scheme). \cite[Theorem 2.2]{MRV} applied to our setting states that for each $b>1$ there exists a constant $C(b)>0$ such that for any $\lambda>0$ 
+\begin{equation}
+\lim_{t\to\infty}\E[e^{-\lambda M_t^\pm(b)}]=\E[e^{-C(b)\lambda^{1/b}M_\infty^\pm(1)}],
+\end{equation}
+where $M_\infty^\pm(1)$ is the almost surely positive and finite random variable from the case $b=1$. This already implies convergence in law of $M_t^\pm(b)$ to a limiting (almost surely finite) random variable $M_\infty^\pm(b)$ since the Laplace transform of the law of $M_t^\pm(b)$ converges to something that is continuous at $\lambda=0$ (continuity following by dominated convergence). Moreover, we see from this that for $b>1$,
+\begin{equation}
+\P(M_\infty^\pm(b)=0)=\lim_{\lambda\to \infty}\E[e^{-\lambda M_\infty^{\pm}(b)}]=\lim_{\lambda\to \infty}\E[e^{-C(b)\lambda^{1/b}M_\infty^\pm(1)}]=\P(M_\infty^\pm(1)=0)=0
+\end{equation}
+which concludes the proof.
+\end{proof}
+
+Before finally proving Proposition \ref{pr:gmcmain}, we need one comparison inequality to relate $D_\pm$ to $M_t^\pm$. This is known as Kahane's convexity inequality. For a proof of the following lemma, see e.g. \cite[Lemma 27]{ARV} for a one-dimensional statement whose proof generalizes to our setting, or \cite[Theorem 3.17]{BP} for the two-dimensional case. 
+\begin{lemma}\label{le:kah}
+Let $F:[0,\infty)\to \R$ be a convex function such that there exist $C,\beta>0$ such that $|F(x)|\leq C(1+|x|^\beta)$ for all $x\geq 0$. Moreover, let $X$ and $Y$ be continuous centered Gaussian processes on $[0,1]^2$ such that for all $x,y\in [0,1]^2$
+\begin{equation}
+\E[X(x)X(y)]\leq \E[Y(x)Y(y)].
+\end{equation}
+Then 
+\begin{equation}
+\E\left[F\left(\int_{[0,1]^2}e^{X(x)-\frac{1}{2}\E[X(x)^2]}dx\right)\right]\leq \E\left[F\left(\int_{[0,1]^2}e^{Y(x)-\frac{1}{2}\E[Y(x)^2]}dx\right)\right].
+\end{equation}
+\end{lemma}
+
+We now turn to the proof of our main multiplicative chaos result. 
+\begin{proof}[Proof of Proposition \ref{pr:gmcmain}]
+The proof is basically just about transferring the convergence from Lemma \ref{le:gmc} into estimates for $D_\pm$ through Kahane's convexity inequality Lemma \ref{le:kah}, but there is a fair amount of technical work so we split the proof into several steps. We also point out that since $D_+\stackrel{d}{=}D_-$, it is enough for us to focus on $D_+$.
+
+\medskip
+
+\underline{Step 1: notation.} We introduce some simplifying notation. We set for each $t>0$ and $b>0$
+\begin{equation}
+a_b(t)=t^{p_b}e^{(2+2b^2-d_b)t}
+\end{equation}
+and $Q=[0,1)^2$. We thus have 
+\begin{equation}
+M_t^+(b)=a_b(t)\int_{Q}e^{2bZ_t(x)-2b^2 t}dx.
+\end{equation}
+
+We also write for $n\geq 2$
+\begin{equation}
+t_n=\log n
+\end{equation}
+and introduce 
+\begin{equation}
+A_{\epsilon,L}(b)=a_b(t_n)\int_Q e^{2bX(x)-2b^2 \E[X(x)^2]}dx.
+\end{equation}
+
+\underline{Step 2: continuous approximation.} Lemma \ref{le:kah} assumes that the fields in question are continuous. $X$ is only piecewise continuous, so we cannot apply it directly. We thus introduce a continuous approximation to $X$. First we define $\tilde X$ on $\R^2$ by setting it equal to $X$ on $Q$ and outside of $Q$, we define $X(x)$ to be equal to $\psi(r\pi_n(x))$, where $\pi_n(x)$ is the lower left corner of the closest (closed) lattice cell in $Q$  to $x$ (if there is an ambiguity, we resolve it by lexicographical order) -- note that this extends our earlier definition of $\pi_n$. We then let $\eta\in C_c^\infty(\R^2)$ be non-negative, have support in the unit disk, and $\int_{\R^2}\eta(x)dx=1$, and set for $0<\delta\leq n^{-1}$
+\begin{equation}
+X_\delta(x)=\int_{\R^2}\delta^{-2}\eta(\delta^{-1}z)\tilde X(x-z)dz
+\end{equation}
+This is a centered, almost surely smooth Gaussian field. We need covariance bounds for this field as well. The claim is that for $x,y\in Q$
+\begin{equation}\label{eq:Xdel}
+\E[X_\delta(x)X_\delta(y)]=\log \frac{1}{|x-y|\vee n^{-1}}+O(1)
+\end{equation}
+with a universal implied constant (under our standing assumptions $\epsilon\leq r$ and $L\geq 8\ell$).
+
+Now note that if $|z|\leq \delta\leq \frac{1}{n}$, then for $x\in Q$
+\begin{equation}
+|\pi_n(x-z)-x|\leq \frac{2\sqrt{2}}{n}
+\end{equation}
+and thus for $|z|,|w|\leq \delta$ and $x,y\in Q$
+\begin{equation}
+|\pi_n(x-z)-\pi_n(y-w)|\vee n^{-1}\asymp |x-y|\vee n^{-1},
+\end{equation}
+where $a\asymp b$ indicates existence of a universal $C>0$ such that $C^{-1}a\leq b\leq Ca$. We thus have 
+\begin{align}
+\E[X_\delta(x)X_\delta(y)]=\delta^{-4}\int_{\R^2\times \R^2}\eta(\delta^{-1}z)\eta(\delta^{-1}w)\E[\tilde X(x-z)\tilde X(y-w)]dzdw.
+\end{align} 
+From Lemma \ref{le:Xfield}, we thus deduce that 
+\begin{align}
+\E[X_\delta(x)X_\delta(y)]&=\delta^{-4}\int_{\R^2\times \R^2}\eta(\delta^{-1}z)\eta(\delta^{-1}w)\left(\log \frac{1}{|\pi_n(x-z)-\pi_n(y-w)|\vee n^{1}}+O(1)\right)dzdw\\
+&=\delta^{-4}\int_{\R^2\times \R^2}\eta(\delta^{-1}z)\eta(\delta^{-1}w)\left(\log \frac{1}{|x-y|\vee n^{-1}}+O(1)\right)dzdw\\
+&=\log \frac{1}{|x-y|\vee n^{-1}}+O(1)
+\end{align}
+with a universal implied constant.
+
+\medskip
+
+\underline{Step 3: comparison.} From Step 2 and Lemma \ref{le:Zcov}, we see that there exists a $C>0$ (depending only on $k$) such that for all $x,y\in Q$
+\begin{equation}
+\E[X_\delta(x)X_\delta(y)]\leq \E[Z_{t_n}(x)Z_{t_n}(y)]+C\leq \E[X_\delta(x)X_\delta(y)]+2C.
+\end{equation}
+Let $G$ be a standard Gaussian independent of either field and set $W=e^{2b\sqrt{C}G-2b^2 C}$.
+
+Introduce now 
+\begin{equation}
+A_{\epsilon,L,\delta}(b)=a_b(t_n)\int_Q e^{2bX_\delta(x)-2b^2\E[X_\delta(x)^2]}dx.
+\end{equation}
+We are now in a position to apply Kahane's convexity inequality Lemma \ref{le:kah} (with $X=2bX_\delta$ and $Y=2b(Z_{t_n}+\sqrt{C}G)$ as well as $X=2bZ_{t_n}$ and $Y=2b(X_\delta+\sqrt{C}G)$ -- we have just argued that these satisfy the assumptions) to the convex function $F(u)=e^{-\lambda a_b(t_n)u}$ for any $\lambda>0$. We find that for each $\lambda>0$
+\begin{equation}
+\E[e^{-\lambda A_{\epsilon,L,\delta}(b)}]\leq \E[e^{-\lambda W M_{t_n}^+(b)}] \qquad \text{and} \qquad \E[e^{-\lambda M_{t_n}^+(b)}]\leq \E[e^{-\lambda W A_{\epsilon,L,\delta}(b)}].
+\end{equation}
+
+Note that by construction, $\lim_{\delta\to 0}A_{\epsilon,L,\delta}=A_{\epsilon,L}$ almost surely. Thus by dominated convergence, we deduce that 
+\begin{equation}\label{eq:Acomp}
+\E[e^{-\lambda A_{\epsilon,L}(b)}]\leq \E[e^{-\lambda W M_{t_n}^+(b)}] \qquad \text{and} \qquad \E[e^{-\lambda M_{t_n}^+(b)}]\leq \E[e^{-\lambda W A_{\epsilon,L}(b)}].
+\end{equation}
+
+\medskip
+
+\underline{Step 4: tail estimates.} For $u>0$, we have by Markov's inequality and Step 3
+\begin{equation}\label{eq:Aub}
+\P(A_{\epsilon,L}(b)<u)=\P\left(e^{-\frac{A_{\epsilon,L}(b)}{u}}>e^{-1}\right)\leq e\E[e^{-\frac{1}{u}A_{\epsilon,L}(b)}]\leq e\E[e^{-\frac{1}{u}W M_{t_n}^+(b)}].
+\end{equation}
+Since $W$ is independent of $Z_t$, Lemma \ref{le:gmc} ensures that $\lim_{n\to\infty}\E[e^{-\frac{1}{u}W M_{t_n}^+(b)}]=\E[e^{-\frac{1}{u}W M_{\infty}^+(b)}]$ ($M_\infty^+(b)$ being the limiting random variable). Moreover, since $WM_\infty^+(b)>0$ almost surely, we see that $\lim_{u\to 0^+}\E[e^{-\frac{1}{u}W M_{\infty}^+(b)}]=0$. Let $\rho\in(0,1)$ then be the one in the statement of this proposition and choose $u=u(b,k,\rho)$ so small that $\E[e^{-\frac{1}{u}WM_\infty^+(b)}]< \frac{\rho}{4e}$. Since $\lim_{n\to\infty}\E[e^{-\frac{1}{u}W M_{t_n}^+(b)}]=\E[e^{-\frac{1}{u}W M_{\infty}^+(b)}]$, we can choose $N_1=N_1(b,k,\rho)$ such that for $n\geq N_1$
+\begin{equation}
+\E[e^{-\frac{1}{u}W M_{t_n}^+(b)}]< \frac{\rho}{2e}
+\end{equation}
+so we see from \eqref{eq:Aub} that for $n\geq N_1(b,k,\rho)$ (i.e. $\epsilon$ small enough, with small enough depending only on $b,k,\mu,\rho$)
+\begin{equation}
+\P(A_{\epsilon,L}(b)<u)<\frac{\rho}{2}.
+\end{equation}
+
+For an upper tail estimate, let us begin by noting that for each $v>0$, 
+\begin{equation}
+1-e^{-\frac{1}{v}WA_{\epsilon,L}}\geq (1-e^{-1})\1\{W\geq 1\}\1\{A_{\epsilon,L}>v\}.
+\end{equation}
+Taking expectations and defining $p=p(b,k)=\P(W\geq 1)>0$ and $c=c(b,k)=p(1-e^{-1})>0$, we see by independence that for $v>0$, Step 3 implies
+\begin{equation}
+\P(A_{\epsilon,L}>v)\leq \frac{1}{c}\E[1-e^{-\frac{1}{v}WA_{\epsilon,L}}]\leq \frac{1}{c}(1-\E[e^{-\frac{1}{v}M_{t_n}^+(b)}]).
+\end{equation}
+We now argue as for the lower tail: by Lemma \ref{le:gmc}, $\lim_{n\to\infty}(1-\E[e^{-\frac{1}{v}M_{t_n}^+(b)}])=1-\E[e^{-\frac{1}{v}M_\infty^+(b)}]$ and $\lim_{v\to\infty}(1-\E[e^{-\frac{1}{v}M_\infty^+(b)}])=0$ so pick first $v=v(b,k,\rho)>u$ such that $1-\E[e^{-\frac{1}{v}M_\infty^+(b)}]\leq \frac{c\rho}{4}$, then $N_2=N_2(b,k,\rho)$ such that for $n\geq N_2$,  $(1-\E[e^{-\frac{1}{v}M_{t_n}^+(b)}])\leq \frac{c\rho}{2}$, so we see that for this choice of $v$ and $n\geq N_2$, 
+\begin{equation}
+\P(A_{\epsilon,L}>v)\leq \frac{\rho}{2}.
+\end{equation}
+Thus we have proven our result for $A_{\epsilon,L}$ and it remains to transfer this to $D_+$.
+
+\medskip
+
+\underline{Step 5: concluding the proof.} Recalling the definition of $D_+$ from Lemma \ref{le:decomp} and $X$ from Lemma \ref{le:Xfield}, we see that we can write 
+\begin{equation}
+D_+=\left(\frac{r}{\ell}\right)^{d_b}\left(\frac{\log \frac{1}{\epsilon}}{t_n}\right)^{p_b}a_b(t_n)\int_Q e^{2bX(x)-2b^2 \E[X(x)^2]+2b^2(\E[X(x)^2]-t_n)}dx.
+\end{equation}
+We want to compare this to $A_{\epsilon,L}$. First of all, for $\epsilon<\frac{\ell}{2}$, we have $\frac{1}{2}\leq \frac{r}{\ell}\leq 1$. Moreover, for fixed $b,\mu$, we have (since $t_n=\log n=\log \frac{r}{\epsilon}$)
+\begin{equation}
+\lim_{\epsilon\to 0}\frac{\log \frac{1}{\epsilon}}{t_n}=1.
+\end{equation}
+Thus there exists a $\tilde\epsilon_0(b,\mu)$ such that for $0<\epsilon<\tilde\epsilon_0(b,\mu)$, $\frac{1}{2}\leq \frac{\log \frac{1}{\epsilon}}{t_n}\leq 2$. Moreover, from Lemma \ref{le:Xfield}, there exists a universal constant $C_0>0$ such that for $x\in Q$, $|\E[X(x)^2]-t_n|\leq C_0$. We conclude that there exist deterministic constants $c_b,C_b>0$ such that for $0<\epsilon<\tilde\epsilon_0(b,\mu)$
+\begin{equation}
+c_b A_{\epsilon,L}(b)\leq D_+\leq C_b A_{\epsilon,L}(b).
+\end{equation}
+Now applying Step 4 yields the claim with $h=c_bu$ and $H=C_bv$ and for a suitably chosen $\epsilon_0$ (depending on $\tilde \epsilon_0,N_1,N_2$). Note that our proposition had no claim for dependence on $k$, the proposition does not involve $k$ in any way. We can simply pick one and stick to that throughout everything.
+\end{proof}
+
+
+
+\iffalse
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.5} 
+    \caption{Glossary of notation}
+    \label{tab:gloss}
+    \begin{tabular}{|c|c|}
+        \hline
+        $\epsilon\in(0,1)$ & Lattice mesh \\ \hline
+        $L\in(1,\infty)$ & Torus width \\ \hline
+        $\Lambda=\Lambda_{\epsilon,L}=(\epsilon \Z/L\Z)^2$ & Discrete torus \\ \hline
+        $b>0$ & Dimensionless coupling   \\ \hline
+        $\mu>0$ & Interaction strength \\ \hline
+        $\mu_\epsilon(b)=\begin{cases}
+        \mu \epsilon^{2b^2}, & b\in (0,1)\\
+        \mu\sqrt{\log \epsilon^{-1}}\epsilon^2, & b=1\\
+        \mu(\log \epsilon^{-1})^{3b/2}\epsilon^{4b-2}, & b>1
+        \end{cases}$ & Renormalized interaction strength \\ \hline
+        $d_b=\begin{cases}
+         2+2b^2, & b<1\\
+         4 & b=1\\
+         4b, & b>1
+         \end{cases}$ & Scaling dimension \\\hline
+         $\ell=(8b^2/\mu)^{1/d_b}$ & Physical length scale \\\hline
+         $\inteps_\Lambda f(x)dx =\epsilon^2 \sum_{x\in \Lambda}f(x)$ & Discrete integral \\ \hline
+         $\ipeps{f,g}=\inteps_\Lambda f(x)g(x)dx$ & Discrete $L^2$-inner product \\ \hline
+         $(\Delta_\epsilon f)(x)=\epsilon^{-2}\sum_{y: y\sim x}(f(y)-f(x))$ & Lattice Laplacian  \\\hline
+         $A=-\frac{1}{2\pi}\Delta_\epsilon$ & Rescaled positive definite Laplacian\\\hline
+         $C_t=(A+\frac{1}{t})^{-1}$ & Covariance of discrete free field with mass $t^{-1/2}$ \\\hline        
+     \end{tabular}
+\end{table}
+
+\fi
+
+
+\begin{thebibliography}{99}
+\bibitem{ABBD} O. Abdelghani, R. Bauerschmidt, T. Bodineau and B. Dagallier. Log-Sobolev inequality for the
+sinh-Gordon model, arXiv:2609.28091v2.
+\bibitem{ARV} R. Allez, R. Rhodes, and V. Vargas. Lognormal $\star$-scale invariant measures. Probab. Theory Related Fields 155 (2013), no. 3-4, 751–788.
+\bibitem{Bau} R. Bauerschmidt. Ferromagnetic spin systems. \url{https://cims.nyu.edu/~bauerschmidt/teaching/math253x/spin.pdf} 
+\bibitem{BB} R. Bauerschmidt and T. Bodineau. Log-Sobolev inequality for the continuum sine-Gordon
+model. Comm. Pure Appl. Math., 74(10):2064–2113, 2021.
+\bibitem{Ber} N. Berestycki. An elementary approach to Gaussian multiplicative chaos. Electron. Commun. Probab., 22(27):12pp, 2017.
+\bibitem{BP} N. Berestycki and E. Powell. Gaussian free field and Liouville quantum gravity. Cambridge Stud. Adv. Math., 220
+Cambridge University Press, Cambridge, 2026, xix+416 pp.
+\bibitem{BH} F. Bertacco and M. Hairer. How does the supercritical GMC converge? Ann. Appl. Probab. 36 (2026), no. 6, 5230–5317.
+\bibitem{DRSV1} B. Duplantier, R. Rhodes, S. Sheﬃeld, and V. Vargas: Renormalization of critical Gaussian
+multiplicative chaos and KPZ relation. Comm. Math. Phys. 330 (2014), no. 1, 283–330.
+\bibitem{DRSV2} B. Duplantier, R. Rhodes, S. Sheﬃeld, and V. Vargas: Critical Gaussian multiplicative chaos:
+convergence of the derivative martingale. Ann. Probab. 42 (2014), no. 5, 1769–1808.
+\bibitem{Gin} J. Ginibre. General formulation of Griffiths’ inequalities. Comm. Math. Phys. 16 (1970), 310–328.
+\bibitem{Kahane} J.-P. Kahane. Sur le chaos multiplicatif. Ann. Sci. Math. Québec 9 (1985), no. 2, 105–150.
+\bibitem{MRV} T. Madaule, R. Rhodes, and V. Vargas. Glassy phase and freezing of log-correlated Gaussian potentials. Ann. Appl. Probab. 26 (2016), no. 2, 643–690.
+\bibitem{Pre}  A. Prékopa. On logarithmic concave measures and functions. Acta Sci. Math. (Szeged) 34 (1973), 335–343.
+\bibitem{RV} R. Rhodes and V. Vargas. Gaussian multiplicative chaos and applications: a review.
+Probab. Surv., 11:315–392, 2014.
+\end{thebibliography}
+
+\end{document}
