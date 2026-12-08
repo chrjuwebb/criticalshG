@@ -1,0 +1,1562 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\fA}{\mathfrak A}
+\newcommand{\ft}{\mathfrak t}
+\newcommand{\kst}{\kappa_*}
+\newcommand{\vth}{\vartheta}
+\newcommand{\st}{\star}
+\newcommand{\SG}{\textup{[S]}}
+\newcommand{\EX}{\textup{[E]}}
+\newcommand{\wick}[1]{{:}\,#1\,{:}}
+\emergencystretch=3em
+\title{Integrability of the sinh--Gordon model: what can be proved\\[3pt]
+\large The lattice model, the quantum spin-3 current, and a non-perturbative\\
+conservation law for small $b$}
+\author{Working notes}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The question is whether the lattice sinh--Gordon model of \cite{ABBD}, or its scaling limit, can
+be proved to be integrable. \emph{Integrability in the sense of factorised scattering is not
+proved in these notes}, and the lattice model itself is \emph{not} integrable. What is obtained
+is the following.
+(1)~\emph{Lattice.} For the nearest-neighbour lattice model with mesh $\eps$ the tree-level
+amplitude for the production process $2\to4$ does not vanish; at fixed rapidities it is
+$-1.69\,(4b^2)^2M(\eps m)^2$ to leading order, whereas the continuum tree amplitudes for
+$2\to4$, $2\to6$, $3\to5$ vanish. Integrability can therefore only be a property of the
+scaling limit.
+(2)~\emph{Algebra.} The quantum conserved densities of spin $3$ and $5$ are computed in the
+normalisation of \cite{ABBD}: $T_4=(\partial\varphi)^4+\kst(\partial^2\varphi)^2$ with
+$\kst=b^2+3+b^{-2}$, and an explicit $T_6$. The classical density ($\kappa=b^{-2}$) is
+anomalous, with anomaly proportional to $\kappa-\kst$.
+(3)~\emph{An exact identity.} For the continuum measure $\nu\propto e^{-V}\dd P$ on the unit
+disc ($P$ the Dirichlet free field, $V=2\lambda\int\wick{\cosh2b\varphi}$), all $0<b<1$ and
+every radial mollifier at scale $\rho$, we prove
+$\dbar\la T_4^\rho(x)F\ra_\nu=\pi\la\fA_\rho(x)F\ra_\nu$ with an explicit local functional
+$\fA_\rho$, and we compute the limit $\rho\to0$ to first order in $\lambda$ for all $b<1$.
+(4)~\emph{Non-perturbative conservation laws.} For $b^2<\frac14$ we prove
+$\dbar T_2=\partial\Theta_0$ with $\Theta_0=\pi\lambda(1+b^2)(\wick{e^{2b\varphi}}+\wick{e^{-2b\varphi}})$
+for $\nu$. For $b^2<\frac1{12}$ we prove that
+$\dbar\la T^\rho_4F\ra_\nu\to\partial\la\Theta_2F\ra_\nu$ in the sense of distributions when
+$\kappa=\kst$, with an explicit local field $\Theta_2$, and that for $\kappa\ne\kst$ the limit
+contains the anomaly $4\pi b^2\lambda(\kappa-\kst)\sum_\sigma\wick{\partial\varphi\,\partial^2\varphi\,e^{2b\sigma\varphi}}$.
+The proof uses a Schwinger--Dyson hierarchy for correlation functions of vertex operators,
+their $C^{1,1-8b^2}$ regularity, and a scaling and rotation argument.
+(5)~\emph{Scattering.} The one-loop two-particle $S$-matrix equals the expansion of
+$(\sinh\theta-i\sin\pi p)/(\sinh\theta+i\sin\pi p)$, $p=b^2/(1+b^2)$, to order $b^4$.
+(6)~The last section lists what is missing between (4) and integrability: the existence of
+$T_4$ itself as a field, all odd spins, larger $b$, infinite volume, and the passage from
+conserved currents to the absence of particle production.
+\end{abstract}
+
+\section{Introduction and summary}\label{sec:intro}
+
+\subsection{The models}
+We use the normalisation of \cite{ABBD} and of the notes \SG, \EX: on the lattice
+$\Lambda=\eps\Z^2\cap U$ the measure is proportional to
+\begin{equation}\label{lattice}
+\exp\Big(-\tfrac12(\varphi,A\varphi)-\frac{\mu_\eps}{4b^2}\sum_{x\in\Lambda}\eps^2\cosh(2b\varphi_x)\Big)\prod_x\dd\varphi_x,
+\qquad A=-\frac1{2\pi}\Delta_\eps,\quad\mu_\eps=\mu\,\eps^{2b^2},
+\end{equation}
+so that the free covariance is $-\log|x-y|$ at short distances. We write $g=b^2$. For $0<b<1$
+the scaling limit is (see \cite{ABBD} and \EX) the measure $e^{-V}\dd P/Z$ with $P$ the
+Gaussian free field with covariance $2\pi(-\Delta)^{-1}$ and
+\begin{equation}\label{Vcont}
+V=\lambda\int_U\big(\wick{e^{2b\varphi}}+\wick{e^{-2b\varphi}}\big)\dd y,\qquad
+\lambda=\frac{\mu_c}{8b^2},\quad\mu_c=\mu\,e^{2b^2c_{\mathrm{lat}}},
+\end{equation}
+where the normal ordering is with respect to $-\log|x-y|$, i.e.\
+$\wick{e^{2b\sigma\varphi}}=\lim_{\epsilon\to0}\epsilon^{2b^2}e^{2b\sigma\varphi_\epsilon}$,
+a Gaussian multiplicative chaos, and $c_{\mathrm{lat}}=\gamma_{\mathrm E}+\frac32\log2$. For
+the rigorous statements below we take $U=\D$, the unit disc, with Dirichlet boundary
+conditions; this choice is a matter of convenience, since the statements are local (see
+Remark~\ref{rem:domains}).
+
+\subsection{What integrability should mean}
+Three statements of increasing strength are usually meant.
+\begin{itemize}
+\item[(I1)] \emph{Local conservation laws.} There are local fields $T_{s+1},\Theta_{s-1}$ for
+every odd $s$ with $\dbar T_{s+1}=\partial\Theta_{s-1}$ inside correlation functions (Ward
+identities of the measure). The case $s=1$ is the conservation of energy and momentum.
+\item[(I2)] \emph{Factorised scattering.} In infinite volume the theory has a particle
+interpretation, there is no particle production, the sets of incoming and outgoing momenta
+coincide, and the $n$-particle $S$-matrix is a product of two-particle $S$-matrices.
+\item[(I3)] \emph{Exact solution.} The two-particle $S$-matrix is
+$S(\theta)=\frac{\sinh\theta-i\sin\pi p}{\sinh\theta+i\sin\pi p}$, $p=\frac{b^2}{1+b^2}$
+\cite{AFZ}, and the Euclidean correlation functions are those of the form factor bootstrap,
+which has been constructed rigorously by Kozlowski \cite{Koz} and Kozlowski--Simon \cite{KS}.
+\end{itemize}
+In the physics literature (I1) is derived from the free-field (vertex algebra) computation of
+Section~\ref{sec:alg} together with a counting argument \cite{Zam}, perturbatively in
+\cite{KN,Fl,LS}, and (I2) follows from (I1) by the arguments of
+\cite{ShW,Parke,Iag}. None of these steps is available as a theorem for the measure
+$e^{-V}\dd P/Z$.
+
+A lattice model in two Euclidean dimensions is called integrable if its transfer matrix
+belongs to a commuting family. The model \eqref{lattice} is not of this kind; integrable
+lattice regularisations of the sinh--Gordon model exist \cite{BT,DKM}, but they are different
+models (quantisations of the Hirota--Faddeev--Volkov discretisation \cite{Hir,FV}), and their
+continuum limit is not known rigorously either.
+
+\subsection{Results}
+\begin{enumerate}
+\item \emph{The lattice model is not integrable} (Section~\ref{sec:lattice}, a computation).
+In the loop expansion around the minimum the continuum model has vertices
+$\lambda_{2n}=M(4g)^{n-1}$ and propagator $2\pi/(k^2+m^2)$, $m^2=2\pi M$. With these couplings
+the tree amplitudes with six and eight legs vanish on shell, and they do not vanish if
+$\lambda_6$ or $\lambda_8$ is changed. With the lattice propagator and the lattice mass shell
+the amplitude for $2\to4$ is $-1.69\,M(4g)^2(\eps m)^2(1+O(\eps^2))$ at the rapidities of
+Table~\ref{tab:lattice}.
+\item \emph{Quantum currents} (Section~\ref{sec:alg}, computer algebra for the free-field
+operator products). With $e_\sigma=\wick{e^{2b\sigma\varphi}}$,
+\begin{align*}
+T_2&=(\partial\varphi)^2,&\Theta_0&=\pi\lambda(1+b^2)\sum_\sigma e_\sigma,\\
+T_4&=(\partial\varphi)^4+\kst(\partial^2\varphi)^2,&
+\Theta_2&=\pi\lambda\sum_\sigma\Big\{c_3\wick{(\partial\varphi)^2e_\sigma}
++\tfrac{\sigma b}3(1+b^2)(1+2b^2)\wick{\partial^2\varphi\,e_\sigma}\Big\},
+\end{align*}
+with $\kst=b^2+3+b^{-2}$ and $c_3=\frac23(1+b^2)(3+b^2)(1+2b^2)$, and
+$T_6=(\partial\varphi)^6+5(b^2+4+b^{-2})(\partial\varphi)^2(\partial^2\varphi)^2+c_6(\partial^3\varphi)^2$
+with $c_6=\frac{b^4}2+\frac{10b^2}3+\frac{155}{24}+\frac{10}{3b^2}+\frac1{2b^4}$. There are no
+currents of even spin.
+\item \emph{Exact regularised identity} (Theorem~\ref{thm:C}, all $0<b<1$).
+\item \emph{First order in $\lambda$ and the anomaly} (Theorem~\ref{thm:D}, all $0<b<1$).
+\item \emph{Non-perturbative conservation of energy and momentum} for $b^2<\frac14$
+(Theorem~\ref{thm:E}) and \emph{of the spin-3 current} for $b^2<\frac1{12}$
+(Theorem~\ref{thm:F}), for the measure $\nu$ on the disc.
+\item \emph{One-loop $S$-matrix} (Section~\ref{sec:pert}, a computation).
+\end{enumerate}
+We are not aware of a rigorous non-perturbative derivation of a higher-spin conservation law
+for an interacting massive model in the literature. The closest results we know are the
+conformal Ward identities for the Liouville theory \cite{KRV} and the spin-three Ward
+identities for the $\mathfrak{sl}_3$ Toda conformal field theory \cite{CH}; there the currents
+are holomorphic, whereas here $\dbar T_4=\partial\Theta_2\ne0$. The method below is modelled on
+\cite{KRV}: Gaussian integration by parts and an analysis of the singularities at coinciding
+points.
+
+\subsection{What is not proved}
+\begin{itemize}
+\item Statements (I2) and (I3). Section~\ref{sec:missing} lists the missing steps.
+\item (I1) beyond spin $3$, beyond $b^2<\frac1{12}$, and in infinite volume.
+\item The existence of the limit $\lim_{\rho\to0}\la T_4^\rho(x)F\ra_\nu$ itself.
+Theorem~\ref{thm:F} is a statement about the regularised current: its $\dbar$-derivative
+converges to $\partial\la\Theta_2F\ra_\nu$. The limit of $\la T^\rho_4(x)F\ra_\nu$ is expected
+to exist by the same method (Remark~\ref{rem:T4}), but this is not written out.
+\item The proofs of Theorems~\ref{thm:E} and~\ref{thm:F} are new and have not been checked
+independently. The algebraic identities on which they rest are verified by computer
+(Appendix~\ref{app:scripts}), and the statement of Theorem~\ref{thm:F} is confirmed
+numerically at the level of two vertices (Remark~\ref{rem:num}).
+\end{itemize}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{p{0.56\textwidth}p{0.36\textwidth}}\toprule
+Statement&Status\\\midrule
+Lattice $2\to4$ tree amplitude $\ne0$ at order $\eps^2$&computation (numerical)\\
+Vanishing of continuum tree amplitudes, 6 and 8 legs&numerical check of a known fact\\
+$T_2,T_4,T_6$; $\kst$; no even spins (free-field algebra)&computer algebra\\
+Theorem~\ref{thm:C} (exact identity), $0<b<1$&proved\\
+Lemmas~\ref{lem:moll}, \ref{lem:jet}&proved; checked by computer\\
+Theorem~\ref{thm:D} (first order; anomaly), $0<b<1$&proved\\
+Theorem~\ref{thm:E} (spin 1), $b^2<\frac14$&proved\\
+Theorem~\ref{thm:F} (spin 3; anomaly), $b^2<\frac1{12}$&proved; not independently checked\\
+Theorem~\ref{thm:F} to first order in $\lambda$ (two vertices)&also checked numerically\\
+Existence of $\lim_\rho\la T_4^\rho(x)F\ra_\nu$&expected; not written\\
+One-loop $S$-matrix&computation\\
+(I1) for all spins, all $b<1$, infinite volume&open\\
+(I2), (I3)&open\\\bottomrule
+\end{tabular}
+\caption{Status of the statements in these notes.}\label{tab:status}
+\end{table}
+
+\subsection{Conventions}
+We identify $\R^2$ with $\C$, $x=x_1+ix_2$, and write $\partial=\frac12(\partial_1-i\partial_2)$,
+$\dbar=\frac12(\partial_1+i\partial_2)$, so that $\Delta=4\partial\dbar$ and
+$\dbar(1/x)=\pi\delta$. Lebesgue measure is $\dd x$. A function $k$ on $\C$ has \emph{spin} $s$
+if $k(e^{i\phi}v)=e^{is\phi}k(v)$. The letter $\sigma$ (and $\tau$) denotes a sign $\pm1$, $C$
+denotes a constant whose value may change from line to line, and
+$B(y,r)=\{|x-y|<r\}$.
+
+\section{The lattice model is not integrable}\label{sec:lattice}
+
+This section is a computation in the loop expansion, not a theorem.
+
+\subsection{Tree amplitudes}
+Normal ordering the interaction in \eqref{lattice} with respect to a free field of mass $m$
+and choosing $m$ by the gap equation (see the notes on analyticity in $b$), the action becomes
+\[
+\tfrac12\big(\varphi,(A+M)\varphi\big)+\sum_{n\ge2}\frac{\lambda_{2n}}{(2n)!}\int\wick{\varphi^{2n}},
+\qquad\lambda_{2n}=M(4g)^{n-1},\quad m^2=2\pi M,
+\]
+because $\frac M{4g}\cosh(2b\varphi)=\frac M{4g}+\frac M2\varphi^2+\sum_{n\ge2}M(4g)^{n-1}\varphi^{2n}/(2n)!$.
+In the continuum $M=M_g=\mu^{1/(1+g)}(16/\pi)^{g/(1+g)}$; on the lattice $M$ differs from this
+by $O(\eps^2m^2)$. The Feynman rules are: a factor $-\lambda_{2k}$ for a vertex with $2k$ legs,
+and for a line with momentum $K$
+\begin{align*}
+\widehat G(K)&=\frac{2\pi}{K^2+m^2}=\frac1M\,\frac{m^2}{K^2+m^2}&&\text{in the continuum},\\
+\widehat G_\eps(K)&=\frac1M\,\frac{m^2}{\widehat K^2+m^2},\qquad
+\widehat K^2=\frac4{\eps^2}\sum_{j=1,2}\sin^2\frac{\eps K_j}2&&\text{on the lattice}.
+\end{align*} The connected amputated tree amplitude with six legs is
+\begin{equation}\label{A6}
+A_6=-\lambda_6+\lambda_4^2\sum_I\widehat G(K_I)=M(4g)^2\Big[-1+\sum_I\frac{m^2}{K_I^2+m^2}\Big],
+\end{equation}
+where $I$ runs over the ten ways of splitting the six legs into two groups of three and $K_I$
+is the total momentum of one group. Tree amplitudes are the scattering amplitudes of the
+classical field equation, here $\Delta_\eps\varphi=\frac{m^2}{2b}\sinh(2b\varphi)$ with the
+five-point Laplacian, one direction being time. This is not Hirota's integrable discretisation
+\cite{Hir}.
+
+\subsection{Continuum}
+On the continuum mass shell, $K=(p,iE)$ with $E^2=p^2+m^2$, the bracket in \eqref{A6} vanishes
+for all momenta compatible with energy and momentum conservation. This is the classical
+statement that the sinh--Gordon equation has no particle production; conversely, the
+vanishing of tree-level production essentially characterises the sinh--Gordon and
+Bullough--Dodd potentials \cite{GMSVZ}. We checked it numerically (script
+\texttt{check\_tree.py}, 30 digits) with a recursive evaluation of all tree graphs:
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+process&legs&amplitude, units $M(4g)^{n-1}$&same with $\lambda_{2n}\to1.1\lambda_{2n}$\\\midrule
+$2\to4$&6&$2\cdot10^{-31}$&$-0.1$\\
+$3\to3$, generic momenta&6&$3\cdot10^{-30}$&\\
+$2\to6$&8&$-3\cdot10^{-31}$&$-0.1$\\
+$3\to5$&8&$4\cdot10^{-31}$&\\\bottomrule
+\end{tabular}
+\end{center}
+The last column shows that the cancellation is a property of the couplings of the hyperbolic
+cosine: changing the top coupling by ten per cent gives a non-zero amplitude.
+
+\subsection{Lattice}
+On the lattice the particle with spatial momentum $p$ has energy $E_\eps(p)$ given by the pole
+of $\widehat G_\eps$ at $K=(p,iE)$,
+\[
+\sinh^2\frac{\eps E_\eps(p)}2=\sin^2\frac{\eps p}2+\Big(\frac{\eps m}2\Big)^2 ,
+\]
+which is the dispersion relation of the transfer matrix of the free lattice field. We evaluate
+\eqref{A6} with $\widehat G_\eps$ for a process $2\to4$: incoming rapidities $(2.0,-1.8)$, two
+outgoing particles with rapidities $(0.35,-0.2)$, where the momentum is $m\sinh\theta$, and
+the remaining two outgoing momenta determined by the conservation of the lattice energy and of
+the momentum.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lll}\toprule
+$\eps m$&$A_6/(M(4g)^2)$&$A_6/(M(4g)^2(\eps m)^2)$\\\midrule
+$0.4$&$-0.19265$&$-1.204$\\
+$0.2$&$-0.06224$&$-1.556$\\
+$0.1$&$-0.016601$&$-1.660$\\
+$0.05$&$-0.0042183$&$-1.687$\\
+$0.025$&$-0.0010589$&$-1.694$\\\bottomrule
+\end{tabular}
+\caption{Tree amplitude for $2\to4$ on the lattice (script \texttt{check\_tree.py}).}\label{tab:lattice}
+\end{table}
+
+\noindent The amplitude is non-zero and of order $(\eps m)^2$:
+$A_6=-1.69\,M(4g)^2(\eps m)^2\,(1+O(\eps^2m^2))$ at these rapidities. A family of local
+conserved charges with one-particle eigenvalues $q_s(p)$ for infinitely many independent
+functions $q_s$ would force this amplitude to vanish at generic momenta. So, at the level of
+the loop expansion, the lattice model \eqref{lattice} has particle production of relative size
+$(\eps m)^2$ and is not integrable; integrability can only emerge in the scaling limit
+$\eps m\to0$. This is consistent with the fact that the conservation laws below rest on the
+complex structure of the continuum free field (holomorphy of $\partial\varphi$ away from
+insertions), which the lattice Laplacian does not have.
+
+\section{Quantum conserved densities: the free-field algebra}\label{sec:alg}
+
+This section records the result of the standard operator-product computation in the
+normalisation \eqref{Vcont}. It is formal (first order in $\lambda$), and it is made rigorous
+in Sections~\ref{sec:first} and~\ref{sec:np}. The computations are done by computer algebra
+(script \texttt{ope\_currents.py}).
+
+\subsection{Rules}
+Let $\varphi$ be the massless free field with $\la\varphi(z)\varphi(w)\ra=-\log|z-w|$ and
+$e_\sigma=\wick{e^{2b\sigma\varphi}}$. For a polynomial $T$ in
+$\partial\varphi,\partial^2\varphi,\dots$ the product $T(z)e_\sigma(w)$ is computed with Wick's
+theorem and the contractions
+\[
+\partial^n\varphi(z)\ \cdot\ 2b\sigma\varphi(w)\ \longmapsto\ \frac{b\sigma(-1)^n(n-1)!}{(z-w)^n},
+\]
+followed by the Taylor expansion of $\partial^n\varphi(z)$ around $w$. This gives
+\[
+T(z)e_\sigma(w)=\sum_{k\ge1}\frac{A^\sigma_k[T](w)}{(z-w)^k}+\text{regular},
+\]
+with local fields $A^\sigma_k[T]=\wick{(\text{polynomial in }\partial^j\varphi)\,e_\sigma}$.
+Since $\dbar_z(z-w)^{-k}=\pi\frac{(-1)^{k-1}}{(k-1)!}\partial_z^{k-1}\delta(z-w)$, inserting
+$e^{-V}$ and expanding to first order in $\lambda$ gives the rule
+\begin{equation}\label{firstorder}
+\dbar T=-\pi\lambda\sum_{\sigma=\pm}\sum_{k\ge1}\frac{(-1)^{k-1}}{(k-1)!}\,\partial^{k-1}A^\sigma_k[T].
+\end{equation}
+The density $T$ is conserved to this order if the right-hand side is a total derivative
+$\partial\Theta$. Derivatives of composite fields are computed with
+$\partial\wick{Qe_\sigma}=\wick{(\partial Q+2b\sigma\,\partial\varphi\,Q)e_\sigma}$.
+
+\subsection{Results}
+\begin{proposition}[computer algebra]\label{prop:alg}
+\textup{(a)} For $T_2=(\partial\varphi)^2$: $A_2=b^2e_\sigma$, $A_1=-\partial e_\sigma$, and
+$\dbar T_2=\partial\Theta_0$ with $\Theta_0=\pi\lambda(1+b^2)(e_++e_-)$.
+
+\textup{(b)} For $T_4=(\partial\varphi)^4+\kappa(\partial^2\varphi)^2$:
+\begin{align*}
+A_4&=b^2(b^2+\kappa)\,e_\sigma,\qquad A_3=-4b^3\sigma\wick{\partial\varphi\,e_\sigma},\qquad
+A_2=\wick{\big[6b^2(\partial\varphi)^2+2b\sigma(\kappa-2b^2)\partial^2\varphi\big]e_\sigma},\\
+A_1&=\wick{\big[-4b\sigma(\partial\varphi)^3+12b^2\,\partial\varphi\,\partial^2\varphi
++2b\sigma(\kappa-b^2)\partial^3\varphi\big]e_\sigma}.
+\end{align*}
+The residue $A_1$ is a total derivative up to the term
+$-4b^2(\kappa-\kst)\wick{\partial\varphi\,\partial^2\varphi\,e_\sigma}$, where
+\[
+\kst=b^2+3+b^{-2},
+\]
+and $\wick{\partial\varphi\,\partial^2\varphi\,e_\sigma}$ is not a total derivative. For
+$\kappa=\kst$ the right-hand side of \eqref{firstorder} equals $\partial\Theta_2$ with
+\begin{equation}\label{Theta2}
+\Theta_2=\pi\lambda\sum_{\sigma=\pm}\Big\{\tfrac23(1+b^2)(3+b^2)(1+2b^2)\wick{(\partial\varphi)^2e_\sigma}
++\tfrac{\sigma b}3(1+b^2)(1+2b^2)\wick{\partial^2\varphi\,e_\sigma}\Big\}.
+\end{equation}
+
+\textup{(c)} Modulo total derivatives, the general density of weight $6$ that is even in
+$\varphi$ is $T_6=(\partial\varphi)^6+a_6(\partial\varphi)^2(\partial^2\varphi)^2+c_6(\partial^3\varphi)^2$.
+Its residues $A^\pm_1[T_6]$ are total derivatives if and only if
+\[
+a_6=5\,(b^2+4+b^{-2}),\qquad
+c_6=\frac{12b^8+80b^6+155b^4+80b^2+12}{24\,b^4}.
+\]
+
+\textup{(d)} Modulo total derivatives, the densities of weight $3$ and $5$ are multiples of
+$(\partial\varphi)^3$ and combinations of $(\partial\varphi)^5$,
+$\partial\varphi(\partial^2\varphi)^2$. For real $b$ none of them has a residue that is a total
+derivative.
+\end{proposition}
+
+\begin{remark}\label{rem:alg}
+(i) The coefficients $\kst,a_6,c_6$ are invariant under $b\to1/b$. (ii) In terms of
+$\phi=b\varphi$ one has $b^4T_4=(\partial\phi)^4+b^2\kst(\partial^2\phi)^2$ and
+$b^2\kst=1+3b^2+b^4\to1$ as $b\to0$: the classical density is
+$(\partial\phi)^4+(\partial^2\phi)^2$, that is $\kappa=b^{-2}$. By (b) the classical density is
+\emph{not} conserved in the quantum theory, already at first order in $\lambda$, and the
+anomaly is $4\pi b^2\lambda(\kappa-\kst)\sum_\sigma\wick{\partial\varphi\,\partial^2\varphi\,e_\sigma}$
+with $\kappa-\kst=-(3+b^2)$. This is the anomaly of \cite{KN,Fl}, removed by the finite
+renormalisation $\kappa\to\kst$. (iii) The existence of such densities for every odd spin is
+a theorem of Feigin and Frenkel \cite{FF}: the classical integrals of motion of the
+sine--Gordon hierarchy can be quantised, and the quantum integrals are the elements of the
+free-field vertex algebra which commute with both screening charges $\oint e_\pm$. Explicit
+formulas in other normalisations are in \cite{SY,EY}. (iv) The rule \eqref{firstorder} keeps
+the poles of all orders; keeping only $A_1$ gives the same conserved charge but a different
+$\Theta_2$. (v) A check of $\kst$: with $Q=b+b^{-1}$ the field $e_+$ has weight one with
+respect to $T=-(\partial\varphi)^2+Q\,\partial^2\varphi$, so the normal-ordered square
+$\wick{T^2}$ has a residue with $e_+$ that is a total derivative. Modulo derivatives
+$\wick{T^2}=(\partial\varphi)^4+(Q^2+1)(\partial^2\varphi)^2$, the $1$ coming from the
+contraction in the square, and $Q^2+1=\kst$. Since this is even in $Q$, the same holds for
+$e_-$.
+\end{remark}
+
+The step from \eqref{firstorder} to a statement about the interacting theory is usually made
+by a counting argument \cite{Zam}: the possible corrections of higher order in $\lambda$ to
+$\dbar T_4$ are local fields multiplied by powers $\lambda^n$, $n\ge2$, and for generic $b$
+there is no local field of the required dimension and spin. Theorem~\ref{thm:F} below is a
+proof of this statement for the measure $\nu$ when $b^2<\frac1{12}$; the counting argument
+appears there as the scaling and rotation Lemma~\ref{lem:SR}.
+
+\section{The continuum measure on the disc and an exact regularised identity}\label{sec:exact}
+
+\subsection{Setting}\label{sec:setting}
+Let $\D=\{|x|<1\}$ and
+\[
+G(x,y)=-\log|x-y|+r(x,y),\qquad r(x,y)=\log|1-x\bar y| ,
+\]
+the Dirichlet Green function of $\D$ normalised by $-\Delta_xG(x,y)=2\pi\delta(x-y)$. The
+function $r$ is harmonic in each variable, $r(x,x)=\log(1-|x|^2)$, and
+\begin{equation}\label{dr}
+\partial_xr(x,y)=-\frac{\bar y}{2(1-x\bar y)},\qquad
+\partial_x^i\partial_y^jr(x,y)=0\quad(i,j\ge1).
+\end{equation}
+Let $P$ be the law of the centred Gaussian field $\varphi$ on $\D$ with covariance $G$ (the
+Dirichlet free field; the continuum limit of the Gaussian part of \eqref{lattice}). For
+$0<b<1$ and $\sigma=\pm$ let $M_\sigma(\dd y)=\lim_{\epsilon\to0}e^{2b\sigma\varphi_\epsilon(y)-2b^2\E\varphi_\epsilon(y)^2}\dd y$
+be the Gaussian multiplicative chaos measures of $\varphi$ \cite{Kah,RV,Ber}, and
+\[
+e_\sigma(\dd y):=(1-|y|^2)^{2b^2}M_\sigma(\dd y),\qquad
+V:=\lambda\big(e_+(\D)+e_-(\D)\big),\qquad\nu(\dd\varphi):=Z^{-1}e^{-V}P(\dd\varphi),
+\]
+with $\lambda>0$. The factor $(1-|y|^2)^{2b^2}=e^{2b^2r(y,y)}$ means that $e_\sigma$ is
+normal ordered with respect to $-\log|x-y|$, as in \eqref{Vcont}. We use two standard
+properties of multiplicative chaos: for a continuous function $h$ in the Cameron--Martin space
+of $P$,
+\begin{equation}\label{shift}
+e_\sigma[\varphi+h](\dd y)=e^{2b\sigma h(y)}e_\sigma[\varphi](\dd y),
+\end{equation}
+and the rooted-measure (Girsanov) formula, Lemma~\ref{lem:rooted} below.
+
+We fix a real function $f\in C_c^\infty(\D)$ and write
+\[
+F=e^{\varphi(f)},\qquad\la X\ra:=\E_P\big[X\,e^{-V}\big],
+\]
+so that $\la XF\ra/\la1\ra$ is the $\nu$-expectation of $XF$; all identities below are linear
+in $\la\cdot\ra$ and hold for $\nu$ as well. For a function $h$ in the Cameron--Martin space,
+$D_h$ denotes the derivative in the direction $h$. By \eqref{shift},
+\begin{equation}\label{DV}
+D_h\big(Fe^{-V}\big)=\Big(\int hf\dd y-\int h\dd J\Big)Fe^{-V},\qquad
+J(\dd y):=2b\lambda\big(e_+(\dd y)-e_-(\dd y)\big).
+\end{equation}
+
+\emph{Mollification.} Fix a radial function $\theta\in C_c^\infty(B(0,1))$, $\theta\ge0$,
+$\int\theta=1$, and set $\theta_\rho(u)=\rho^{-2}\theta(u/\rho)$,
+$m_\rho(t)=\int_{|u|<t}\theta_\rho$. For $x\in\D_\rho:=\{|x|<1-\rho\}$ let
+$\varphi_\rho(x)=\int\theta_\rho(x-y)\varphi(y)\dd y$. By Newton's theorem,
+\begin{equation}\label{Krho}
+K_\rho(u):=\partial_u\big(\theta_\rho*(-\log|\cdot|)\big)(u)=-\frac{m_\rho(|u|)}{2u},
+\end{equation}
+which equals $-1/(2u)$ for $|u|\ge\rho$ and is bounded by $C/\rho$. The regularised densities
+and the regularised source are
+\[
+T_2^\rho=(\partial\varphi_\rho)^2,\qquad
+T_4^\rho=(\partial\varphi_\rho)^4+\kappa\,(\partial^2\varphi_\rho)^2,\qquad
+J_\rho(x)=\int\theta_\rho(x-y)\,J(\dd y),
+\]
+with a real parameter $\kappa$. No normal ordering is needed: by \eqref{dr} and by rotation
+invariance, $\E_P[\partial^i\varphi_\rho(x)\,\partial^j\varphi_\rho(x)]=0$ for $i,j\ge1$.
+
+\subsection{The identity}
+\begin{theorem}[exact regularised identity]\label{thm:C}
+Let $0<b<1$, $\lambda\ge0$, $\rho>0$ and $x\in\D_\rho$ with $\dist(x,\supp f)>\rho$. Then
+\begin{align}
+\dbar_x\la T_2^\rho(x)F\ra&=\pi\,\la\partial\varphi_\rho(x)\,J_\rho(x)\,F\ra,\label{C2}\\
+\dbar_x\la T_4^\rho(x)F\ra&=\pi\,\la\fA_\rho(x)\,F\ra,\qquad
+\fA_\rho:=2(\partial\varphi_\rho)^3J_\rho+\kappa\,\partial^2\varphi_\rho\,\partial J_\rho.\label{C4}
+\end{align}
+More generally, for every polynomial $Q(p_1,\dots,p_N)$,
+\begin{equation}\label{Cgen}
+\dbar_x\la Q(\partial\varphi_\rho,\dots,\partial^N\varphi_\rho)(x)\,F\ra
+=\frac\pi2\sum_{k=1}^N\big\la(\partial_{p_k}Q)(\partial\varphi_\rho,\dots,\partial^N\varphi_\rho)(x)\;\partial^{k-1}J_\rho(x)\,F\big\ra .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The Gaussian integration by parts formula is $\E_P[\varphi(k)\Phi]=\E_P[D_{Gk}\Phi]$, where
+$(Gk)(w)=\int G(w,z)k(z)\dd z$. It holds for $\Phi=X\,Fe^{-V}$ with $X$ a polynomial in smooth
+linear functionals of $\varphi$: by \eqref{shift}, $t\mapsto V[\varphi+tGk]$ is smooth with
+$|\frac{d}{dt}e^{-V[\varphi+tGk]}|\le2b\|Gk\|_\infty Ve^{-V}\le C$ at every $t$, so that one
+may differentiate the Cameron--Martin formula
+$\E_P[\Phi(\varphi+tGk)]=\E_P[\Phi(\varphi)e^{t\varphi(k)-t^2(k,Gk)/2}]$ at $t=0$.
+
+Since $\dbar\partial=\frac14\Delta$, we have
+$\dbar_x\partial^j_x\varphi_\rho(x)=\varphi(k_j)$ with
+$k_j=\frac14\Delta\,(\partial^{j-1}\theta_\rho)(x-\cdot)$, and because
+$(\partial^{j-1}\theta_\rho)(x-\cdot)$ is supported in $\D$ and $\Delta G=-2\pi\delta$,
+\[
+Gk_j=-\frac\pi2\,(\partial^{j-1}\theta_\rho)(x-\cdot)=:h_j .
+\]
+Hence $\dbar_x\la Q(\dots)(x)F\ra=\sum_j\E_P[D_{h_j}((\partial_{p_j}Q)(\dots)Fe^{-V})]$. Three
+kinds of terms arise. First, $D_{h_j}\partial^i\varphi_\rho(x)
+=-\frac\pi2\partial_z^i\int\theta_\rho(z-w)(\partial^{j-1}\theta_\rho)(x-w)\dd w\big|_{z=x}
+=\pm\frac\pi2\,\partial^{i+j-1}(\theta_\rho*\theta_\rho)(0)=0$, because $\theta_\rho*\theta_\rho$
+is radial and $i+j-1\ge1$. Second, $\int h_jf=0$ by the assumption on $x$. Third, by
+\eqref{DV}, $-\int h_j\dd J=\frac\pi2\int(\partial^{j-1}\theta_\rho)(x-w)J(\dd w)
+=\frac\pi2\partial^{j-1}J_\rho(x)$. This gives \eqref{Cgen}, and \eqref{C2},
+\eqref{C4} are the cases $Q=p_1^2$ and $Q=p_1^4+\kappa p_2^2$.
+\end{proof}
+
+\begin{remark}\label{rem:C}
+(i) The identity holds for every $\kappa$ and every polynomial $Q$; the content of a
+conservation law is that for special $Q$ the right-hand side converges, as $\rho\to0$, to the
+$\partial$-derivative of a local field. For $T_4$ the right-hand side is
+$2b\lambda\sum_\sigma\sigma\la[2(\partial\varphi_\rho)^3e_{\sigma,\rho}
++\kappa\,\partial^2\varphi_\rho\,\partial e_{\sigma,\rho}]F\ra$ with
+$e_{\sigma,\rho}=\theta_\rho*e_\sigma$: a regularisation, by point splitting at scale $\rho$,
+of the residue $A_1^\sigma[T_4]$ and of the higher poles in Proposition~\ref{prop:alg}.
+(ii) Integrated against a test function $\eta$, \eqref{C4} says that
+$\pi\int\eta\,\fA_\rho\dd x=\frac\pi2D_{X_\rho}V$ for the vector field
+$X_\rho=\theta_\rho*[4\eta(\partial\varphi_\rho)^3-2\kappa\partial(\eta\,\partial^2\varphi_\rho)]$
+on field space, which is divergence free and preserves the free measure up to boundary terms
+in $\eta$: the conservation law is the statement that this mollified flow of
+modified-KdV type asymptotically preserves $V$.
+(iii) On the lattice there is no analogue of $\dbar\partial\varphi=$ contact terms, in
+agreement with Section~\ref{sec:lattice}.
+\end{remark}
+
+\section{The local expansion, and the first order in \texorpdfstring{$\lambda$}{lambda}}\label{sec:first}
+
+\subsection{Two algebraic lemmas}
+For a function $\vth$ on $\C$ and a function $h$ we write
+$[\vth\st h](y):=\int\vth(u)h(y+u)\dd u$, and $\vth_\rho(u)=\rho^{-2}\vth(u/\rho)$.
+
+\begin{lemma}[exact mollified identity]\label{lem:moll}
+There are radial functions $\vth^1,\vth^2,\vth^3,\vth^4\in C_c^\infty(B(0,1))$ with integral
+one, depending only on $\theta$, such that the following holds. Let $\rho>0$, $y\in\C$,
+$\sigma=\pm$, $\kappa\in\R$, let $\eta,A\in C^3(B(y,\rho))$ be complex valued, and
+$s(u):=2b\sigma K_\rho(u)=-b\sigma m_\rho(|u|)/u$. Then
+\begin{gather}
+\int\theta_\rho(u)\big(s(u)+A(y+u)\big)\eta(y+u)\dd u
+=[\theta_\rho\st(\eta A)](y)-\tfrac{b\sigma}2[\vth^1_\rho\st\partial\eta](y),\label{moll1}\\
+\int\Big\{2\theta_\rho(u)\big(s(u)+A(y+u)\big)^3+\kappa(\partial\theta_\rho)(u)\,
+\partial_u\big(s(u)+A(y+u)\big)\Big\}\eta(y+u)\dd u=\cL_\rho(A)(y),\label{moll3}
+\end{gather}
+where
+\begin{align*}
+\cL_\rho(A):={}&2[\theta_\rho\st(\eta A^3)]-3b\sigma[\vth^1_\rho\st\partial(\eta A^2)]
++b^2[\vth^2_\rho\st\partial^2(\eta A)]-\kappa[\theta_\rho\st\partial(\eta\,\partial A)]\\
+&-\tfrac{b^3\sigma}{12}[\vth^3_\rho\st\partial^3\eta]-\tfrac{\kappa b\sigma}{12}[\vth^4_\rho\st\partial^3\eta].
+\end{align*}
+\end{lemma}
+\begin{proof}
+Take $\rho=1$; the general case follows by scaling. Write $t=|u|^2$ and regard $\theta,m$ as
+functions of $t$. The functions $\theta m^j/u^j=\bar u^j\,\theta(m/t)^j$ are smooth, since
+$m/t$ is a smooth function of $t$. For a radial function $\vth(t)$ one has
+$\partial^j\vth=\bar u^j\vth^{(j)}(t)$. Define $\vth^j$, $j=1,2,3$, by
+$\vth^{j}(t)=\frac{(j+1)!}{(j-1)!}\int_t^\infty(t'-t)^{j-1}\theta(t')(m(t')/t')^j\dd t'$, so that
+\[
+\frac{\theta m}{u}=-\tfrac12\partial\vth^1,\qquad\frac{\theta m^2}{u^2}=\tfrac16\partial^2\vth^2,\qquad
+\frac{\theta m^3}{u^3}=-\tfrac1{24}\partial^3\vth^3 ,
+\]
+and $\vth^j$ is smooth, radial and supported in $B(0,1)$. Testing against $u^j$ gives
+$\int\vth^j=(j+1)\int\theta m^j\dd u=(j+1)\int_0^1m^j\dd m=1$. Similarly
+$\partial\theta\cdot\partial(m/u)=\bar u^3\theta'(t)(m/t)'(t)=-\frac1{12}\partial^3\vth^4$ for a
+radial $\vth^4\in C_c^\infty(B(0,1))$, and $\int\vth^4=1$ because
+$\int u^3\,\partial\theta\,\partial(m/u)\dd u=\frac12$ for every $\theta$ (an integration by
+parts using $m'=2\pi|u|\theta$).
+Now expand $(s+A)^3$ and integrate by parts:
+$6\int\theta sA^2\eta=-6b\sigma\int\frac{\theta m}u(\eta A^2)(y+u)\dd u
+=3b\sigma\int\partial\vth^1(\eta A^2)(y+u)\dd u=-3b\sigma[\vth^1\st\partial(\eta A^2)]$,
+$6\int\theta s^2A\eta=6b^2\int\frac{\theta m^2}{u^2}(\eta A)(y+u)\dd u=b^2[\vth^2\st\partial^2(\eta A)]$,
+$2\int\theta s^3\eta=-2b^3\sigma\int\frac{\theta m^3}{u^3}\eta(y+u)\dd u=-\frac{b^3\sigma}{12}[\vth^3\st\partial^3\eta]$,
+$\kappa\int\partial\theta\,\partial s\,\eta=-\kappa b\sigma\int\partial\theta\,\partial(m/u)\,\eta(y+u)\dd u
+=-\frac{\kappa b\sigma}{12}[\vth^4\st\partial^3\eta]$ and
+$\kappa\int(\partial\theta)(u)\,\partial A(y+u)\,\eta(y+u)\dd u=-\kappa[\theta\st\partial(\eta\,\partial A)]$.
+The proof of \eqref{moll1} is the same.
+\end{proof}
+
+For smooth $\eta$ and $A$ the right-hand side of \eqref{moll3} converges as $\rho\to0$ to
+\begin{equation}\label{Ldef}
+L_\kappa[\eta;A]:=2\eta A^3-3b\sigma\,\partial(\eta A^2)+b^2\partial^2(\eta A)
+-\kappa\,\partial(\eta\,\partial A)-\tfrac{b\sigma(b^2+\kappa)}{12}\,\partial^3\eta .
+\end{equation}
+In the next lemma $L_\kappa$ is regarded as a polynomial in the jet variables
+$\eta,\partial\eta,\partial^2\eta,\partial^3\eta$ and $A,\partial A,\partial^2A$, and
+$\partial$ as the derivation $\partial^k\eta\mapsto\partial^{k+1}\eta$,
+$\partial^kA\mapsto\partial^{k+1}A$.
+
+\begin{lemma}[jet identity]\label{lem:jet}
+Let $c=\frac{b\sigma(b^2+\kappa)}{12}$ and
+\[
+c_3(\kappa)=2+6b^2+4b^4+\tfrac23b^4(b^2+\kappa),\qquad c_2(\kappa)=\tfrac16b^2(b^2+\kappa),\qquad
+\mathsf A_\sigma=\frac{\sigma c_3(\kappa)}{2b},\qquad\mathsf B=c_2(\kappa),
+\]
+\[
+W:=\big(\mathsf A_\sigma-3b\sigma-2b^3\sigma-4b^2c\big)\eta A^2+b^2\partial(\eta A)
++\big(\mathsf B-\kappa-2b\sigma c\big)\eta\,\partial A+2b\sigma c\,A\,\partial\eta-c\,\partial^2\eta .
+\]
+Then
+\begin{equation}\label{jet}
+L_\kappa[\eta;A]=\partial W+2b\sigma A\,W-\partial\eta\,\big(\mathsf A_\sigma A^2+\mathsf B\,\partial A\big)
++2b\sigma(\kappa-\kst)\,\eta\,A\,\partial A .
+\end{equation}
+For $\kappa=\kst$: $2b\sigma\mathsf A_\sigma=c_3(\kst)=\frac23(1+b^2)(3+b^2)(1+2b^2)$ and
+$2b\sigma\mathsf B=\frac{\sigma b}3(1+b^2)(1+2b^2)$, the coefficients of \eqref{Theta2}.
+\end{lemma}
+\begin{proof}
+A direct expansion; it is verified by computer algebra for both signs in
+\texttt{check\_identity.py}. The origin of \eqref{jet} is this: if $e$ is a function with
+$\partial e=2b\sigma Ae$, then $(\partial W+2b\sigma AW)e=\partial(We)$, and \eqref{jet}
+says that $L_\kappa e$ equals $-\partial\eta(\mathsf A_\sigma A^2+\mathsf B\partial A)e$ plus
+the anomaly, modulo a total derivative.
+\end{proof}
+
+\subsection{First order in \texorpdfstring{$\lambda$}{lambda}: conservation and anomaly}
+Let $\cG^0_\sigma(y):=(1-|y|^2)^{2b^2}e^{2b\sigma(Gf)(y)}\,\E_P[F]$; by Lemma~\ref{lem:rooted}
+this is the density of the measure $\E_P[e_\sigma(\dd y)F]$. Put
+\begin{equation}\label{adef}
+a(z;y):=\partial(Gf)(z)-\frac{b\sigma\bar y}{1-z\bar y},\qquad a_\sigma(y):=a(y;y),\qquad
+a'_\sigma(y):=\partial_za(z;y)\big|_{z=y}.
+\end{equation}
+
+\begin{theorem}[first order]\label{thm:D}
+Let $0<b<1$, $\kappa\in\R$, and $\eta\in C_c^\infty(\D\setminus\supp f)$. With
+$e_{\sigma,\rho}=\theta_\rho*e_\sigma$,
+\begin{multline*}
+\lim_{\rho\to0}\int\eta(x)\,\E_P\Big[\big\{2(\partial\varphi_\rho)^3e_{\sigma,\rho}
++\kappa\,\partial^2\varphi_\rho\,\partial e_{\sigma,\rho}\big\}(x)\,F\Big]\dd x\\
+=-\int\partial\eta\;\cG^0_\sigma\big(\mathsf A_\sigma a_\sigma^2+\mathsf B\,a'_\sigma\big)\dd y
++2b\sigma(\kappa-\kst)\int\eta\;\cG^0_\sigma\,a_\sigma a'_\sigma\dd y ,
+\end{multline*}
+and the difference is $O(\rho^2)$. The second term does not vanish in general.
+\end{theorem}
+Multiplied by $2b\lambda\sigma$ and summed over $\sigma$, the left-hand side is the derivative
+at $\lambda=0$ of $\int\eta\la\fA_\rho F\ra\dd x$. Since
+$\cG^0_\sigma\mathsf A_\sigma a_\sigma^2$ and $\cG^0_\sigma a'_\sigma$ are the free
+correlation functions of $\mathsf A_\sigma\wick{(\partial\varphi)^2e_\sigma}$ and
+$\wick{\partial^2\varphi\,e_\sigma}$ with $F$, Theorem~\ref{thm:D} is the rigorous form of
+Proposition~\ref{prop:alg}(b) for the Dirichlet field: to first order in $\lambda$,
+$\dbar T_4=\partial\Theta_2+4\pi b^2\lambda(\kappa-\kst)\sum_\sigma\wick{\partial\varphi\,\partial^2\varphi\,e_\sigma}$.
+\begin{proof}
+By the rooted formula (Lemma~\ref{lem:rooted} with $m=1$), for $|x-y|<\rho$ and polynomial
+$Q$,
+\begin{gather*}
+\E_P\big[Q(\partial\varphi_\rho(x),\partial^2\varphi_\rho(x))\,e_\sigma(\dd y)\,F\big]
+=Q\big(\alpha(x),\partial\alpha(x)\big)\,\cG^0_\sigma(y)\dd y,\\
+\alpha(x)=2b\sigma\,\partial_x\big(\theta_\rho*G(\cdot,y)\big)(x)+\partial(Gf)(x) ,
+\end{gather*}
+there being no self-contractions. Since $r(\cdot,y)$ is harmonic,
+$\partial_x(\theta_\rho*G(\cdot,y))(x)=K_\rho(x-y)+\partial_xr(x,y)$, so
+$\alpha(x)=s(x-y)+a(x;y)$ by \eqref{dr}. Lemma~\ref{lem:moll} with $A=a(\cdot;y)$ shows that the
+integral on the left equals $\int\cG^0_\sigma(y)\,\cL_\rho(a(\cdot;y))(y)\dd y$. The functions
+$\eta$ and $a(\cdot;y)$ are smooth near $\supp\eta$, uniformly in $y$, hence
+$[\vth_\rho\st\partial^p(\eta a^q)](y)=\partial^p(\eta a^q)(y)+O(\rho^2)$ for each radial $\vth$
+of integral one, and the integral is $\int\cG^0_\sigma(y)L_\kappa[\eta;a(\cdot;y)](y)\dd y+O(\rho^2)$. Now apply
+\eqref{jet}. By \eqref{dr}, $a(z;y)$ depends on $y$ only through $\bar y$, so
+$\partial_y[\partial_z^ka(z;y)|_{z=y}]=\partial_z^{k+1}a(z;y)|_{z=y}$, and
+$\partial_y\cG^0_\sigma=2b\sigma a_\sigma\cG^0_\sigma$. Therefore
+$\cG^0_\sigma(\partial W+2b\sigma a\,W)=\partial_y(\cG^0_\sigma W)$ with $W=W(y)$ evaluated on
+the jets of $\eta$ and $a(\cdot;y)$ at $y$, and this term integrates to zero. For the last
+assertion take $f=0$: then $a_\sigma a_\sigma'=b^2\bar y^3(1-|y|^2)^{-3}$ and
+$\cG^0_\sigma=(1-|y|^2)^{2b^2}$, and the integral against $\eta$ does not vanish for all
+$\eta$.
+\end{proof}
+
+\section{Non-perturbative conservation laws for small \texorpdfstring{$b$}{b}}\label{sec:np}
+
+In this section the limit $\rho\to0$ of the right-hand sides of \eqref{C2} and \eqref{C4} is
+computed for the interacting measure, for small $b$. Throughout, $f$ is fixed, $K$ is a compact
+subset of $\D\setminus\supp f$, $r_0:=\frac14\dist(K,\supp f\cup\partial\D)$,
+$K':=\{x:\dist(x,K)\le2r_0\}$, and $0<\rho\le r_0/16$. Constants $C$ depend on
+$b,\lambda,f,K,\theta$ and on the test function $\eta$, but not on $\rho$ or on the points.
+
+\subsection{Vertex functions}
+For $m\ge1$ and $Y=((y_1,\sigma_1),\dots,(y_m,\sigma_m))$ with $y_i\in\D$ put
+\begin{gather*}
+W_\tau(u;Y):=\exp\Big(4b^2\tau\sum_i\sigma_iG(u,y_i)\Big),\qquad
+V^Y:=\lambda\sum_{\tau=\pm}\int_\D W_\tau(u;Y)\,e_\tau(\dd u),\\
+g(Y):=e^{2b\sum_i\sigma_i(Gf)(y_i)}\,\E_P\big[F\,e^{-V^Y}\big],\qquad
+S(Y):=\prod_i(1-|y_i|^2)^{2b^2}\prod_{i<j}e^{4b^2\sigma_i\sigma_jG(y_i,y_j)},\\
+\cG(Y):=S(Y)\,g(Y).
+\end{gather*}
+By \eqref{shift}, $V^Y$ is the interaction of the field shifted by the charges,
+$V[\varphi+\sum_i2b\sigma_iG(\cdot,y_i)]$, and $\cG(Y)$ is the correlation function
+$\la\prod_ie_{\sigma_i}(y_i)F\ra$ of vertex operators:
+
+\begin{lemma}[rooted measures]\label{lem:rooted}
+Let $m\ge1$ and $mb^2<1$, let $h$ be bounded and measurable on $\D^m$ and $X$ a polynomial in
+finitely many variables $\varphi(k_j)$, $k_j\in C_c^\infty(\D;\C)$. Then
+\begin{multline*}
+\E_P\Big[X(\varphi)\int h(Y)\prod_ie_{\sigma_i}(\dd y_i)\,Fe^{-V}\Big]\\
+=\int_{\D^m}h(Y)\,S(Y)\,e^{2b\sum_i\sigma_i(Gf)(y_i)}\,
+\E_P\Big[X\big(\varphi+\textstyle\sum_i2b\sigma_iG(\cdot,y_i)\big)\,Fe^{-V^Y}\Big]\dd Y .
+\end{multline*}
+In particular the measure $\la\prod_ie_{\sigma_i}(\dd y_i)F\ra$ has the density $\cG(Y)$. The
+same formula holds with $V$ replaced by $V^{Y'}$ on the left and $V^Y$ by $V^{(Y',Y)}$ on the
+right, for any configuration $Y'$. For $m=1$ the formula holds for all $0<b<1$ if $X=1$ or
+$\lambda=0$.
+\end{lemma}
+This is the Cameron--Martin (Girsanov) property of multiplicative chaos \cite{Kah,RV,Ber},
+used in this form in \cite{KRV}: for the field mollified at scale $\epsilon$ it is the
+Cameron--Martin formula, and one lets $\epsilon\to0$; the condition $mb^2<1$ guarantees that
+$M_\sigma(\D)$ has a moment of order $m$, so that the products of the regularised measures
+converge in $L^1$.
+
+\begin{lemma}[bounds, hierarchy, regularity]\label{lem:G}
+\textup{(a)} $0<g(Y)\le e^{2bm\|Gf\|_\infty}\E_P[F]$ for all $Y$, and $g$ is continuous on
+$\D^m$ if $2b^2m<1$.
+
+\textup{(b)} Let $4b^2m<1$. For each $j$, $g$ is continuously differentiable in
+$y_j\in\operatorname{int}K'$, with
+\begin{equation}\label{hier-g}
+\partial_{y_j}g(Y)=2b\sigma_j\,\partial(Gf)(y_j)\,g(Y)
+-4b^2\lambda\sigma_j\sum_\tau\tau\int_\D\partial_yG(u,y_j)\,W_\tau(u;Y)(1-|u|^2)^{2b^2}g\big(Y,(u,\tau)\big)\dd u,
+\end{equation}
+where $\partial_yG(u,y)=\frac1{2(u-y)}-\frac{\bar u}{2(1-y\bar u)}$, and
+$\dbar_{y_j}g=\overline{\partial_{y_j}g}$. Moreover $|\nabla_{y_j}g(Y)|\le C$ for $y_j\in K'$,
+uniformly in the other points.
+
+\textup{(c)} Let $12b^2<1$ and $Y=((y,\sigma),(w,\tau))$. Then $w\mapsto\nabla_wg(Y)$ is
+H\"older continuous on $K'$ with exponent
+\[
+\beta_0:=1-8b^2 ,
+\]
+uniformly in $y\in\D$.
+
+\textup{(d)} In the situation of \textup{(b)}, if $y_1\in\operatorname{int}K'$ is different
+from $y_2,\dots,y_m$,
+\begin{equation}\label{hier}
+\partial_{y_1}\cG(Y)=2b\sigma_1\Big[a_{\sigma_1}(y_1)+\sum_{i\ge2}2b\sigma_i\partial_yG(y_i,y_1)\Big]\cG(Y)
+-\lambda\sum_\tau\int_\D(2b\sigma_1)(2b\tau)\,\partial_yG(u,y_1)\,\cG\big(Y,(u,\tau)\big)\dd u ,
+\end{equation}
+with $a_\sigma$ as in \eqref{adef}.
+\end{lemma}
+The identity \eqref{hier} is the chain rule
+$\partial e_\sigma=2b\sigma\wick{\partial\varphi\,e_\sigma}$ inside correlation functions: the
+bracket is the contraction of $\partial\varphi(y_1)$ with $F$, with the image charge and with
+the other vertices, and the integral is its contraction with $e^{-V}$.
+\begin{proof}
+(a) The bound follows from $e^{-V^Y}\le1$. Since $G\ge0$, we have
+$W_\tau(u;Y)\le C\prod_i|u-y_i|^{-4b^2}$, which is uniformly integrable in $u$ for $4b^2m<2$;
+hence $\E_P|V^Y-V^{Y'}|\le C\sum_\tau\int|W_\tau(u;Y)-W_\tau(u;Y')|\dd u\to0$ as $Y'\to Y$,
+and $g$ is continuous.
+
+(b) Move $y_j$ along a segment $y_j(s)=y_j+st$, $s\in[0,1]$, inside
+$\operatorname{int}K'$, and write $V(s)=V^{Y(s)}$. For $u$ off the segment,
+$s\mapsto W_\tau(u;Y(s))$ is smooth, with derivative $w_\tau(u,s)$ bounded by
+$C|t|\,|u-y_j(s)|^{-1}W_\tau(u;Y(s))$. Since $\E_P[F\,e_\tau(\dd u)]\le C\dd u$ and
+$\sup_s\int|u-y_j(s)|^{-1}W_\tau(u;Y(s))\dd u\le C$ when $1+4b^2m<2$, the double integral
+$\int_0^1\int|w_\tau(u,s)|\,e_\tau(\dd u)\dd s$ is almost surely finite. The segment has
+$e_\tau$-measure zero, so $V(s)$ is absolutely continuous with
+$V'(s)=\lambda\sum_\tau\int w_\tau(u,s)e_\tau(\dd u)$, and by Fubini
+\[
+\E_P[Fe^{-V(1)}]-\E_P[Fe^{-V(0)}]=-\int_0^1\lambda\sum_\tau\int w_\tau(u,s)\,
+\E_P\big[F\,e_\tau(\dd u)\,e^{-V(s)}\big]\dd s .
+\]
+By Lemma~\ref{lem:rooted} with $m=1$, $X=1$ and $Y'=Y(s)$,
+\[
+\E_P\big[F\,e_\tau(\dd u)\,e^{-V(s)}\big]=(1-|u|^2)^{2b^2}\,e^{-2b\sum_i\sigma_i(Gf)(y_i(s))}\,g\big(Y(s),(u,\tau)\big)\dd u .
+\]
+The resulting integrand is continuous in $s$ by (a) and dominated convergence, which gives
+differentiability and \eqref{hier-g}; the bound follows from (a) and
+$\int|u-y_j|^{-1}\prod_i|u-y_i|^{-4b^2}\dd u\le C$.
+
+(c) In \eqref{hier-g} for $m=2$, $j=2$, the first term is Lipschitz in $w$ by (b). The integral
+is $\int k(u;w)\,g(Y,(u,\tau'))\dd u$ with a kernel
+$|k(u;w)|\le C|u-w|^{-1-4b^2}|u-y|^{-4b^2}$ whose dependence on $w$ is through the factors
+$(u-w)^{-1}|u-w|^{\mp4b^2}$, $|u-w|^{\mp4b^2}$ and smooth factors. By (b) with $m=3$ (this is
+where $12b^2<1$ is used), $g(Y,(u,\tau'))$ is Lipschitz in $w$ uniformly in $y,u$. By
+Lemma~\ref{lem:elem} below with $\alpha\le1+4b^2$ and $\gamma=4b^2$ (or $\gamma=5b^2$, to avoid
+$\alpha+\gamma=1$), $\int|k(u;w)-k(u;w')|\dd u\le C|w-w'|^{1-8b^2}$.
+
+(d) follows from \eqref{hier-g}, from
+$\partial_{y_1}S(Y)=2b\sigma_1[-\frac{b\sigma_1\bar y_1}{1-|y_1|^2}+\sum_{i\ge2}2b\sigma_i\partial_yG(y_i,y_1)]S(Y)$
+and from $S(Y,(u,\tau))=S(Y)(1-|u|^2)^{2b^2}W_\tau(u;Y)$.
+\end{proof}
+
+\begin{lemma}\label{lem:elem}
+Let $\alpha,\gamma\in[0,2)$ with $\alpha+\gamma<2$, and let
+$k\in C^1(\R^2\setminus\{0\})$ satisfy $|k(v)|\le|v|^{-\alpha}$ and
+$|\nabla k(v)|\le|v|^{-\alpha-1}$. Then for $w,w',y\in B(0,2)$,
+\[
+\int_{B(0,2)}|k(u-w)-k(u-w')|\,|u-y|^{-\gamma}\dd u\le C\,|w-w'|^{\beta} ,
+\]
+with $\beta=\min(1,2-\alpha-\gamma)$ if $\alpha+\gamma\ne1$, and with every $\beta<1$ if
+$\alpha+\gamma=1$.
+\end{lemma}
+\begin{proof}
+Let $\delta=|w-w'|$. On $\{|u-w|<2\delta\}$ bound the difference by the sum; by the
+rearrangement inequality the integral is at most $2\int_{|u|<3\delta}|u|^{-\alpha-\gamma}\dd u
+=C\delta^{2-\alpha-\gamma}$. On $\{|u-w|\ge2\delta\}$ the difference is at most
+$C\delta|u-w|^{-\alpha-1}$; splitting according to whether $|u-y|\ge|u-w|$, or
+$\delta\le|u-y|<|u-w|$, or $|u-y|<\delta$, the integral is bounded by
+$C\delta(1+\delta^{1-\alpha-\gamma})$, with a logarithm if $\alpha+\gamma=1$.
+\end{proof}
+
+\subsection{The contraction formula}
+For $z\in\D_\rho$ and $w\in\D$ let
+\begin{equation}\label{kappaz}
+\kappa_z(w):=\E_P[\partial\varphi_\rho(z)\varphi(w)]=\partial_z\big(\theta_\rho*G(\cdot,w)\big)(z)
+=K_\rho(z-w)+\partial_zr(z,w).
+\end{equation}
+For a family $(\Phi_S)$ indexed by the subsets $S\subset\{1,\dots,n\}$ write
+\[
+\Delta^n[\Phi]:=\sum_{S\subset\{1,\dots,n\}}(-1)^{n-|S|}\Phi_S .
+\]
+
+\begin{lemma}[contraction formula]\label{lem:contr}
+Let $N\ge0$ with $(N+1)b^2<1$, let $Q$ be a polynomial of degree at most $N$ in two variables,
+$x\in\D_\rho$ with $\dist(x,\supp f)>\rho$, and $h$ bounded and measurable. Then
+\begin{multline*}
+\Big\la Q\big(\partial\varphi_\rho(x),\partial^2\varphi_\rho(x)\big)\int h(y)\,e_\sigma(\dd y)\,F\Big\ra\\
+=\int_\D h(y)\sum_{n=0}^N\frac{(-\lambda)^n}{n!}\sum_{\tau\in\{\pm\}^n}\int_{\D^n}
+\cG\big((y,\sigma),(w_1,\tau_1),\dots,(w_n,\tau_n)\big)\,
+\Delta^n\big[Q(\alpha_\cdot(x),\partial\alpha_\cdot(x))\big]\dd w\dd y ,
+\end{multline*}
+where, for $z$ near $x$,
+$\alpha_S(z):=\partial(Gf)(z)+2b\sigma\kappa_z(y)+\sum_{i\in S}2b\tau_i\kappa_z(w_i)$.
+\end{lemma}
+\begin{proof}
+Let $\ell$ be a real linear combination, with coefficients $t\in\R^4$, of the real and
+imaginary parts of the test functions representing $\partial\varphi_\rho(x)$ and
+$\partial^2\varphi_\rho(x)$. By the Cameron--Martin formula and \eqref{shift},
+\begin{multline*}
+\E_P\Big[e^{\varphi(\ell)}\!\int\!h\,e_\sigma(\dd y)\,Fe^{-V}\Big]\\
+=e^{\frac12(\ell,G\ell)+(G\ell,f)}\,\E_P\Big[\int h(y)e^{2b\sigma G\ell(y)}e_\sigma(\dd y)\;
+F\exp\Big(-\lambda\sum_\tau\!\int\!e^{2b\tau G\ell(u)}e_\tau(\dd u)\Big)\Big].
+\end{multline*}
+Both sides are smooth in $t$, and derivatives at $t=0$ may be taken inside the expectation,
+because $e_\tau(\D)^ne^{-\lambda e_\tau(\D)}\le C_n$. Apply the differential operator in $t$
+that produces $Q(\partial\varphi_\rho(x),\partial^2\varphi_\rho(x))$ on the left. On the
+right, the quadratic form $(\ell,G\ell)$ does not contribute, since
+$\E_P[\partial^i\varphi_\rho(x)\partial^j\varphi_\rho(x)]=0$; and writing
+$\exp(-\lambda\sum_\tau\int e^{2b\tau G\ell}e_\tau)=e^{-V}\sum_n\frac{(-\lambda)^n}{n!}
+(\sum_\tau\int(e^{2b\tau G\ell(u)}-1)e_\tau(\dd u))^n$, only the terms $n\le N$ contribute, each
+factor $e^{2b\tau G\ell}-1$ vanishing at $t=0$. Since
+$e^{c_0}\prod_{i\le n}(e^{c_i}-1)=\sum_S(-1)^{n-|S|}e^{c_0+\sum_{i\in S}c_i}$ with exponents
+linear in $t$, the operator produces $\Delta^n[Q(\alpha_\cdot(x),\partial\alpha_\cdot(x))]$,
+where the gradients of the exponents are given by \eqref{kappaz} and by
+$\partial_z(\theta_\rho*Gf)(z)=\partial(Gf)(z)$ near $x$. Finally Lemma~\ref{lem:rooted} with
+$m=n+1$ converts the expectation of the product of chaos measures into $\cG$.
+\end{proof}
+
+\subsection{Composite fields}
+For $w\in\D$ with sign $\tau$ and $z\in K'$ let
+\[
+\beta_w(z):=2b\tau\,\partial_zG(z,w)=-\frac{b\tau}{z-w}-\frac{b\tau\bar w}{1-z\bar w},\qquad
+\beta^\rho_w(z):=2b\tau\kappa_z(w)=2b\tau K_\rho(z-w)-\frac{b\tau\bar w}{1-z\bar w}.
+\]
+They coincide for $|z-w|\ge\rho$, and
+$|\partial^l\beta_w(z)|\le C|z-w|^{-1-l}$, $|\partial^l\beta^\rho_w(z)|\le C\rho^{-1-l}$ for
+$l\le3$. Given $(y,\sigma)$, points $(w_i,\tau_i)_{i\le n}$ and $S\subset\{1,\dots,n\}$, let
+\[
+A_S(z):=a(z;y)+\sum_{i\in S}\beta_{w_i}(z),\qquad A^\rho_S(z):=a(z;y)+\sum_{i\in S}\beta^\rho_{w_i}(z),
+\]
+with $a(z;y)$ from \eqref{adef}; $A_S$ is holomorphic in $z$ away from the $w_i$. For a
+polynomial $Q(p_1,p_2,p_3)$ put $Q_S(y):=Q(A_S(y),\partial A_S(y),\partial^2A_S(y))$. The
+\emph{weight} of $Q$ is defined by giving $p_k$ the weight $k$, and $D$ denotes the derivation
+$p_k\mapsto p_{k+1}$. Note that $\Delta^n[Q_\cdot]$ vanishes for $n>\deg Q$ and that each of its
+monomials contains, for every $i\le n$, at least one factor $\partial^l\beta_{w_i}(y)$.
+
+Fix a radial $\chi\in C^\infty(\R^2)$ with $\chi=0$ on $B(0,6)$ and $\chi=1$ outside $B(0,8)$,
+and let $\bar\chi=1-\chi$. For $y\in K$ define
+\begin{equation}\label{Pdef}
+\cP^\rho_\sigma[Q](y):=\sum_{n\ge0}\frac{(-\lambda)^n}{n!}\sum_{\tau\in\{\pm\}^n}\int_{\D^n}
+\prod_{i=1}^n\chi\Big(\frac{w_i-y}\rho\Big)\,\cG\big((y,\sigma),(w_i,\tau_i)_{i\le n}\big)\,
+\Delta^n[Q_\cdot(y)]\dd w .
+\end{equation}
+This is the correlation function of the composite field
+$\wick{Q(\partial\varphi,\partial^2\varphi,\partial^3\varphi)e_\sigma}(y)$ with $F$, computed
+with the rules of Lemma~\ref{lem:contr} for the unregularised field, with discs of radius of
+order $\rho$ around $y$ removed from the integrals over the vertices brought down from
+$e^{-V}$. For example $\cP^\rho_\sigma[1]=\cG_\sigma:=\cG((\cdot,\sigma))$ and
+\begin{align*}
+\cP^\rho_\sigma[p_1^2](y)={}&a_\sigma^2\,\cG_\sigma(y)
+-\lambda\sum_\tau\int\chi\big(\tfrac{w-y}\rho\big)\,\cG\big((y,\sigma),(w,\tau)\big)\big(2a_\sigma\beta_w(y)+\beta_w(y)^2\big)\dd w\\
+&+\lambda^2\sum_{\tau_1,\tau_2}\iint\chi\big(\tfrac{w_1-y}\rho\big)\chi\big(\tfrac{w_2-y}\rho\big)\,
+\cG\big((y,\sigma),(w_1,\tau_1),(w_2,\tau_2)\big)\beta_{w_1}(y)\beta_{w_2}(y)\dd w_1\dd w_2 .
+\end{align*}
+The term with $\beta_w(y)^2\sim b^2(w-y)^{-2}$ is not absolutely convergent as $\rho\to0$; it
+converges because of its spin.
+
+\subsection{Tools}
+\begin{lemma}[scaling and rotation]\label{lem:SR}
+Let $\mathsf k\in L^\infty(\R^2)$ be supported in $B(0,8)$ with spin $s\in\Z$, let $d\in\R$,
+$|a|<1$, $j\in\{0,1\}$ and $\beta\in(0,1]$. Let $h$ be a function on $B(0,8\rho)$ which has
+an \emph{expansion of order $j$ with exponent $\beta$}: there is a polynomial $q$ of degree at
+most $j$ in $v,\bar v$ with $|h(v)-q(v)|\le C_h|v|^{j+\beta}$. If $|s|>j$, then
+\[
+\Big|\int\rho^{-d}\,\mathsf k(v/\rho)\,|v|^{-a}\,h(v)\dd v\Big|\le
+C\,\|\mathsf k\|_\infty\,C_h\,\rho^{2-d-a+j+\beta}.
+\]
+\end{lemma}
+\begin{proof}
+For a monomial $v^{i_1}\bar v^{i_2}$ with $i_1+i_2\le j$ the function
+$\mathsf k(v/\rho)|v|^{-a}v^{i_1}\bar v^{i_2}$ has spin $s+i_1-i_2\ne0$ and integrates to zero.
+The remainder is bounded by
+$\rho^{-d}\|\mathsf k\|_\infty C_h\int_{|v|<8\rho}|v|^{-a+j+\beta}\dd v$.
+\end{proof}
+This lemma is the analytic form of the counting argument: a possible correction to the
+conservation law comes with a negative power of the cutoff and a non-zero spin, and
+disappears as soon as the correlation functions are regular enough at coinciding points.
+We apply it to the following functions. For signs $\sigma,\tau$ let
+\[
+\tilde g(y,w):=|y-w|^{4b^2\sigma\tau}\cG\big((y,\sigma),(w,\tau)\big)
+=(1-|y|^2)^{2b^2}(1-|w|^2)^{2b^2}|1-y\bar w|^{4b^2\sigma\tau}g\big((y,\sigma),(w,\tau)\big).
+\]
+By Lemma~\ref{lem:G}(c), if $12b^2<1$, then for $y\in K$ and $|v|\le2r_0$
+\begin{equation}\label{gexp}
+\big|\tilde g(y,y+v)-\tilde g(y,y)-v\,\partial_w\tilde g(y,y)-\bar v\,\dbar_w\tilde g(y,y)\big|\le C|v|^{1+\beta_0}.
+\end{equation}
+
+\begin{lemma}\label{lem:H}
+Let $12b^2<1$, $y\in K$, and let $k$ be measurable on $\D$ with $|k(w)|\le|w-y|^{-1}$. For
+$0<|v_1|\le r_0$ put
+\[
+h(v_1):=|v_1|^{4b^2\sigma\tau_1}\int_\D k(w_2)\,\cG\big((y,\sigma),(y+v_1,\tau_1),(w_2,\tau_2)\big)\dd w_2 .
+\]
+Then $h$ extends continuously to $v_1=0$, $|h|\le C$ and $|h(v_1)-h(0)|\le C|v_1|^{\beta_0}$,
+with $C$ independent of $k$ and $y$.
+\end{lemma}
+\begin{proof}
+With $w_1=y+v_1$, the integrand is $k(w_2)e^{4b^2\sigma\tau_2G(y,w_2)}$ times
+$|w_1-w_2|^{-4b^2\tau_1\tau_2}$ times a function which is Lipschitz in $w_1$, uniformly in
+$w_2$, by Lemma~\ref{lem:G}(b) for $m=3$. Since
+$|k(w_2)|e^{4b^2\sigma\tau_2G(y,w_2)}\le C|w_2-y|^{-1-4b^2}$, the claim follows from
+Lemma~\ref{lem:elem} with $k(v)=|v|^{\mp4b^2}$ (so $\alpha=4b^2$ or $\alpha=0$) and
+$\gamma=1+4b^2$, and from $\int|w_2-y|^{-1-8b^2}\dd w_2<\infty$.
+\end{proof}
+
+\begin{lemma}[size bounds]\label{lem:size}
+Let $12b^2<1$, $n\le3$, $y\in K$, $v_i=w_i-y$ and
+$\tilde S(v):=\prod_i|v_i|^{-4b^2}\prod_{i<j}|v_i-v_j|^{-4b^2}$. Then
+$|\cG((y,\sigma),(w_i,\tau_i)_{i\le n})|\le C\tilde S(v)$. For
+$\mathsf N\subset\{1,\dots,n\}$ and integers $0\le d_i\le4$,
+\begin{multline*}
+\int_{B(0,2)^n}\prod_{i\in\mathsf N}1_{\{|v_i|<8\rho\}}\rho^{-d_i}\prod_{i\notin\mathsf N}1_{\{|v_i|\ge6\rho\}}|v_i|^{-d_i}\;
+\tilde S(v)\dd v\\
+\le C\rho^{\sum_{i\in\mathsf N}(2-d_i)-2b^2|\mathsf N|(|\mathsf N|+1)}\prod_{i\notin\mathsf N}\big(1+\rho^{2-d_i-4b^2n}\big).
+\end{multline*}
+The same holds if, for some $i\in\mathsf N$ with $d_i=1$, the factor $\rho^{-1}$ is replaced
+by $|v_i|^{-1}$.
+\end{lemma}
+\begin{proof}
+The first statement follows from $g\le C$, $G\ge0$ and $e^{4b^2G(x,x')}\le C|x-x'|^{-4b^2}$.
+For the integral, integrate the variables $v_i$, $i\notin\mathsf N$, one after the other.
+By H\"older's inequality and the rearrangement inequality,
+$\int f(v_i)\prod_{j\ne i}|v_i-v_j|^{-4b^2}\dd v_i\le\int f(v)|v|^{-4b^2(n-1)}\dd v$ for the
+radially decreasing majorant $f(v)=\max(|v|,6\rho)^{-d_i-4b^2}1_{\{|v|\le2\}}$, and the right-hand
+side is at most $C(1+\rho^{2-d_i-4b^2n})$. The remaining integral over the near variables is
+computed by scaling.
+\end{proof}
+
+\begin{lemma}[holomorphic averaging]\label{lem:hol}
+Let $\vth\in C_c^\infty(B(0,1))$ be radial with $\int\vth=1$ and $M_1(\vth)=\int\vth(u)|u|^2\dd u$,
+let $p\in\{0,1,2\}$, $0<3\rho\le R\le1$, $c\in C^6(\overline{B(y,\rho)})$, and let $H$ be
+holomorphic in $B(0,R)$ with $|H|\le M$. Then
+\begin{multline*}
+\Big|(-1)^p\!\int(\partial^p\vth_\rho)(u)\,c(y+u)H(u)\dd u-\sum_{k=0}^p\binom pk\partial^{p-k}c(y)\,H^{(k)}(0)
+-\rho^2M_1(\vth)\,\dbar c(y)\,H^{(p+1)}(0)\Big|\\
+\le C\|c\|_{C^6}M\rho^2R^{-p}.
+\end{multline*}
+\end{lemma}
+\begin{proof}
+First let $p=0$ and assume only $2\rho\le R$. Write $H(u)=\sum_jH_ju^j$ with $|H_j|\le MR^{-j}$.
+Because $\vth_\rho$ is radial, $\int\vth_\rho(u)u^jc(y+u)\dd u$ only sees the Taylor monomials
+$u^i\bar u^{i+j}$ of $c$: it equals $c(y)+O(\rho^2)$ for $j=0$, $\rho^2M_1\dbar c(y)+O(\rho^4)$
+for $j=1$, and it is $O(\rho^{2j})$ for $j=2,3$ and $O(\rho^{j+4})$ for $j\ge4$ (subtract the
+Taylor polynomial of degree $3$), with constants bounded by $C\|c\|_{C^4}$ uniformly in $j$.
+Summing over $j$ gives the claim with the error $CM(\rho^2+\rho^4R^{-2})\le CM\rho^2$. For
+$p\ge1$ integrate by parts,
+$(-1)^p\int(\partial^p\vth_\rho)cH=\sum_k\binom pk\int\vth_\rho\,\partial^{p-k}c\,H^{(k)}$, and
+apply the case $p=0$, with $R$ replaced by $2R/3$, to $H^{(k)}$, which is bounded by
+$k!M(R/3)^{-k}$ on $B(0,2R/3)$. The terms
+$\rho^2M_1\dbar\partial^{p-k}c(y)H^{(k+1)}(0)$ with $k<p$ are bounded by $CM\rho^2R^{-p}$.
+\end{proof}
+
+\subsection{Convergence and the chain rule}
+\begin{lemma}[convergence]\label{lem:conv}
+Let $12b^2<1$ and let $Q$ have weight at most $3$. Then $\cP^\rho_\sigma[Q]$ converges
+uniformly on $K$, as $\rho\to0$, to a continuous function $\cP_\sigma[Q]$, and
+$|\cP^\rho_\sigma[Q]-\cP_\sigma[Q]|\le C\rho^{1-12b^2}$. Moreover
+$\cP_\sigma[1]=\cG_\sigma$ and $2b\sigma\,\cP_\sigma[p_1]=\partial\cG_\sigma$.
+\end{lemma}
+\begin{proof}
+Let $\rho'<\rho$ and write $\chi_i=\chi((w_i-y)/\rho)$, $\chi'_i=\chi((w_i-y)/\rho')$. In
+\eqref{Pdef}, $\prod_i\chi_i-\prod_i\chi'_i=\sum_j\prod_{i<j}\chi'_i\,(\chi_j-\chi'_j)\prod_{i>j}\chi_i$,
+and $\chi_j-\chi'_j$ is radial in $v_j=w_j-y$, bounded and supported in $|v_j|\le8\rho$. Each
+monomial of $\Delta^n[Q_\cdot(y)]$ is a product over $i$ of factors
+$\partial^l\beta_{w_i}(y)=b\tau_il!\,v_i^{-l-1}+(\text{smooth in }v_i)$, with weights
+$d_i\ge1$, $\sum_id_i\le3$. We consider the weight $d_j$ of the vertex $j$.
+
+If $d_j=3$ then $n=1$, and by \eqref{gexp} the function multiplying
+$(\chi_j-\chi'_j)v^{-3}|v|^{-4b^2\sigma\tau}$ has an expansion of order $1$ with exponent
+$\beta_0$; the polynomial part integrates to zero by rotation and the rest is bounded by
+$C\int_{|v|\le8\rho}|v|^{-3-4b^2+1+\beta_0}\dd v=C\rho^{\beta_0-4b^2}=C\rho^{1-12b^2}$. The
+parts of the kernel of the form $v^{-2}\times(\text{smooth})$ are treated in the same way,
+using only the constant term of the expansion, and give $C\rho^{1-4b^2}$; the parts of the
+form $v^{-1}\times(\text{smooth})$ are absolutely integrable and give $C\rho^{1-4b^2}$.
+
+If $d_j=2$, there is at most one other vertex, of weight $1$. Integrating over it first gives,
+by Lemma~\ref{lem:H} (or by \eqref{gexp} if $n=1$), a function $h(v_j)$ with
+$|h(v_j)-h(0)|\le C|v_j|^{\beta_0}$ multiplying $(\chi_j-\chi_j')v_j^{-2}|v_j|^{-4b^2\sigma\tau_j}$,
+and the same argument gives $C\rho^{\beta_0-4b^2}$. The parts of the kernel of the form
+$v_j^{-1}\times(\text{smooth})$ are absolutely integrable.
+
+If $d_j=1$ and all other weights are $1$, the integral converges absolutely and is bounded by
+$C\int_{|v_j|\le8\rho}|v_j|^{-1-4b^2}\dd v_j=C\rho^{1-4b^2}$. If $d_j=1$ and another vertex
+$i$ has weight $2$ (so $n=2$), integrate over $v_j$ first: this gives a function $h(v_i)$ as
+in Lemma~\ref{lem:H}, with $|h(v_i)-h(0)|\le C|v_i|^{\beta_0}$ and, in addition,
+$|h|\le C\rho^{1-8b^2}$ because of the restriction $|v_j|\le8\rho$. The integral of
+$\chi(v_i/\rho'')v_i^{-2}|v_i|^{-4b^2\sigma\tau_i}h(v_i)$, $\rho''\in\{\rho,\rho'\}$, over
+$|v_i|\le\rho$ is bounded by $C\rho^{\beta_0-4b^2}$ by rotation, and over $|v_i|>\rho$ by
+$C\rho^{1-8b^2}\rho^{-4b^2}$.
+
+Thus $|\cP^\rho_\sigma[Q]-\cP^{\rho'}_\sigma[Q]|\le C\rho^{1-12b^2}$ uniformly on $K$, and
+each $\cP^\rho_\sigma[Q]$ is continuous. The formula for $\cP_\sigma[p_1]$ is \eqref{hier}
+with $m=1$, whose integral converges absolutely.
+\end{proof}
+
+\begin{lemma}[chain rule]\label{lem:chain}
+Let $12b^2<1$ and $Q\in\{1,p_1,p_1^2,p_2\}$. Then
+$\cP^\rho_\sigma[Q]\in C^1(\operatorname{int}K)$ and
+\[
+\sup_K\big|\partial_y\cP^\rho_\sigma[Q]-\cP^\rho_\sigma[DQ+2b\sigma p_1Q]\big|\le C\rho^{1-12b^2}.
+\]
+Consequently $\partial\cP_\sigma[Q]=\cP_\sigma[DQ+2b\sigma p_1Q]$ in the sense of
+distributions on $\operatorname{int}K$.
+\end{lemma}
+\begin{proof}
+Differentiate \eqref{Pdef} under the integral; on the support of $\prod\chi_i$ the points
+$w_i$ are at distance at least $6\rho$ from $y$. The derivative falls on three places.
+
+(1) On $\Delta^n[Q_\cdot(y)]$: since $a(z;y)$ depends on $y$ only through $\bar y$,
+$\partial_y[\partial_z^kA_S(z)|_{z=y}]=\partial_z^{k+1}A_S(z)|_{z=y}$, which gives
+$\Delta^n[(DQ)_\cdot(y)]$.
+
+(2) On $\cG$: by \eqref{hier} with $y_1=y$,
+$\partial_y\cG=2b\sigma A_{\{1,\dots,n\}}(y)\cG-\lambda\sum_\tau\int2b\sigma\beta_u(y)\cG(\dots,(u,\tau))\dd u$.
+On the other hand, because $A_S=A_\emptyset+\sum_{i\in S}\beta_{w_i}$,
+\[
+\Delta^n[(p_1Q)_\cdot]=A_{\{1,\dots,n\}}(y)\,\Delta^n[Q_\cdot]+\sum_{i=1}^n\beta_{w_i}(y)\,\Delta^{n-1}_{(i)}[Q_\cdot],
+\]
+where $\Delta^{n-1}_{(i)}$ refers to the vertices other than $i$. Inserting this into
+$\cP^\rho_\sigma[2b\sigma p_1Q]$ and renaming $w_i=u$ in the last sum, one finds that the terms
+of (2) reproduce $\cP^\rho_\sigma[2b\sigma p_1Q]$ except that the new vertex $u$ is integrated
+over all of $\D$ instead of carrying the factor $\chi((u-y)/\rho)$. The difference is
+\[
+E_2=\sum_n\frac{(-\lambda)^{n+1}}{n!}\sum_{\tau}\iint\prod_{i\le n}\chi_i\;\bar\chi\big(\tfrac{u-y}\rho\big)\,
+2b\sigma\beta_u(y)\,\cG\big((y,\sigma),(w_i,\tau_i)_i,(u,\tau)\big)\Delta^n[Q_\cdot(y)]\dd w\dd u .
+\]
+Here $|\beta_u(y)|\le C|u-y|^{-1}$ with $|u-y|\le8\rho$, and $\Delta^n[Q_\cdot]$ has total weight
+at most $2$ on vertices at distance at least $6\rho$. By Lemma~\ref{lem:size},
+$|E_2|\le C\rho^{1-4b^2}(1+\rho^{-8b^2})\le C\rho^{1-12b^2}$.
+
+(3) On the cutoffs: $\partial_y\chi_j=-\rho^{-1}(\partial\chi)(v_j/\rho)$, and
+$\partial\chi$ has spin $-1$ and is supported in $6\le|v|\le8$. This gives
+\[
+E_1=\sum_{n\ge1}\frac{(-\lambda)^n}{n!}\sum_\tau\sum_j\int\Big(\!-\rho^{-1}(\partial\chi)\big(\tfrac{v_j}\rho\big)\Big)
+\prod_{i\ne j}\chi_i\;\cG\,\Delta^n[Q_\cdot(y)]\dd w .
+\]
+Let $d_j\le2$ be the weight of the vertex $j$ in a monomial of $\Delta^n[Q_\cdot]$. Its most
+singular part in $v_j$ is a constant times $v_j^{-d_j}$, so the kernel in $v_j$ is
+$\rho^{-1-d_j}\mathsf k(v_j/\rho)$ with $\mathsf k(v)=(\partial\chi)(v)v^{-d_j}$ of spin
+$-1-d_j$. If $d_j=2$ (then $n=1$) Lemma~\ref{lem:SR} with $d=3$, order $1$ and $\beta=\beta_0$,
+together with \eqref{gexp}, gives $C\rho^{2-3-4b^2+1+\beta_0}=C\rho^{1-12b^2}$. If $d_j=1$,
+integrate first over the other vertex (if there is one; it has weight $1$) and use
+Lemma~\ref{lem:H}; then Lemma~\ref{lem:SR} with $d=2$, order $0$ and $\beta=\beta_0$ gives
+$C\rho^{\beta_0-4b^2}$. The less
+singular parts of the kernel are smaller by a factor $\rho$ and are estimated in the same way
+or by Lemma~\ref{lem:size}.
+
+Hence $\partial_y\cP^\rho_\sigma[Q]=\cP^\rho_\sigma[DQ+2b\sigma p_1Q]+E_1+E_2$ with
+$|E_1|+|E_2|\le C\rho^{1-12b^2}$. The last statement follows from Lemma~\ref{lem:conv}, the
+polynomial $DQ+2b\sigma p_1Q$ having weight at most $3$.
+\end{proof}
+
+\subsection{The theorems}
+\begin{theorem}[energy and momentum]\label{thm:E}
+Let $0<b^2<\frac14$, $\lambda>0$ and $\eta\in C_c^\infty(\D\setminus\supp f)$. Then
+\[
+\lim_{\rho\to0}\int\dbar\eta(x)\,\la T_2^\rho(x)F\ra\dd x=\int\partial\eta(y)\,\la\Theta_0(y)F\ra\dd y,\qquad
+\la\Theta_0(y)F\ra:=\pi\lambda(1+b^2)\big(\cG_+(y)+\cG_-(y)\big),
+\]
+where $\cG_\sigma$ is the continuous density of the measure $\la e_\sigma(\dd y)F\ra$. In other
+words $\dbar\la T^\rho_2F\ra\to\partial\la\Theta_0F\ra$ in $\cD'(\D\setminus\supp f)$ with
+$\Theta_0=\pi\lambda(1+b^2)(e_++e_-)$.
+\end{theorem}
+
+\begin{theorem}[the spin-3 current]\label{thm:F}
+Let $0<b^2<\frac1{12}$, $\lambda>0$, $\kappa\in\R$ and $\eta\in C_c^\infty(\D\setminus\supp f)$.
+Then, with the continuous functions $\cP_\sigma[\,\cdot\,]$ of Lemma~\ref{lem:conv} and
+$c_3(\kappa),c_2(\kappa)$ as in Lemma~\ref{lem:jet},
+\begin{equation}\label{F}
+\lim_{\rho\to0}\int\dbar\eta\,\la T_4^\rho F\ra\dd x
+=\int\partial\eta\,\la\Theta^\kappa_2F\ra\dd y-4\pi b^2\lambda\,(\kappa-\kst)\sum_{\sigma=\pm}\int\eta\,\cP_\sigma[p_1p_2]\dd y,
+\end{equation}
+\[
+\la\Theta^\kappa_2(y)F\ra:=\pi\lambda\sum_{\sigma=\pm}\Big\{c_3(\kappa)\,\cP_\sigma[p_1^2](y)+2b\sigma c_2(\kappa)\,\cP_\sigma[p_2](y)\Big\},
+\]
+and the difference between the two sides of \eqref{F} before the limit is $O(\rho^{1-12b^2})$.
+In particular, for $\kappa=\kst=b^2+3+b^{-2}$,
+\[
+\dbar\la T^\rho_4F\ra\ \longrightarrow\ \partial\la\Theta_2F\ra\qquad\text{in }\cD'(\D\setminus\supp f),
+\]
+where $\Theta_2$ is the field \eqref{Theta2} and
+$\la\wick{(\partial\varphi)^2e_\sigma}(y)F\ra:=\cP_\sigma[p_1^2](y)$,
+$\la\wick{\partial^2\varphi\,e_\sigma}(y)F\ra:=\cP_\sigma[p_2](y)$. For $\kappa\ne\kst$ the
+additional term is the anomaly
+$4\pi b^2\lambda(\kappa-\kst)\sum_\sigma\wick{\partial\varphi\,\partial^2\varphi\,e_\sigma}$ of
+Remark~\ref{rem:alg}, with
+$\la\wick{\partial\varphi\,\partial^2\varphi\,e_\sigma}(y)F\ra:=\cP_\sigma[p_1p_2](y)$.
+\end{theorem}
+Both theorems hold verbatim for the normalised expectations $\la\cdot\ra_\nu$. Since
+exponentials $F=e^{\varphi(f)}$ generate the correlation functions of $\varphi$ away from
+$x$, the theorems are the Ward identities expressing the conservation of the currents
+$(T_2,-\Theta_0)$ and $(T_4,-\Theta_2)$ in the measure $\nu$.
+
+\subsection{Proof of Theorem~\ref{thm:E}}
+Take $K$ containing a neighbourhood of $\supp\eta$. By \eqref{C2},
+$\int\dbar\eta\la T_2^\rho F\ra\dd x=-\pi\int\eta\la\partial\varphi_\rho J_\rho F\ra\dd x
+=-2\pi b\lambda\sum_\sigma\sigma\,I^{1,\sigma}_\rho$ with
+$I^{1,\sigma}_\rho:=\iint\eta(x)\theta_\rho(x-y)\la\partial\varphi_\rho(x)e_\sigma(\dd y)F\ra\dd x$.
+By Lemma~\ref{lem:contr} with $N=1$ (note that $\alpha_S(y+u)=s(u)+A^\rho_S(y+u)$) and
+\eqref{moll1},
+\[
+I^{1,\sigma}_\rho=\int_K\Big\{\cG_\sigma(y)\Big([\theta_\rho\st(\eta\,a(\cdot;y))](y)-\tfrac{b\sigma}2[\vth^1_\rho\st\partial\eta](y)\Big)
+-\lambda\sum_\tau\int_\D\cG\big((y,\sigma),(w,\tau)\big)\,[\theta_\rho\st(\eta\beta^\rho_w)](y)\dd w\Big\}\dd y .
+\]
+The first bracket is $\eta a_\sigma-\frac{b\sigma}2\partial\eta+O(\rho^2)$. In the integral
+over $w$, the region $|w-y|<6\rho$ contributes $O(\rho^{1-4b^2})$, since
+$|[\theta_\rho\st(\eta\beta^\rho_w)]|\le C/\rho$ and $|\cG|\le C|w-y|^{-4b^2}$. For
+$|w-y|\ge6\rho$, Lemma~\ref{lem:hol} with $p=0$, $H(u)=\beta_w(y+u)$ and $R=\min(|w-y|/2,r_0)$ gives
+$[\theta_\rho\st(\eta\beta_w)](y)=\eta(y)\beta_w(y)+O(\rho^2|w-y|^{-2})$, and the error
+integrates to $O(\rho^{2-4b^2})$. Finally
+$\int_{|w-y|<6\rho}|\beta_w(y)||\cG|\dd w\le C\rho^{1-4b^2}$, because $4b^2<1$. Hence, by
+\eqref{hier} for $m=1$,
+\begin{align*}
+I^{1,\sigma}_\rho&=\int\eta\,\Big[a_\sigma\cG_\sigma-\lambda\sum_\tau\int_\D\beta_w(y)\cG\big((y,\sigma),(w,\tau)\big)\dd w\Big]\dd y
+-\frac{b\sigma}2\int\partial\eta\,\cG_\sigma\dd y+O(\rho^{1-4b^2})\\
+&=-\frac{1+b^2}{2b\sigma}\int\partial\eta\,\cG_\sigma\dd y+O(\rho^{1-4b^2}),
+\end{align*}
+the bracket being $(2b\sigma)^{-1}\partial\cG_\sigma$. Multiplying by $-2\pi b\lambda\sigma$
+and summing over $\sigma$ proves the theorem. \qed
+
+\medskip
+The factor $1+b^2$ is one minus the conformal weight $-b^2$ of $e_\sigma$. The term $1$
+comes from the chain rule, and the term $b^2$ from the double pole, which appears here as the
+second term on the right of \eqref{moll1}.
+
+\subsection{Proof of Theorem~\ref{thm:F}}
+Take $K$ containing a neighbourhood of $\supp\eta$, and write \eqref{Ldef} in the form
+$L_\kappa[\eta;A]=\sum_{k=0}^3\partial^k\eta\,Q_k$, where $Q_k=Q_k(A,\partial A,\partial^2A)$ and
+\[
+Q_0=2p_1^3-6b\sigma p_1p_2+(b^2-\kappa)p_3,\quad Q_1=-3b\sigma p_1^2+(2b^2-\kappa)p_2,\quad
+Q_2=b^2p_1,\quad Q_3=-\tfrac{b\sigma(b^2+\kappa)}{12}.
+\]
+By \eqref{C4}, $\int\dbar\eta\,\la T^\rho_4F\ra\dd x=-2\pi b\lambda\sum_\sigma\sigma I^\sigma_\rho$ with
+\[
+I^\sigma_\rho:=\iint\eta(x)\Big\la\big\{2\theta_\rho(x-y)(\partial\varphi_\rho(x))^3
++\kappa(\partial\theta_\rho)(x-y)\,\partial^2\varphi_\rho(x)\big\}e_\sigma(\dd y)F\Big\ra\dd x .
+\]
+
+\begin{proposition}[reduction to composite fields]\label{prop:red}
+If $12b^2<1$, then
+\[
+I^\sigma_\rho=\int_K\sum_{k=0}^3\partial^k\eta(y)\,\cP^\rho_\sigma[Q_k](y)\dd y+O(\rho^{1-12b^2}).
+\]
+\end{proposition}
+\begin{proof}
+\emph{Step 1: representation.} By Lemma~\ref{lem:contr} with $N=3$, applied for each $x$ to
+$Q=X_1^3$ with $h=2\eta(x)\theta_\rho(x-\cdot)$ and to $Q=X_2$ with
+$h=\kappa\eta(x)(\partial\theta_\rho)(x-\cdot)$, then integrating over $x=y+u$ and using
+Lemma~\ref{lem:moll} with $A=A^\rho_S$ (again $\alpha_S(y+u)=s(u)+A^\rho_S(y+u)$),
+\begin{equation}\label{Irep}
+I^\sigma_\rho=\sum_{n=0}^3\frac{(-\lambda)^n}{n!}\sum_\tau\int_K\dd y\int_{\D^n}\dd w\;
+\cG\big((y,\sigma),(w_i,\tau_i)_{i\le n}\big)\,\Delta^n\big[\cL_\rho(A^\rho_\cdot)(y)\big].
+\end{equation}
+For $n\ge1$, $\Delta^n[\cL_\rho(A^\rho_\cdot)(y)]$ is a finite linear combination of terms
+\begin{equation}\label{term}
+\ft=\int(\partial^p\vth_\rho)(u)\,c(y+u)\prod_{i=1}^n\beta^\rho_{w_i}(y+u)^{e_i}\dd u,\qquad
+e_i\ge1,\quad\omega:=p+\sum_ie_i\le3,
+\end{equation}
+with $\vth\in\{\theta,\vth^1,\vth^2\}$ and $c$ equal to $\eta$ or $\partial\eta$ times a power
+of $a(\cdot;y)$. (For the term $-\kappa[\theta_\rho\st\partial(\eta\,\partial A)]$ use
+$\int(\partial\theta_\rho)\eta\,\partial\beta=-\int(\partial^2\theta_\rho)\eta\beta-\int(\partial\theta_\rho)(\partial\eta)\beta$.)
+
+\emph{Step 2: $n=0$.} As in the proof of Theorem~\ref{thm:D},
+$\cL_\rho(a(\cdot;y))(y)=L_\kappa[\eta;a(\cdot;y)](y)+O(\rho^2)$, which is the term $n=0$ of
+$\sum_k\partial^k\eta\,\cP^\rho_\sigma[Q_k]$ up to $O(\rho^2)$.
+
+\emph{Step 3: near and far vertices.} Write $v_i=w_i-y$, $\chi_i=\chi(v_i/\rho)$ and insert
+$1=\sum_{\mathsf N\subset\{1,\dots,n\}}\prod_{i\in\mathsf N}\bar\chi_i\prod_{i\notin\mathsf N}\chi_i$
+into \eqref{Irep}. For $|u|<\rho$ we have $|\beta^\rho_{w_i}(y+u)|\le C/\rho$, and if
+$|v_i|\ge6\rho$ then $\beta^\rho_{w_i}(y+u)=\beta_{w_i}(y+u)$ and
+$|\beta_{w_i}(y+u)|\le C/|v_i|$. Hence on the support of
+$\prod_{\mathsf N}\bar\chi_i\prod_{\mathsf N^c}\chi_i$,
+\begin{equation}\label{tbound}
+|\ft|\le C\rho^{-p}\prod_{i\in\mathsf N}\rho^{-e_i}\prod_{i\notin\mathsf N}|v_i|^{-e_i}.
+\end{equation}
+Assign the factor $\rho^{-p}$ to a vertex of $\mathsf N$ and apply Lemma~\ref{lem:size}. If
+$\mathsf N\ne\emptyset$, the contribution of $\ft$ is bounded as follows.
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+$n$&$\mathsf N$&bound\\\midrule
+$1$&$\{1\}$&$\rho^{2-\omega-4b^2}$\\
+$2$&$\{1,2\}$&$\rho^{4-\omega-12b^2}$\\
+$2$&$\{1\}$&$\rho^{2-p-e_1-4b^2}(1+\rho^{2-e_2-8b^2})$\\
+$3$&$|\mathsf N|=3,2,1$&$\rho^{3-24b^2}$, $\rho^{2-12b^2}$, $\rho^{1-4b^2}$\\\bottomrule
+\end{tabular}
+\end{center}
+All of these are $O(\rho^{1-12b^2})$ except in two cases:
+\begin{itemize}
+\item[(R1)] $n=1$, $\mathsf N=\{1\}$ and $\omega\in\{2,3\}$;
+\item[(R2)] $n=2$, $\mathsf N=\{1\}$ (or $\{2\}$), $p+e_1=2$ and $e_2=1$.
+\end{itemize}
+
+\emph{Step 4: case \textup{(R1)}.} Write
+$\beta^\rho_w(y+u)=2b\tau K_\rho(u-v)+b^{\mathrm{reg}}(u,v)$ with
+$b^{\mathrm{reg}}(u,v)=-b\tau\overline{(y+v)}/(1-(y+u)\overline{(y+v)})$, smooth with bounded
+derivatives. Expanding the power in \eqref{term}, $\ft$ is a sum of terms
+$\int(\partial^p\vth_\rho)(u)\,\tilde c(u,v)K_\rho(u-v)^{e'}\dd u$ with $\tilde c$ smooth and
+$\omega':=p+e'\le\omega$. Terms with $\omega'\le1$ are bounded by $C/\rho$ and contribute
+$O(\rho^{1-4b^2})$. For $\omega'\in\{2,3\}$ expand
+$\tilde c(u,v)=\tilde c(0,0)+\ell(u,v)+O(\rho^2)$ with $\ell$ linear in
+$u,\bar u,v,\bar v$. The leading term is $\tilde c(0,0)\,\rho^{-\omega'}\mathsf k^0(v/\rho)$ with
+\[
+\mathsf k^0(v)=\int(\partial^p\vth)(u)K_1(u-v)^{e'}\dd u ,
+\]
+which is bounded and has spin $-\omega'$, because $K_1$ has spin $-1$ and $\partial^p\vth$
+spin $-p$. The linear terms give kernels $\rho^{1-\omega'}\mathsf k(v/\rho)$ with spins
+$-\omega'\pm1$, and the remainder is $O(\rho^{2-\omega'})$. These are integrated against
+$\bar\chi(v/\rho)\,|v|^{-4b^2\sigma\tau}\tilde g(y,y+v)$. By Lemma~\ref{lem:SR} and
+\eqref{gexp}: for $\omega'=3$ the leading term gives
+$C\rho^{2-3-4b^2+1+\beta_0}=C\rho^{1-12b^2}$ (expansion of order $1$; spin $-3$), the linear
+terms give $C\rho^{2-2-4b^2+1}$ (order $0$, $\beta=1$; spins $-2,-4$), and the remainder
+$C\rho^{-1}\rho^{2-4b^2}$; for $\omega'=2$ the leading term gives $C\rho^{1-4b^2}$ (order $0$;
+spin $-2$) and the rest $C\rho^{-1}\rho^{2-4b^2}$. So the case (R1) contributes
+$O(\rho^{1-12b^2})$.
+
+\emph{Step 5: case \textup{(R2)}.} Here $\ft=\int(\partial^p\vth_\rho)(u)\,c(y+u)\,
+\beta^\rho_{w_1}(y+u)^{e_1}\beta_{w_2}(y+u)\dd u$ with $|v_1|<8\rho$, $|v_2|\ge6\rho$.
+Replace $\beta_{w_2}(y+u)$ by $\beta_{w_2}(y)$: the error is bounded by
+$C\rho^{-2}\cdot\rho|v_2|^{-2}$ and contributes, by Lemma~\ref{lem:size},
+$C\rho^{1-4b^2}\rho^{-8b^2}$. The main part is $\beta_{w_2}(y)$ times a one-vertex term of
+weight $2$ in $v_1$, which by Step 4 is $\tilde c(0,0)\rho^{-2}\mathsf k^0(v_1/\rho)$, of
+spin $-2$, plus $O(\rho^{-1})$; the latter contributes $C\rho^{1-4b^2}$. Integrating the
+leading part over $w_2$ first produces
+$\bar\chi(v_1/\rho)\rho^{-2}\mathsf k^0(v_1/\rho)|v_1|^{-4b^2\sigma\tau_1}h(v_1)$ with $h$ as
+in Lemma~\ref{lem:H} for $k(w_2)=\chi(v_2/\rho)\beta_{w_2}(y)/C$. By Lemma~\ref{lem:H} and
+Lemma~\ref{lem:SR} (order $0$, $\beta=\beta_0$) this contributes
+$C\rho^{\beta_0-4b^2}=C\rho^{1-12b^2}$.
+
+\emph{Step 6: all vertices far.} Let $\mathsf N=\emptyset$, so $|v_i|\ge6\rho$ for all $i$,
+and $R:=\min(\frac12\min_i|v_i|,r_0)\ge3\rho$, so that $B(y,R)\subset K'$. In \eqref{term}, $H(u):=\prod_i\beta_{w_i}(y+u)^{e_i}$ is
+holomorphic in $B(0,R)$ and bounded there by $M=C\prod_i|v_i|^{-e_i}$. By Lemma~\ref{lem:hol},
+\[
+(-1)^p\ft=\sum_{k=0}^p\binom pk\partial^{p-k}c(y)\,H^{(k)}(0)+\rho^2M_1(\vth)\,\dbar c(y)\,H^{(p+1)}(0)+E,\qquad
+|E|\le CM\rho^2R^{-p}.
+\]
+The first sum is what the Leibniz rule gives for $\partial^p(cH)$ at $y$ with holomorphic
+derivatives. Summing over the terms $\ft$, these sums add up to
+$\Delta^n[L_\kappa[\eta;A_\cdot](y)]=\sum_k\partial^k\eta(y)\Delta^n[(Q_k)_\cdot(y)]$, and their
+integral against $\prod_i\chi_i\,\cG$ is the term $n$ of $\sum_k\partial^k\eta\,\cP^\rho_\sigma[Q_k]$.
+It remains to bound the other two terms. Since $R^{-p}\le C\sum_j|v_j|^{-p}$, the error $E$
+is bounded by $C\rho^2$ times products $\prod|v_i|^{-d_i}$ with $\sum d_i\le3$, and by
+Lemma~\ref{lem:size} it contributes $C\rho^2(1+\rho^{-1-4b^2})$ for $n=1$,
+$C\rho^2\rho^{-8b^2}$ for $n=2$ and $C\rho^2$ for $n=3$. Similarly
+$|\rho^2\dbar c\,H^{(p+1)}(0)|\le C\rho^2R^{-p-1}M$ is bounded by $C\rho^2$ times products
+with $\sum d_i\le4$; for $n=2,3$ Lemma~\ref{lem:size} gives at most
+$C\rho^2\rho^{-1-8b^2}$, and for $n=1$, $\omega\le2$, it gives $C\rho^{1-4b^2}$. The only
+remaining case is
+
+\begin{itemize}
+\item[(R3)] $n=1$ and $\omega=3$. Here $H=\beta_w(y+\cdot)^{e}$ with $p+e=3$, and
+$H^{(p+1)}(0)$ equals $c_{p,e}(b\tau)^e\,v^{-4}$ up to $O(|v|^{-3})$.
+\end{itemize}
+The part $O(|v|^{-3})$ contributes $C\rho^{1-4b^2}$. For the part $v^{-4}$ we have to bound
+\[
+\rho^2\int\chi(v/\rho)\,v^{-4}\,\cG\big((y,\sigma),(y+v,\tau)\big)\dd v .
+\]
+The region $|v|\ge r_0$ gives $C\rho^2$. In the region $|v|<r_0$ we write
+$\cG=|v|^{-4b^2\sigma\tau}\tilde g(y,y+v)$. The integral with $\tilde g(y,y)$ in place of
+$\tilde g(y,y+v)$ vanishes by rotation, and the bound
+$|\tilde g(y,y+v)-\tilde g(y,y)|\le C|v|$ gives
+$C\rho^2\int_{|v|\ge6\rho}|v|^{-3-4b^2}\dd v\le C\rho^{1-4b^2}$.
+
+Steps 2 to 6 together prove the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+By Lemma~\ref{lem:jet}, with $W=\sum_{k=0}^2\partial^k\eta\,W_k(p_1,p_2)$ where
+$W_0=(\mathsf A_\sigma-3b\sigma-2b^3\sigma-4b^2c)p_1^2+(\mathsf B+b^2-\kappa-2b\sigma c)p_2$,
+$W_1=(b^2+2b\sigma c)p_1$ and $W_2=-c$, the identity \eqref{jet} reads, coefficient by
+coefficient in $\partial^k\eta$,
+\[
+Q_k=W_{k-1}+DW_k+2b\sigma p_1W_k-\delta_{k1}\big(\mathsf A_\sigma p_1^2+\mathsf Bp_2\big)
++\delta_{k0}\,2b\sigma(\kappa-\kst)\,p_1p_2\qquad(W_{-1}=W_3=0).
+\]
+The map $Q\mapsto\cP^\rho_\sigma[Q]$ is linear, so by Proposition~\ref{prop:red} and
+Lemma~\ref{lem:chain} (the $W_k$ are combinations of $1,p_1,p_1^2,p_2$),
+\begin{align*}
+I^\sigma_\rho&=\int\sum_{k=0}^2\Big\{\partial^{k+1}\eta\,\cP^\rho_\sigma[W_k]+\partial^k\eta\,\partial_y\cP^\rho_\sigma[W_k]\Big\}\dd y
+-\int\partial\eta\,\cP^\rho_\sigma[\mathsf A_\sigma p_1^2+\mathsf Bp_2]\dd y\\
+&\qquad+2b\sigma(\kappa-\kst)\int\eta\,\cP^\rho_\sigma[p_1p_2]\dd y+O(\rho^{1-12b^2}).
+\end{align*}
+The first integral is $\int\partial_y(\sum_k\partial^k\eta\,\cP^\rho_\sigma[W_k])\dd y=0$. By
+Lemma~\ref{lem:conv} the remaining terms converge, with the same rate, to
+$-\int\partial\eta\,\cP_\sigma[\mathsf A_\sigma p_1^2+\mathsf Bp_2]
++2b\sigma(\kappa-\kst)\int\eta\,\cP_\sigma[p_1p_2]$. Multiplying by $-2\pi b\lambda\sigma$,
+summing over $\sigma$, and using $2b\sigma\mathsf A_\sigma=c_3(\kappa)$,
+$\mathsf B=c_2(\kappa)$ gives \eqref{F}.
+\end{proof}
+
+\subsection{Remarks}
+\begin{remark}[the composite fields]\label{rem:fields}
+The functions $\cP_\sigma[Q]$ are limits of regularised composite fields: for $Q$ of weight at
+most $2$ one checks with Lemma~\ref{lem:rooted} and the argument of Lemma~\ref{lem:conv} that
+$\la Q(\partial\varphi_\rho(y),\partial^2\varphi_\rho(y))\,e_\sigma(\dd y)F\ra$ has a density
+which converges to $\cP_\sigma[Q](y)$. (On the disc the contraction of
+$\partial\varphi_\rho(y)$ with $e_\sigma(y)$ itself is the image-charge term in $a_\sigma$,
+because $K_\rho(0)=0$.) By Lemma~\ref{lem:chain},
+$\partial\wick{e_\sigma}=2b\sigma\wick{\partial\varphi\,e_\sigma}$ and
+$\partial\wick{\partial\varphi\,e_\sigma}=\wick{(\partial^2\varphi+2b\sigma(\partial\varphi)^2)e_\sigma}$
+hold in correlation functions with $F$.
+\end{remark}
+
+\begin{remark}[a numerical test]\label{rem:num}
+The first-order term in $\lambda$ of \eqref{F} is a statement about free correlation functions
+with two vertices, one of which lies in the support of $\eta$; it involves all the steps of the
+proof except the regularity of the interacting vertex functions, and it can be tested
+numerically. In the plane, with a vertex $e_\tau$ at the origin and a holomorphic background
+$a(z)=h_1+h_2z$, the free correlation function is $\cG(y)=E(y)|y|^{-4b^2\sigma\tau}$ with
+$\partial E=2b\sigma aE$, and the claim is that
+\[
+I(\rho):=\int\dd y\,\cG(y)\int\dd u\,\eta(y+u)\Big\{2\theta_\rho(u)\big(s(u)+A^\rho(y+u)\big)^3
++\kappa(\partial\theta_\rho)(u)\,\partial_u\big(s(u)+A^\rho(y+u)\big)\Big\},
+\]
+with $A^\rho(z)=a(z)+2b\tau K_\rho(z)$, converges to
+\[
+-\mathrm{p.v.}\!\int\partial\eta\;\cG\,\big[\mathsf A_\sigma(a+\beta)^2+\mathsf B(a+\beta)'\big]\dd y
++2b\sigma(\kappa-\kst)\,\mathrm{p.v.}\!\int\eta\;\cG\,(a+\beta)(a+\beta)'\dd y,\qquad\beta(z)=-\frac{b\tau}z .
+\]
+For $b=0.2$, $\sigma=+1$, $\theta=\frac5\pi(1-|u|^2)^4$ and a test function $\eta$ whose
+support contains the origin, the script \texttt{check\_twovertex.py} gives the following values
+of $|I(\rho)-\text{limit}|$:
+\begin{center}\small
+\begin{tabular}{lllll}\toprule
+$\rho$&$\tau=+$, $\kappa=\kst$&$\tau=+$, $\kappa=2$&$\tau=-$, $\kappa=\kst$&$\tau=-$, $\kappa=2$\\\midrule
+$0.16$&$1.2\cdot10^{-1}$&$9.2\cdot10^{-3}$&$5.9\cdot10^{-2}$&$1.3\cdot10^{-2}$\\
+$0.08$&$3.7\cdot10^{-2}$&$2.5\cdot10^{-3}$&$1.3\cdot10^{-2}$&$2.9\cdot10^{-3}$\\
+$0.04$&$1.1\cdot10^{-2}$&$6.5\cdot10^{-4}$&$2.9\cdot10^{-3}$&$6.3\cdot10^{-4}$\\
+$0.02$&$3.1\cdot10^{-3}$&$1.7\cdot10^{-4}$&$6.5\cdot10^{-4}$&$1.4\cdot10^{-4}$\\
+$0.01$&$9.1\cdot10^{-4}$&$4.4\cdot10^{-5}$&$1.5\cdot10^{-4}$&$3.1\cdot10^{-5}$\\\midrule
+limit&$2.1825-0.3451i$&$-0.0418+0.0043i$&$1.6087+1.5953i$&$0.8375-0.3825i$\\\bottomrule
+\end{tabular}
+\end{center}
+The differences decrease at a rate close to $\rho^{2-4b^2\sigma\tau}$, that is $\rho^{1.84}$ and
+$\rho^{2.16}$, which is the rate expected for smooth data (the exponents fitted from the last
+two rows are $1.79$, $1.96$, $2.14$, $2.17$). This confirms
+the constants of Lemmas~\ref{lem:moll} and~\ref{lem:jet}, the anomaly coefficient, and the
+absence of contact terms when two vertices meet.
+\end{remark}
+
+\begin{remark}[existence of $T_4$]\label{rem:T4}
+Theorem~\ref{thm:F} does not assert that $\la T^\rho_4(x)F\ra$ converges. By
+Lemma~\ref{lem:contr}, $\la(\partial\varphi_\rho(x))^4F\ra$ is a sum of integrals of
+$\cG((w_i,\tau_i)_{i\le n})$, $n\le4$, against products of kernels $K_\rho(x-w_i)^{e_i}$ of
+total weight $4$, and convergence requires an expansion of $\cG_\tau(w)$ at $w=x$ to second
+order with a H\"older remainder, and joint expansions of the two-, three- and four-point
+functions when several $w_i$ approach $x$ (for two points the kernel is homogeneous of
+degree $-4$ and the function of degree $-4b^2$ in four real dimensions, so that again the
+spin, here $-4$, decides). The hierarchy \eqref{hier-g} gives the required derivatives for
+small $b$, by differentiating along simultaneous translations of all points. We expect that
+this gives a continuous limit $\la T_4(x)F\ra$ for $b^2$ smaller than some explicit bound, but
+we have not written the argument. What Theorem~\ref{thm:F} shows without it is that every
+limit point of $\la T^\rho_4(\cdot)F\ra$ in $\cD'$ satisfies the conservation law.
+\end{remark}
+
+\begin{remark}[other domains]\label{rem:domains}
+The statements are local. In a general domain $U$, or on a torus or a cylinder, the free
+field restricted to a disc $B$ is the sum of an independent Dirichlet field on $B$ and a
+random harmonic function $\mathfrak h$, and conditionally on $\mathfrak h$ the measure in $B$
+has the form studied here with $\lambda$ replaced by $\lambda e^{2b\sigma\mathfrak h(y)}$ and
+$\partial\varphi$ by $\partial\varphi+\partial\mathfrak h$. The proofs go through with
+$a(z;y)$ replaced by $a(z;y)+\partial\mathfrak h(z)$, which is still holomorphic in $z$,
+provided the constants are controlled in terms of $\mathfrak h$ and $T_4$ is defined by normal
+ordering with respect to $-\log|x-y|$; in a general domain this differs from the plain powers
+by terms containing $\partial_x\partial_yr_U(x,y)|_{y=x}$. On the disc these terms vanish by
+\eqref{dr}, which is why the disc was chosen. This reduction is not written out. The
+constants in Theorems~\ref{thm:E} and~\ref{thm:F} depend on the domain and on $f$; nothing is
+claimed about infinite volume.
+\end{remark}
+
+\begin{remark}[larger $b$ and higher spins]\label{rem:higher}
+The restriction $b^2<\frac1{12}$ has two sources: the regular part $\tilde g$ of the two-point
+vertex function is shown to be $C^{1,\beta_0}$ with $\beta_0=1-8b^2$, and the argument needs
+$\beta_0>4b^2$; and three mutually close vertices of equal sign must be integrable against a
+kernel of weight $3$. Neither is a natural barrier. The function $\tilde g(y,y+v)$ is not
+smooth at $v=0$: it contains terms of the type $|v|^{2-8b^2}$, coming from a third vertex
+close to both points. For larger $b$, and for the currents of spin $5,7,\dots$, where kernels
+of weight $5,7,\dots$ occur, one needs the full expansion of the vertex functions at coinciding
+points, in which each term is a non-integer power of $|v|$ times a polynomial in $v,\bar v$;
+the rotation argument of Lemma~\ref{lem:SR} applies to each term as long as the degree of the
+polynomial is smaller than the spin of the kernel. Establishing such expansions is the
+analogue of the operator product expansions proved for the Liouville theory in \cite{KRV}
+and of the smoothness results of \cite{Oik}; for $b^2\ge\frac14$ even \eqref{hier-g} is no
+longer absolutely convergent.
+\end{remark}
+
+\section{Perturbative checks of factorised scattering}\label{sec:pert}
+
+This section is a computation in the loop expansion of Section~\ref{sec:lattice}, in the
+continuum.
+
+\emph{Tree level.} The vanishing of the tree amplitudes for $2\to4$, $2\to6$, $3\to5$ and for
+$3\to3$ at generic momenta (Section~\ref{sec:lattice}) is the statement (I2) at leading order.
+
+\emph{One loop.} Let $\Gamma$ be the connected amputated Euclidean four-point function of
+$\varphi$ at the on-shell momenta of a process $2\to2$ with rapidity difference $\theta$. With
+the rules of Section~\ref{sec:lattice}, in which the vertices are normal ordered so that there
+are no tadpoles, the graphs to one loop are the vertex $-\lambda_4$ and the three bubbles:
+\[
+\Gamma=-\lambda_4+\frac{\lambda_4^2}2\sum_{c\in\{s,t,u\}}\int\frac{\dd^2q}{(2\pi)^2}\widehat G(q)\widehat G(K_c-q)
+=m^2\Big[-\frac{2g}\pi+\frac{2g^2}{\pi^2}\sum_c\beta(K_c^2/m^2)\Big]+O(g^3),
+\]
+where $\lambda_4=4gM=2gm^2/\pi$ and $\beta(P^2)=\int\dd^2q\,[(q^2+1)((q-P)^2+1)]^{-1}$. For
+Euclidean $P^2=4\sinh^2(\theta/2)$, the value in the $u$-channel, $\beta=\pi\theta/\sinh\theta$;
+at $P=0$, the $t$-channel, $\beta=\pi$; and the continuation to the $s$-channel
+$P^2=-4\cosh^2(\theta/2)$ is $\beta=\pi(i\pi-\theta)/\sinh\theta$. (These are checked
+numerically in \texttt{check\_smatrix.py}.) Hence
+\[
+\Gamma=m^2\Big[-\frac{2g}\pi+\frac{2g^2}\pi\Big(1+\frac{i\pi}{\sinh\theta}\Big)\Big]+O(g^3).
+\]
+The field $\varphi/\sqrt{2\pi}$ is canonically normalised, the flux factor in two dimensions
+is $4m^2\sinh\theta$, and the corrections to the mass and to the residue of the propagator are
+of order $g^2$ and enter the $S$-matrix at order $g^3$. Therefore
+\[
+S(\theta)=1+\frac{i(2\pi)^2\,\Gamma}{4m^2\sinh\theta}
+=1-\frac{2\pi i\,g}{\sinh\theta}+\frac{2\pi i\,g^2}{\sinh\theta}-\frac{2\pi^2g^2}{\sinh^2\theta}+O(g^3).
+\]
+This coincides with the expansion of
+\[
+S(\theta)=\frac{\sinh\theta-i\sin\pi p}{\sinh\theta+i\sin\pi p},\qquad p=\frac g{1+g}=g-g^2+\dots,
+\]
+to this order; in particular the term $2\pi ig^2/\sinh\theta$ tests the second coefficient of
+$p$. The truncated series is unitary to order $g^2$. With the three-loop mass and the
+four-loop vacuum energy of the notes on analyticity in $b$, this is the present extent of
+the perturbative evidence, obtained in the normalisation \eqref{lattice}, that the scaling
+limit is the theory (I3).
+
+\section{What is missing for integrability}\label{sec:missing}
+
+We list the steps between Theorems~\ref{thm:E}, \ref{thm:F} and the statements (I2), (I3), in
+the order in which they would have to be taken. None of them is carried out here.
+
+\begin{enumerate}
+\item \emph{The current as a field.} Existence and regularity of the correlation functions of
+$T_4$ and $\Theta_2$ themselves, with several insertions (Remark~\ref{rem:T4}). This looks
+accessible for small $b$ with the methods of Section~\ref{sec:np}.
+\item \emph{All $b<1$ and all odd spins.} By \cite{FF} the densities $T_{s+1}$ exist at the
+level of the free-field algebra for every odd $s$. The non-perturbative statement needs the
+expansions of the vertex functions at coinciding points described in
+Remark~\ref{rem:higher}. For $b\ge1$, where the model needs the additional renormalisation of
+\EX, nothing is known.
+\item \emph{Infinite volume.} The constants in Section~\ref{sec:np} depend on the volume
+through the crude bound $g\le C$. One needs bounds on the vertex functions divided by $Z$
+which are uniform in the volume, and the decay of their truncated versions. For $b^2<\frac12$
+this should follow from the correlation inequalities and the mass gap of \SG, \EX\ and
+\cite{ABBD}, but it has to be done.
+\item \emph{Operators.} After Osterwalder--Schrader reconstruction one needs
+$T_4(t,x)$, $\Theta_2(t,x)$ as local operator-valued distributions satisfying the continuity
+equation, and the charges $Q_{\pm3}$ as operators commuting with the Hamiltonian and the
+momentum. This requires growth bounds for the currents which are not available.
+\item \emph{One-particle states.} A particle interpretation requires an isolated mass shell.
+The notes on analyticity prove an upper bound on the mass gap and a lower bound on the
+two-point function, not the existence of an isolated one-particle hyperboloid. Given it,
+Lorentz covariance forces $Q_{\pm3}|\theta\ra=q_3e^{\pm3\theta}|\theta\ra$, and one has to show
+$q_3\ne0$; to lowest order $q_3\propto m^3$.
+\item \emph{Asymptotic states and factorisation.} Additivity of local charges on
+Haag--Ruelle scattering states gives the conservation of $\sum_ie^{\pm\theta_i}$ and
+$\sum_ie^{\pm3\theta_i}$. The conclusion that there is no particle production and that the
+$S$-matrix factorises is the argument of \cite{ShW,Parke}; a version in the framework of
+general quantum field theory is due to Iagolnitzer \cite{Iag} and needs analyticity
+(macrocausality) properties as an input.
+\item \emph{The $S$-matrix.} Unitarity, crossing and analyticity determine the two-particle
+$S$-matrix up to CDD factors. Selecting
+$\frac{\sinh\theta-i\sin\pi p}{\sinh\theta+i\sin\pi p}$ with $p=b^2/(1+b^2)$ requires
+non-perturbative input beyond the one-loop computation of Section~\ref{sec:pert}, for example
+the comparison of finite-volume energies with the thermodynamic Bethe ansatz, or the
+identification of the Euclidean correlation functions with the convergent form factor series
+of \cite{Koz,KS}.
+\end{enumerate}
+An alternative to steps 4--7 would be to bypass scattering theory: to prove directly that the
+Schwinger functions of $\nu$ in infinite volume coincide with those constructed in
+\cite{Koz,KS}, for instance through the finite-volume Hamiltonian of \cite{GGV} and its
+conserved charges. Conservation laws such as Theorem~\ref{thm:F}, in the cylinder geometry,
+are the natural first input for this as well.
+
+\appendix
+\section{Scripts}\label{app:scripts}
+The following Python scripts (with their output logs) accompany these notes.
+\begin{itemize}
+\item \texttt{ope\_currents.py}: free-field operator products for both signs $\sigma$;
+$\kst$, $\Theta_2$, the coefficients of $T_6$ and their invariance under $b\to1/b$, absence of
+currents of weight $3$ and $5$ (Proposition~\ref{prop:alg}).
+\item \texttt{check\_identity.py}: the jet identity \eqref{jet} for both signs and general
+$\kappa$, the coefficients of $\Theta_2$, the constants $\int\theta m^j=\frac1{j+1}$ and
+$\int u^3\partial\theta\,\partial(m/u)=\frac12$, and the mollifiers $\vth^j$ of
+Lemma~\ref{lem:moll} for $\theta=\frac5\pi(1-|u|^2)^4$, tested on a non-holomorphic function.
+\item \texttt{check\_local.py}: numerical check of \eqref{moll3} for polynomial $\eta$ and
+holomorphic polynomial $A$, both signs (agreement to $10^{-7}$).
+\item \texttt{check\_twovertex.py}: the end-to-end test of Remark~\ref{rem:num}: the
+point-split functional with a second vertex inside the support of the test function, both
+signs, $\kappa=\kst$ and $\kappa\ne\kst$.
+\item \texttt{check\_tree.py}: tree amplitudes with six and eight legs in the continuum, and
+the lattice amplitude of Table~\ref{tab:lattice}.
+\item \texttt{check\_smatrix.py}: the bubble integrals and the comparison of the one-loop
+$S$-matrix with the exact one.
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem[S]{S} \emph{A susceptibility deficit for the two-dimensional sinh--Gordon field},
+manuscript supplied with an earlier question (file \texttt{shgcrit.tex}).
+\bibitem[E]{E} \emph{The continuum sinh--Gordon field for all $b>0$: existence of the limit,
+Euclidean invariance, non-Gaussianity, and freezing for $b>1$}, working notes, 4 December 2026.
+\bibitem{ABBD} O.~Abdelghani, R.~Bauerschmidt, T.~Bodineau and B.~Dagallier,
+\emph{Log-Sobolev inequality for the sinh-Gordon model}, arXiv:2609.28091.
+\bibitem{AFZ} A.~E.~Arinshtein, V.~A.~Fateev and A.~B.~Zamolodchikov, \emph{Quantum
+$S$-matrix of the $(1+1)$-dimensional Todd chain}, Phys. Lett. B \textbf{87} (1979), 389--392.
+\bibitem{Ber} N.~Berestycki, \emph{An elementary approach to Gaussian multiplicative chaos},
+Electron. Commun. Probab. \textbf{22} (2017), no.~27.
+\bibitem{BT} A.~G.~Bytsko and J.~Teschner, \emph{Quantization of models with non-compact
+quantum group symmetry: modular XXZ magnet and lattice sinh-Gordon model}, J. Phys. A
+\textbf{39} (2006), 12927--12981; arXiv:hep-th/0602093.
+\bibitem{CH} B.~Cercl\'e and Y.~Huang, \emph{Ward identities in the $\mathfrak{sl}_3$ Toda
+conformal field theory}, Comm. Math. Phys. (2022), doi:10.1007/s00220-022-04370-5;
+arXiv:2105.01362.
+\bibitem{DKM} S.~\'E.~Derkachov, K.~K.~Kozlowski and A.~N.~Manashov, \emph{On the separation
+of variables for the modular XXZ magnet and the lattice sinh-Gordon models}, Ann. Henri
+Poincar\'e \textbf{20} (2019); arXiv:1806.04487.
+\bibitem{EY} T.~Eguchi and S.-K.~Yang, \emph{Deformations of conformal field theories and
+soliton equations}, Phys. Lett. B \textbf{224} (1989), 373--378.
+\bibitem{FV} L.~D.~Faddeev and A.~Yu.~Volkov, \emph{Hirota equation as an example of an
+integrable symplectic map}, Lett. Math. Phys. \textbf{32} (1994), 125--135.
+\bibitem{FF} B.~Feigin and E.~Frenkel, \emph{Integrals of motion and quantum groups}, in:
+Integrable systems and quantum groups, Lecture Notes in Math. \textbf{1620}, Springer, 1996,
+349--418; arXiv:hep-th/9310022.
+\bibitem{Fl} R.~Flume, \emph{Anomalies of currents in the quantized sine-Gordon equation},
+preprint DESY 75/33 (1975).
+\bibitem{GMSVZ} B.~Gabai, D.~Maz\'a\v c, A.~Shieber, P.~Vieira and Y.~Zhou, \emph{No particle
+production in two dimensions: recursion relations and multi-Regge limit}, arXiv:1803.03578.
+\bibitem{GGV} C.~Guillarmou, T.~S.~Gunaratnam and V.~Vargas, \emph{2d sinh-Gordon model on the
+infinite cylinder}, arXiv:2405.04076.
+\bibitem{Hir} R.~Hirota, \emph{Nonlinear partial difference equations. III. Discrete
+sine-Gordon equation}, J. Phys. Soc. Japan \textbf{43} (1977), 2079--2086.
+\bibitem{Iag} D.~Iagolnitzer, \emph{Factorization of the multiparticle $S$ matrix in
+two-dimensional space-time models}, Phys. Rev. D \textbf{18} (1978), 1275--1285.
+\bibitem{Kah} J.-P.~Kahane, \emph{Sur le chaos multiplicatif}, Ann. Sci. Math. Qu\'ebec
+\textbf{9} (1985), 105--150.
+\bibitem{Koz} K.~K.~Kozlowski, \emph{On convergence of form factor expansions in the infinite
+volume quantum sinh-Gordon model in 1+1 dimensions}, Invent. Math. \textbf{233} (2023),
+725--827; arXiv:2007.01740.
+\bibitem{KS} K.~K.~Kozlowski and A.~Simon, \emph{Wightman axiomatics of the bootstrap
+construction of the 1+1 dimensional sinh-Gordon model}, arXiv:2511.10800.
+\bibitem{KN} P.~P.~Kulish and E.~R.~Nissimov, \emph{Anomalies of quantum currents in exactly
+solvable models}, Theor. Math. Phys. \textbf{29} (1976), 992--998.
+\bibitem{KRV} A.~Kupiainen, R.~Rhodes and V.~Vargas, \emph{Local conformal structure of
+Liouville quantum gravity}, Comm. Math. Phys. \textbf{371} (2019), 1005--1069;
+arXiv:1512.01802.
+\bibitem{LS} J.~H.~Lowenstein and E.~R.~Speer, \emph{Existence of conserved currents in the
+perturbative sine-Gordon and massive Thirring models}, Comm. Math. Phys. \textbf{63} (1978),
+97--112.
+\bibitem{Oik} J.~Oikarinen, \emph{Smoothness of correlation functions in Liouville conformal
+field theory}, Ann. Henri Poincar\'e \textbf{20} (2019), 2377--2406.
+\bibitem{Parke} S.~Parke, \emph{Absence of particle production and factorization of the
+$S$-matrix in $1+1$ dimensional models}, Nucl. Phys. B \textbf{174} (1980), 166--182.
+\bibitem{RV} R.~Rhodes and V.~Vargas, \emph{Gaussian multiplicative chaos and applications: a
+review}, Probab. Surv. \textbf{11} (2014), 315--392.
+\bibitem{SY} R.~Sasaki and I.~Yamanaka, \emph{Virasoro algebra, vertex operators, quantum
+sine-Gordon and solvable quantum field theories}, Adv. Stud. Pure Math. \textbf{16} (1988),
+271--296.
+\bibitem{ShW} R.~Shankar and E.~Witten, \emph{$S$ matrix of the supersymmetric nonlinear
+$\sigma$ model}, Phys. Rev. D \textbf{17} (1978), 2134--2143.
+\bibitem{Zam} A.~B.~Zamolodchikov, \emph{Integrable field theory from conformal field theory},
+Adv. Stud. Pure Math. \textbf{19} (1989), 641--674.
+\end{thebibliography}
+\end{document}

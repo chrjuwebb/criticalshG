@@ -1,0 +1,1382 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\nub}{\nu_{b,\mu}}
+\newcommand{\SG}{\textup{[S]}}
+\newcommand{\EX}{\textup{[E]}}
+\newcommand{\mph}{m_{\mathrm{ph}}}
+\newcommand{\gE}{\gamma_{\mathrm E}}
+\newcommand{\clat}{c_{\mathrm{lat}}}
+\newcommand{\Jreg}{J_{\mathrm{reg}}}
+\newcommand{\Jsing}{J_{\mathrm{sing}}}
+\newcommand{\wick}[1]{{:}\,#1\,{:}}
+\emergencystretch=3em
+\title{Is the sinh--Gordon model analytic in $b$ at $b=0$?\\[3pt]
+\large Rigorous bounds for the free energy and the mass, loop checks of the exact formulas,\\
+and an obstruction for local observables}
+\author{Working notes}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the two-dimensional sinh--Gordon model with interaction
+$\frac{\mu}{4b^2}\wick{\cosh(2b\varphi)}$, in the lattice normalisation of the note \SG, as
+$b\to0$ with $\mu$ fixed. In the variable $g=b^2$ this is the loop expansion around the free
+field of mass $(2\pi\mu)^{1/2}$, and $g<0$ is the sine--Gordon model. The notes contain four
+things.
+(1)~\emph{Rigorous bounds.} The free energy density $\cE$ relative to the massless free field
+satisfies $e^{-r(g)}\cE_1\le\cE\le\cE_1$ for $g<\frac12$, where $\cE_1$ is an explicit one-loop
+expression and $r(g)=\frac73\zeta(3)g^3+O(g^5)$. Hence $\cE-\mu/(4b^2)$ has a limit and a
+derivative in $b^2$ at $b=0$, with explicit values and an explicit error $O(b^4)$. Moreover
+$\mph^2\le2\pi\mu\la\wick{\cosh2b\varphi}\ra\le(1+b^2)\,m_g^2$ for the physical mass $\mph$,
+where $m_g$ is the one-loop mass, and $\mph^2\le(1+4b^3)m_g^2$ for $b^2\le\frac1{10}$.
+(2)~\emph{Loop checks.} We compute the pole mass through three loops and the vacuum energy
+through four loops and find exact agreement with Al.~Zamolodchikov's mass formula and with
+the Destri--De~Vega bulk energy, translated into the present normalisation. The formula of
+Lukyanov--Zamolodchikov and Fateev--Lukyanov--Zamolodchikov--Zamolodchikov for one-point
+functions is checked at two loops.
+(3)~\emph{Analytic structure of the exact formulas.} The mass is analytic for $|b^2|<1$ and the
+subtracted bulk energy for $|b^2|<\frac12$. One-point functions of $\wick{e^{2\alpha\varphi}}$
+with $2\alpha/b\notin\Z$, for example the renormalised variance $\la\wick{\varphi^2}\ra$, are
+\emph{not} analytic at $b=0$. We show that $\la\wick{\varphi^2}\ra$ is an analytic function in
+$|b^2|<1$ minus the explicit series $\sum_{k\ \mathrm{odd}}[2b^{-2}\psi'(1+kb^{-2})-2/k]$; its
+Taylor coefficients grow like Bernoulli numbers, it is Borel summable, and its continuation
+differs from the sine--Gordon function by a Lambert series in $e^{-2\pi i/b^2}$ with a natural
+boundary on $b^2<0$.
+(4)~\emph{Finite volume.} For the torus with one site the free energy is not analytic at $b=0$,
+with an obstruction of size $e^{-\mu_\eps V/(2b^2)}$, where $V$ is the volume; the mechanism, the
+zero mode, is present on every finite torus.
+A proof of analyticity at $b=0$ for the free energy or the mass is \emph{not} obtained. Item
+(3) shows that no argument which treats all local observables alike can give one, and that
+Borel summability is the natural general statement.
+\end{abstract}
+
+\section{Overview}
+\subsection{Setting and normalisation}
+We consider the lattice sinh--Gordon model of \cite{ABBD}, in the notation of \SG\ and of the
+notes \EX. Let $\Lambda=\Lambda_{\eps,L}=(\eps\Z/L\Z)^2$
+with $L/\eps\in\N$, $V=L^2$, $\int f\dd x=\eps^2\sum_xf(x)$, $(f,h)=\int fh\dd x$, and
+$A=-(2\pi)^{-1}\Delta_\eps$, so that $(\varphi,A\varphi)=\frac1{2\pi}\sum_{x\sim y}
+(\varphi_x-\varphi_y)^2$. Throughout
+\[
+   0<b<1,\qquad g=b^2,\qquad p=\frac{g}{1+g},\qquad \mu_\eps=\mu\,\eps^{2g},
+\]
+and the sinh--Gordon measure is
+\begin{equation}\label{eq:nu}
+ \nu_{\eps,L}(\dd\varphi)=\frac1{Z_{\eps,L}(\mu)}\exp\Big[-\frac12(\varphi,A\varphi)
+   -\frac{\mu_\eps}{4g}\int\cosh(2b\varphi(x))\dd x\Big]\dd\varphi .
+\end{equation}
+With $\psi=b\varphi$ the weight is $\exp(-\mathcal S(\psi)/g)$,
+$\mathcal S(\psi)=\frac12(\psi,A\psi)+\frac{\mu_\eps}4\int\cosh2\psi$, so $g$ plays the role of
+Planck's constant and the expansion in $g$ at fixed $\mu$ is the loop expansion. Formally
+$\frac{\mu}{4g}\wick{\cosh(2b\varphi)}=\frac{\mu}{4g}+\frac\mu2\wick{\varphi^2}+\frac{\mu
+g}{6}\wick{\varphi^4}+\dots$, so the limit $b\to0$ is the free field with covariance
+$(A+\mu)^{-1}$, that is, with mass squared $2\pi\mu$. Negative $g=-\beta^2$ gives the
+sine--Gordon interaction $\frac{\mu}{4\beta^2}(1-\wick{\cos2\beta\varphi})$ in the scaling of
+Debye--H\"uckel theory.
+
+\begin{remark}[The subtraction]\label{rem:sub}
+The constant term $\mu/(4g)$ is the reason to replace $\cosh$ by $\cosh-1$. With the lattice
+normalisation the subtraction has to be made \emph{outside} the Wick factor: the interaction
+should be $\frac{\mu}{4g}\big(\eps^{2g}\cosh(2b\varphi)-1\big)$. The interaction
+$\frac{\mu_\eps}{4g}(\cosh(2b\varphi)-1)$ differs from the one in \eqref{eq:nu} by the constant
+$\mu\eps^{2g}/(4g)$ per unit volume, which tends to $0$ as $\eps\to0$ for every fixed $b>0$,
+so it does not remove the pole of the continuum free energy at $b=0$. Below, $\cE$ denotes the
+free energy of \eqref{eq:nu} and $F=\cE-\mu/(4g)$ the subtracted one. The measure, and with it
+the mass and all correlation functions, is the same for all three interactions.
+\end{remark}
+
+\emph{Free energy.} Let $Z^G_{\eps,L}(M)=\int\exp[-\frac12(\varphi,(A+M)\varphi)]\dd\varphi$ and
+\[
+ \gamma_\eps(M)=\frac12\int_{[-\pi/\eps,\pi/\eps]^2}\log\Big(1+\frac{2\pi M}{\hat k^2}\Big)
+  \frac{\dd^2k}{(2\pi)^2},\qquad \hat k^2=\frac4{\eps^2}\sum_{i=1,2}\sin^2\frac{\eps k_i}2 .
+\]
+We define
+\begin{equation}\label{eq:Edef}
+  \cE_{\eps,L}(\mu)=-\frac1V\log\frac{Z_{\eps,L}(\mu)}{Z^G_{\eps,L}(1)}+\gamma_\eps(1),\qquad
+  K_{\eps,L}(\mu)=\mu_\eps\,\la\cosh(2b\varphi(0))\ra_{\nu_{\eps,L}} .
+\end{equation}
+The number $\gamma_\eps(1)$ is the infinite-volume free energy of the Gaussian field with mass
+parameter $M=1$ relative to the massless one, so $\cE$ is the free energy density relative to
+the massless free field; the choice $M=1$ is immaterial in the limit. $K$ is $\mu$ times the
+expectation of the Wick-ordered field $\wick{\cosh(2b\varphi)}$ in the lattice normalisation.
+
+\emph{One-loop quantities.} Let
+\begin{equation}\label{eq:gap}
+  M_g=\mu^{\frac1{1+g}}\Big(\frac{16}{\pi}\Big)^{\frac g{1+g}},\qquad m_g=(2\pi M_g)^{1/2},
+  \qquad \cE_1=\frac{(1+g)M_g}{4g},
+\end{equation}
+\begin{equation}\label{eq:r}
+  r(g)=\frac1{4g}\int_0^\infty\!\big[\cosh(4gK_0(\rho))-1-8g^2K_0(\rho)^2\big]\rho\dd\rho
+     =\frac73\zeta(3)\,g^3+10.38\,g^5+\dots,
+\end{equation}
+where $K_0$ is the modified Bessel function. $M_g$ solves the gap equation
+$M=\mu(2\pi M)^{-g}e^{2gc_*}$ with $c_*=\frac52\log2$ the constant of the lattice Green function
+(Lemma~\ref{lem:lat}); equivalently $m_g^{2+2g}=2\pi\mu\,32^{\,g}$. It is the mass parameter for
+which the quadratic part of the Wick-reordered interaction vanishes. The integral $r(g)$ is
+finite exactly for $g<\frac12$.
+
+\subsection{Rigorous results}
+\begin{theorem}[Free energy near $b=0$]\label{th:F}
+Let $0<b<1$, $\mu>0$, and let $(\eps,L)\to(0,\infty)$ with $L/\eps\in\N$.
+\begin{itemize}
+\item[\textup{(i)}] $\limsup\cE_{\eps,L}(\mu)\le\cE_1$.
+\item[\textup{(ii)}] If $g<\frac12$ and $L^{-2}\log\log(1/\eps)\to0$, then
+$\liminf\cE_{\eps,L}(\mu)\ge e^{-r(g)}\cE_1$.
+\item[\textup{(iii)}] Consequently, for $g\le\frac15$, every limit point $F$ of
+$\cE_{\eps,L}(\mu)-\mu/(4g)$ along such sequences satisfies
+\[
+   F_1(g)-M_g\,g^2\ \le\ F\ \le\ F_1(g),\qquad
+   F_1(g)=\cE_1-\frac\mu{4g}=\frac\mu4\cdot\frac{(1+g)e^{p\Lambda}-1}{g},\quad
+   \Lambda=\log\frac{16}{\pi\mu}.
+\]
+The function $F_1$ is real analytic for $g>-1$, and
+$F=\frac\mu4(1+\Lambda)+\frac\mu8\Lambda^2\,g+O(g^2)$ as $g\downarrow0$.
+\end{itemize}
+\end{theorem}
+The upper bound is the Gibbs variational principle with Gaussian trial measures. The lower
+bound comes from inserting a charge: a Cameron--Martin shift and Jensen's inequality give a
+closed inequality for $K$, namely \eqref{eq:star} below, and $\cE$ is recovered by integrating
+in $\mu$. The exact formulas of Section~\ref{sec:exact} give $\cE/\cE_1=1-\frac76\zeta(3)g^3+\dots$,
+while $e^{-r}=1-\frac73\zeta(3)g^3+\dots$; the lower bound is off by a factor two in the first
+correction, for a reason explained in Remark~\ref{rem:half}. The condition on $(\eps,L)$ in
+(ii) concerns only the zero mode of the torus.
+
+\begin{theorem}[The field $\wick{\cosh2b\varphi}$ and the mass]\label{th:K}
+Let $0<b<1$ and $\mu>0$.
+\begin{itemize}
+\item[\textup{(i)}] \emph{Finite volume.} For all $\eps,L$ and every $M>0$, with $G_M$ the kernel
+of $(A+M)^{-1}$ on $\Lambda_{\eps,L}$,
+\begin{equation}\label{eq:star}
+  K_{\eps,L}\ \ge\ \mu_\eps e^{2gG_M(0)}\exp\Big[2gM\!\int\! G_M^2\dd x
+       -\frac{K_{\eps,L}}{4g}\int\!\big(\cosh(4gG_M)-1\big)\dd x\Big],
+\end{equation}
+and $\Cov_{\nu_{\eps,L}}\ge(A+K_{\eps,L})^{-1}$ as quadratic forms.
+\item[\textup{(ii)}] \emph{Limits.} For $(\eps,L)\to(0,\infty)$: $\liminf K_{\eps,L}\ge
+e^{-r(g)}M_g$ if $g<\frac12$. If moreover $L^{-2}\log\log(1/\eps)\to0$, then
+$\limsup K_{\eps,L}\le(1+g)M_g$ for all $g<1$, and
+$\limsup K_{\eps,L}\le\big(1+2(1+g)\sqrt{r(g)}\big)M_g$ if $r(g)\le\frac14$; the last bound
+is at most $(1+4g^{3/2})M_g$ for $g\le\frac1{10}$.
+\item[\textup{(iii)}] \emph{Two-point function and mass.} Let $\nub$ be the infinite-volume
+continuum measure of \cite[Theorem~1]{E}, let $\hat S$ be the Fourier transform of its two-point function, and
+let $\bar K=\limsup K_{\eps,L}$ along a sequence as in \textup{(ii)}. Then $\hat S$ is a
+function and
+\begin{equation}\label{eq:Sbounds}
+   \frac{2\pi}{k^2+2\pi\bar K}\ \le\ \hat S(k)\ \le\ \frac{2\pi}{k^2}\qquad\text{for a.e. }k\in\R^2 .
+\end{equation}
+Let $\mph$ be the optimal exponential decay rate of the two-point function, that is, the bottom
+of the spectrum of the Hamiltonian in the states created from the vacuum by the time-zero
+field. Then
+\[
+   \mph^2\ \le\ 2\pi\bar K\ \le\ (1+g)\,m_g^2,\qquad\text{and}\qquad
+   \mph^2\le\big(1+4g^{3/2}\big)m_g^2\quad\text{for }g\le\tfrac1{10}.
+\]
+The spectral gap of the Hamiltonian is at most $\mph$. In particular
+$\limsup_{b\to0}\mph(b)\le(2\pi\mu)^{1/2}$.
+\end{itemize}
+\end{theorem}
+The bound on the mass is the Feynman--Bijl argument: a static lower bound for $\hat S$, which
+comes from the Cram\'er--Rao inequality, against a sum rule, which comes from the
+Brascamp--Lieb inequality. A matching lower bound for $\mph$ as $b\to0$ is \emph{not} proved
+here; the constants in the mass gap of \SG\ and \EX\ are not uniform as $b\to0$.
+
+\subsection{The exact formulas, and how far they are checked}
+The sinh--Gordon model is integrable, and three exact formulas are available in the physics
+literature: the mass \cite{Zmass}, the bulk energy \cite{DDV,Ztba}, and the one-point functions
+of exponential fields \cite{LZ,FLZZ}. They are written in the present normalisation in
+Section~\ref{sec:exact}. None of them is a theorem, but they can be tested against the loop
+expansion, which is elementary to set up in the scheme of the gap equation
+(Section~\ref{sec:pt}).
+
+\begin{proposition}[Loop expansion]\label{pr:loops}
+In formal perturbation theory in $g$, in infinite volume, with $m_g$ and $M_g$ as in
+\eqref{eq:gap}:
+\begin{align*}
+ \mph^2/m_g^2&=1-\frac{\pi^2}{6}\,g^2+\Big(\frac{\pi^2}{3}-\frac{7\zeta(3)}{6}\Big)g^3+O(g^4)
+     &&\text{\textup{(pole mass, three loops)}},\\
+ (\cE_1-\cE)/M_g&=\frac{7\zeta(3)}{24}\,g^2-\frac{\zeta(3)}{4}\,g^3+O(g^4)
+     &&\text{\textup{(vacuum energy, four loops)}},\\
+ \la\wick{\varphi^2}\ra&=-\log\frac{\mph}{2}-\gE+\Big(\frac{7\zeta(3)}{12}
+     -\frac{\pi^2}{12}\Big)g^2+O(g^3) &&\text{\textup{(two loops)}},\\
+ \la\varphi(0)^4\ra_c&=-\frac{7\zeta(3)}{2}\,g+O(g^2) &&\text{\textup{(tree level)}}.
+\end{align*}
+Here $\la\wick{\varphi^2}\ra=\lim_{\eps\to0}\big(\la\varphi(0)^2\ra_{\nu_\eps}-\log\frac1\eps-
+\clat\big)$ with $\clat=\gE+\frac32\log2$, the normalisation in which the massless covariance is
+$-\log|x|$, and $\la\cdot\ra_c$ denotes a cumulant.
+\end{proposition}
+
+\begin{proposition}[Agreement]\label{pr:agree}
+The Taylor expansions of the exact formulas of Section~\ref{sec:exact} agree with every term
+of Proposition~\ref{pr:loops}. Moreover the exact formulas satisfy the inequalities of
+Theorems~\ref{th:F} and~\ref{th:K} for all $0<g<1$: $e^{-r(g)}\le\cE/\cE_1\le1$, and
+$2\pi K/\mph^2=\pi p/\sin\pi p\ge1$.
+\end{proposition}
+The first statement is a computation with closed forms; the inequality
+$e^{-r}\le\cE/\cE_1\le1$ is checked numerically (Table~\ref{tab:sandwich}). The vacuum energy at
+order $g^3$ tests the bulk-energy formula together with the $g^4$ coefficient of the mass
+formula.
+
+\subsection{Analytic structure at \texorpdfstring{$b=0$}{b=0}}
+\begin{proposition}[Mass and bulk energy]\label{pr:an}
+As functions of $g$, the exact mass ratio $\mph^2/m_g^2$ is analytic in the disc $|g|<1$, with
+a singularity at $g=1$, and the exact subtracted energy $\cE-\mu/(4g)$ is analytic in
+$|g|<\frac12$, with a simple pole at $g=-\frac12$.
+\end{proposition}
+
+For the one-point functions the situation is different. The formula of \cite{LZ,FLZZ} gives
+\begin{equation}\label{eq:phi2}
+  \la\wick{\varphi^2}\ra=-\log\frac{\mph\,\Gamma\big(\tfrac{1-p}{2}\big)\Gamma\big(1+\tfrac p2\big)}
+   {4\sqrt\pi}-J(g),\quad
+  J(g)=\int_0^\infty\Big[\frac{gt}{\sinh gt}\cdot\frac{1}{\sinh t\,\cosh((1+g)t)}
+    -\frac{e^{-2t}}{t}\Big]\dd t .
+\end{equation}
+The integral defines an analytic function $J=J_+$ in $\{\re g>0\}$ and another one, $J_-$, in
+$\{-1<\re g<0\}$; the second is the sine--Gordon expression. Let $\psi'$ be the trigamma
+function and $B_n$ the Bernoulli numbers, with $B_1=-\frac12$.
+
+\begin{proposition}[One-point functions]\label{pr:vev}
+\begin{itemize}
+\item[\textup{(i)}] \emph{Decomposition.} For $\re g>0$,
+\[
+   J(g)=\gE+\log2+\Jreg(g)+\Jsing(g),\qquad
+   \Jsing(g)=\sum_{k\ge1\ \mathrm{odd}}\Big[\frac2g\,\psi'\Big(1+\frac kg\Big)-\frac2k\Big],
+\]
+\[
+   \Jreg(g)=\sum_{k\ge2}(-1)^k\sum_{\substack{1\le j<k\\ j+k\ \mathrm{odd}}}\frac{2g}{(jg+k)^2}
+   \quad\text{\textup{(summed in the order of $k$)}}.
+\]
+$\Jreg$ is analytic in $|g|<1$ and $\Jsing$ is analytic in $\C\setminus(-\infty,0]$.
+\item[\textup{(ii)}] \emph{Divergence and Borel summability.} $J$, continued analytically by
+\textup{(i)}, has an asymptotic expansion $\sum_{n\ge0}c_ng^n$ as $g\to0$ in every sector
+$|\arg g|\le\pi-\delta$, with
+\[
+   c_n=a_n+2B_n\big(1-2^{-n-1}\big)\zeta(n+1)\quad(n\ge1),\qquad \limsup_n|a_n|^{1/n}\le1 ,
+\]
+where $a_n$ are the Taylor coefficients of $\Jreg$. Hence $\sum_nc_ng^n$ diverges for every
+$g\ne0$, and $J$, and therefore $\la\wick{\varphi^2}\ra$, has no analytic continuation to a
+neighbourhood of $g=0$. $\Jsing$ is the Borel sum of its expansion:
+$\Jsing(g)=g^{-1}\int_0^\infty e^{-u/g}\mathcal B(u)\dd u$ with
+$\mathcal B(u)=\sum_{k\ \mathrm{odd}}\frac2k\big[\frac{u/k}{e^{u/k}-1}-1\big]$, which is
+meromorphic with poles exactly at $u\in2\pi i\,(\Z\setminus\{0\})$.
+\item[\textup{(iii)}] \emph{Continuation.} For $-1<\re g<0$, $\im g>0$, the analytic continuation
+of $J_+$ across the positive imaginary axis is
+\begin{equation}\label{eq:lambert}
+   J_+(g)=J_-(g)-\frac{8\pi^2}{g}\sum_{n\ge1}\sigma_o(n)\,e^{-2\pi in/g},\qquad
+   \sigma_o(n)=\sum_{d\mid n,\ n/d\ \mathrm{odd}}d .
+\end{equation}
+It is unbounded near every rational point $-c/a\in(-1,0)$, in lowest terms, with $c$ odd, for
+instance near $-1/N$ for $N=2,3,\dots$; so the interval $(-1,0)$ is a natural boundary.
+\item[\textup{(iv)}] \emph{General exponent.} For the field $\wick{e^{2\alpha\varphi}}$ with
+$\alpha=ab$ and $a$ fixed, the continuation of $\log\la\wick{e^{2\alpha\varphi}}\ra$ in $g=b^2$
+across the positive imaginary axis differs from the sine--Gordon expression by
+$\sum_{n\ge1}\frac{2\sin^2(2\pi na)}{n\,\sinh(2\pi in/g)}$, which vanishes identically if and
+only if $2a=2\alpha/b\in\Z$.
+\end{itemize}
+\end{proposition}
+The exceptional case $2\alpha/b\in\Z$ contains $\alpha=b$, the field in the action, whose
+expectation is $K/\mu$, the $\mu$-derivative of the free energy. The exceptional fields are
+those which are invariant, up to a sign, under the imaginary shift $\varphi\mapsto\varphi+i\pi/b$,
+the period of the interaction. The points $g=-1/N$ are the couplings $\beta^2=1/N$ of the
+sine--Gordon model at which a new breather appears at threshold; they accumulate at $g=0$.
+
+\subsection{Finite volume}
+\begin{proposition}[Zero mode]\label{pr:fv}
+For all $\eps,L$, with $\E^\perp$ the massless Gaussian expectation on $\{\varphi:\int\varphi=0\}$
+and $\mathsf M_\pm=\int e^{\pm2b\varphi}\dd x$,
+\begin{equation}\label{eq:zm}
+  \cE_{\eps,L}(\mu)=\varrho_{\eps,L}-\frac1V\log\E^\perp\Big[K_0\Big(\frac{\mu_\eps}{4g}
+     \sqrt{\mathsf M_+\mathsf M_-}\Big)\Big]-\frac1{2V}\log\frac{V}{2\pi g},
+\end{equation}
+where $\varrho_{\eps,L}$ depends only on the lattice, $\varrho_{\eps,L}\to0$ as $L\to\infty$,
+and $\mathsf M_\pm\ge V$. For the torus with one site the expectation is absent, and the
+function $h(z)=(2z/\pi)^{1/2}e^zK_0(z)$ of $z=\mu_\eps V/(4g)$ which then carries the dependence
+on $g$ has the divergent expansion $\sum_k(-1)^k\frac{((2k-1)!!)^2}{8^kk!}z^{-k}$ and two
+different continuations to $g<0$, which differ by $2i\,e^{-2|z|}h(|z|)$. Hence the one-site
+free energy is not analytic at $g=0$, and the obstruction is of size $e^{-\mu_\eps V/(2|g|)}$.
+\end{proposition}
+
+\subsection{Conclusions}
+\begin{itemize}
+\item According to the exact formulas the expectation is \emph{correct} for the free energy,
+with the subtraction of Remark~\ref{rem:sub}, and for the mass, with radii of convergence
+$\frac12$ and $1$ in $b^2$. Both formulas are confirmed here through four and three loops.
+\item It is \emph{not correct} for local observables. According to \cite{LZ,FLZZ},
+$\la\wick{\varphi^2}\ra$ is analytic in the slit disc $\{|b^2|<1\}\setminus(-1,0]$ and smooth at
+$b=0$, with a divergent but Borel summable Taylor series, and the same obstruction is present
+for $\la\wick{e^{2\alpha\varphi}}\ra$ unless $2\alpha/b\in\Z$. Since
+$\la\varphi(x)\varphi(0)\ra+\log|x|\to\la\wick{\varphi^2}\ra$ as $x\to0$, the two-point function
+cannot be analytic at $b=0$ uniformly in $x$. Whether it is analytic for fixed $x\ne0$ is
+open (Section~\ref{sec:disc}).
+\item Consequently analyticity of the free energy is not stable under local perturbations: the
+derivative of the free energy with respect to the coefficient $\delta$ of an added term
+$\delta\!\int\!\wick{\varphi^2}$ is $\la\wick{\varphi^2}\ra$, which is not analytic. A proof
+must use what distinguishes $\cosh(2b\varphi)$; convergent expansions around the free field do
+not, and cannot exist in powers of $b^2$.
+\item In finite volume analyticity fails; this is proved for one site and expected in general.
+For complex $b$ the finite-volume integrals over real fields do not converge
+(Section~\ref{sec:fv}).
+\item What is proved is Theorems~\ref{th:F} and~\ref{th:K}: the first two Taylor coefficients of
+the free energy at $b=0$ with an explicit error term, two-sided bounds for
+$\la\wick{\cosh2b\varphi}\ra$ with relative error $O(b^3)$, a lower bound for the two-point
+function in Fourier space and for the variance at a point (Remark~\ref{rem:varpoint}), and an
+upper bound for the mass which tends to the free value $(2\pi\mu)^{1/2}$ as $b\to0$.
+\end{itemize}
+
+\begin{conjecture}\label{conj}
+\textup{(a)} The limits $F(g)=\lim(\cE_{\eps,L}-\mu/4g)$ and $\mph(g)$ are given by the exact
+formulas; in particular they are restrictions to $(0,\frac12)$ and $(0,1)$ of functions
+analytic in $|g|<\frac12$ and $|g|<1$.
+\textup{(b)} For test functions $f_1,\dots,f_n$ in the class $\cT$ of \EX\ the moments
+$\int\varphi(f_1)\cdots\varphi(f_n)\dd\nub$ extend to analytic functions of $g$ in a domain
+$\{\re(1/g)>1/R\}$ and are the Borel sums of their loop expansions.
+\textup{(c)} Expectations of local fields, such as $\la\wick{\varphi^2}\ra$, are Borel summable
+and in general not analytic at $g=0$.
+\end{conjecture}
+Parts (a) and (c) are statements about the exact formulas plus their identification with the
+lattice limits; (c) for the formula \eqref{eq:phi2} is Proposition~\ref{pr:vev}. Part (b) is the
+analogue of the theorem of Eckmann, Magnen and S\'en\'eor for $P(\varphi)_2$ \cite{EMS}; there
+is no direct evidence for it beyond (c).
+
+\section{Proofs of Theorems~\ref{th:F} and~\ref{th:K}}\label{sec:proofs}
+\subsection{Lattice facts}
+Let $\Lambda^*=\{k\in\frac{2\pi}L\Z^2:-\pi/\eps\le k_i<\pi/\eps\}$ and let
+$\lambda_k=\hat k^2/(2\pi)$, $k\in\Lambda^*$, be the eigenvalues of $A$. For $M>0$ let
+$G_M=G_M^{\eps,L}$ be the kernel of $(A+M)^{-1}$,
+\[
+   \big((A+M)^{-1}f\big)(x)=\int G_M(x-y)f(y)\dd y,\qquad
+   G_M(x)=\frac1V\sum_{k\in\Lambda^*}\frac{e^{ik\cdot x}}{\lambda_k+M}\ >0,
+\]
+and let $P_M$ be the centred Gaussian measure on $\R^\Lambda$ with covariance
+$\E_{P_M}\varphi(x)\varphi(y)=G_M(x-y)$; its normalisation is $Z^G(M)=Z^G_{\eps,L}(M)$. We write
+$G^\eps_M$ for the corresponding kernel on $\eps\Z^2$, and $m=(2\pi M)^{1/2}$.
+
+\begin{lemma}[Lattice Green function]\label{lem:lat}
+\textup{(a)} $G^\eps_M(0)=\log\frac1{m\eps}+c_*+o(1)$ as $m\eps\to0$, with
+$c_*=\clat+\log2-\gE=\frac52\log2$.
+
+\textup{(b)} As $(\eps,L)\to(0,\infty)$, uniformly for $M$ in compact subsets of $(0,\infty)$:
+$G^{\eps,L}_M(0)-G^\eps_M(0)\to0$; $G^{\eps,L}_M(x)\to K_0(m|x|)$ uniformly for $x$ in compact
+subsets of $\R^2\setminus\{0\}$; and there are constants $C,c$ with
+\[
+   G^{\eps,L}_M(x)\le C+\log_+\frac1{|x|\vee\eps}\quad\text{for all }x,\qquad
+   G^{\eps,L}_M(x)\le Ce^{-c|x|}\quad\text{for }|x|\ge1,
+\]
+where $|x|$ is the distance from $x$ to the origin on the torus.
+
+\textup{(c)} $\gamma_\eps(M)-\frac M2G^\eps_M(0)\to\frac M4$ as $\eps\to0$, and
+$\frac1{2V}\sum_{k\in\Lambda^*\setminus\{0\}}\log(1+M/\lambda_k)-\gamma_\eps(M)\to0$ as
+$L\to\infty$, uniformly in $\eps\le1$; both locally uniformly in $M\in(0,\infty)$.
+\end{lemma}
+\begin{proof}[Proof (sketch)]
+These are standard facts. (a): the potential kernel of the simple random walk satisfies, in
+the present normalisation, $\lim_{M\to0}[G^\eps_M(0)-G^\eps_M(x)]=\log(|x|/\eps)+\clat+
+O(\eps^2/|x|^2)$ \cite[Theorem~4.4.4]{LL}, and $G^\eps_M(x)=K_0(m|x|)+o(1)$ for
+$\eps\ll|x|\ll1/m$, with $K_0(\rho)=\log(1/\rho)+\log2-\gE+o(1)$; adding the two gives (a).
+The constant was also checked numerically, see Appendix~\ref{app:num}. (b) follows from the
+Fourier representation and from $G^{\eps,L}_M(x)=\sum_{n\in\Z^2}G^\eps_M(x+nL)$. (c): since
+$\partial_M\gamma_\eps(M)=\frac12G^\eps_M(0)$ and $G^\eps_M(0)$ depends on $m\eps$ only, (a) gives
+$\gamma_\eps(M)=\frac12\int_0^MG^\eps_{M'}(0)\dd M'=\frac M2\big(\log\frac1{m\eps}+c_*\big)+
+\frac M4+o(1)$. The second statement is the convergence of a Riemann sum for a function on
+$\R^2$ with a logarithmic singularity at $k=0$ and with gradient integrable away from $0$,
+uniformly in $\eps$.
+\end{proof}
+
+By (a) and (b), for $M$ in compact subsets of $(0,\infty)$,
+\begin{equation}\label{eq:wickM}
+  \mu_\eps e^{2gG_M(0)}=\mu\,\eps^{2g}(m\eps)^{-2g}e^{2gc_*}(1+o(1))
+     =\mu\Big(\frac{16}\pi\Big)^gM^{-g}\,(1+o(1)).
+\end{equation}
+
+\subsection{Normal ordering and the Gaussian variational bound}
+\begin{lemma}\label{lem:no}
+For $M>0$ let
+\begin{align*}
+  W_M(\varphi)&=\frac{\mu_\eps}{4g}\int\big[\cosh(2b\varphi)-e^{2gG_M(0)}\big]\dd x
+     -\frac M2\int\big[\varphi^2-G_M(0)\big]\dd x,\\
+  c_M&=\frac{\mu_\eps}{4g}e^{2gG_M(0)}-\frac M2G_M(0).
+\end{align*}
+Then $\E_{P_M}W_M=0$ and
+$Z_{\eps,L}(\mu)=Z^G(M)\,e^{-c_MV}\,\E_{P_M}\big[e^{-W_M}\big]$.
+\end{lemma}
+\begin{proof}
+$-\frac12(\varphi,A\varphi)-\frac{\mu_\eps}{4g}\int\cosh(2b\varphi)=-\frac12(\varphi,(A+M)\varphi)
+-W_M(\varphi)-c_MV$ identically, and $\E_{P_M}\cosh(2b\varphi(x))=e^{2b^2G_M(0)}$,
+$\E_{P_M}\varphi(x)^2=G_M(0)$.
+\end{proof}
+
+\begin{proposition}[Variational bound]\label{pr:var}
+For all $\eps,L$ and $M>0$,
+\begin{equation}\label{eq:var}
+ \cE_{\eps,L}(\mu)\le\cV_{\eps,L}(M):=c_M+\frac1{2V}\sum_{k\in\Lambda^*}\log\frac{\lambda_k+M}
+   {\lambda_k+1}+\gamma_\eps(1),
+\end{equation}
+and $\cV_{\eps,L}(M)\to\cV(M):=\frac\mu{4g}(\frac{16}\pi)^gM^{-g}+\frac M4$ as
+$(\eps,L)\to(0,\infty)$. The function $\cV$ is strictly convex on $(0,\infty)$, its minimum is
+attained at $M_g$, and $\cV(M_g)=\cE_1$. In particular Theorem~\ref{th:F}\textup{(i)} holds.
+\end{proposition}
+\begin{proof}
+By Jensen's inequality and Lemma~\ref{lem:no}, $\E_{P_M}e^{-W_M}\ge e^{-\E_{P_M}W_M}=1$, so
+$Z_{\eps,L}(\mu)\ge Z^G(M)e^{-c_MV}$, and $Z^G(M)/Z^G(1)=\prod_k((\lambda_k+1)/(\lambda_k+M))^{1/2}$.
+This is \eqref{eq:var}. The term $k=0$ of the sum is $\frac1{2V}\log M\to0$, and by
+Lemma~\ref{lem:lat}(c) the rest equals $\gamma_\eps(M)-\gamma_\eps(1)+o(1)$. Hence, by
+\eqref{eq:wickM} and Lemma~\ref{lem:lat},
+$\cV_{\eps,L}(M)=\frac{\mu}{4g}(\frac{16}{\pi})^gM^{-g}+\big[\gamma_\eps(M)-\frac M2G_M(0)\big]+o(1)
+\to\cV(M)$. Finally $\cV'(M)=\frac14\big(1-\mu(\frac{16}\pi)^gM^{-1-g}\big)$ vanishes exactly at
+$M^{1+g}=\mu(16/\pi)^g$, and there $\cV=\frac{M_g}{4g}+\frac{M_g}4$.
+\end{proof}
+
+\subsection{Charge insertion}
+\begin{proposition}\label{pr:star}
+For all $\eps,L$ and every $M>0$ the inequality \eqref{eq:star} holds.
+\end{proposition}
+\begin{proof}
+Write $\nu=\nu_{\eps,L}$ and $h=2bG_M(\cdot)$. By Lemma~\ref{lem:no},
+$\nu(\dd\varphi)\propto e^{-W_M(\varphi)}P_M(\dd\varphi)$. By the Cameron--Martin formula the
+measure $e^{2b\varphi(0)}P_M(\dd\varphi)/\E_{P_M}e^{2b\varphi(0)}$ is the law of $\varphi+h$ under
+$P_M$, and $\E_{P_M}e^{2b\varphi(0)}=e^{2gG_M(0)}$. Therefore, with
+$X=W_M(\varphi+h)-W_M(\varphi)$,
+\[
+ \la e^{2b\varphi(0)}\ra_\nu=e^{2gG_M(0)}\,\frac{\E_{P_M}e^{-W_M(\varphi+h)}}{\E_{P_M}e^{-W_M(\varphi)}}
+  =e^{2gG_M(0)}\,\big\la e^{-X}\big\ra_\nu\ \ge\ e^{2gG_M(0)}\,e^{-\la X\ra_\nu}
+\]
+by Jensen's inequality with respect to $\nu$. Now
+\[
+ X=\frac{\mu_\eps}{4g}\int\big[\cosh(2b\varphi)(\cosh(2bh)-1)+\sinh(2b\varphi)\sinh(2bh)\big]\dd x
+   -\frac M2\int\big[2\varphi h+h^2\big]\dd x .
+\]
+Under $\nu$, $\la\sinh(2b\varphi(x))\ra=\la\varphi(x)\ra=0$ by the symmetry
+$\varphi\mapsto-\varphi$, and $\mu_\eps\la\cosh(2b\varphi(x))\ra=K_{\eps,L}$ for all $x$ by
+translation invariance. With $2bh=4gG_M$ and $\frac M2h^2=2gMG_M^2$,
+\[
+  \la X\ra_\nu=\frac{K_{\eps,L}}{4g}\int\big(\cosh(4gG_M)-1\big)\dd x-2gM\int G_M^2\dd x .
+\]
+Since $K_{\eps,L}=\mu_\eps\la e^{2b\varphi(0)}\ra_\nu$, this is \eqref{eq:star}.
+\end{proof}
+
+\begin{corollary}\label{cor:Klow}
+Let $M_{\eps,L}$ be the unique solution of the lattice gap equation $M=\mu_\eps e^{2gG_M(0)}$.
+Then
+\[
+   K_{\eps,L}\ge M_{\eps,L}\,e^{-r_{\eps,L}},\qquad
+   r_{\eps,L}=\frac{M}{4g}\int\big(\cosh(4gG_M)-1-8g^2G_M^2\big)\dd x\ \Big|_{M=M_{\eps,L}} .
+\]
+As $(\eps,L)\to(0,\infty)$, $M_{\eps,L}\to M_g$, and $r_{\eps,L}\to r(g)$ if $g<\frac12$. Hence
+$\liminf K_{\eps,L}\ge e^{-r(g)}M_g$ for $g<\frac12$.
+\end{corollary}
+\begin{proof}
+The right-hand side of the gap equation decreases from $+\infty$ to $\mu_\eps$ as $M$ runs
+over $(0,\infty)$, so the solution exists and is unique. With $M=M_{\eps,L}$, \eqref{eq:star}
+reads $K\ge M\exp[2gM\!\int\!G_M^2-\frac K{4g}\!\int\!(\cosh(4gG_M)-1)]$. If $K\le M$ the
+right-hand side is at least $Me^{-r_{\eps,L}}$; if $K>M$ the claim is trivial because
+$r_{\eps,L}\ge0$. By \eqref{eq:wickM} the gap equation converges, locally uniformly in $M$, to
+$M=\mu(16/\pi)^gM^{-g}$, whose solution is $M_g$; by monotonicity $M_{\eps,L}\to M_g$. Let
+$\Phi(t)=\cosh t-1-\frac12t^2$, so that $0\le\Phi(t)\le\min(e^{|t|},t^4\cosh t)$. By
+Lemma~\ref{lem:lat}(b), $\Phi(4gG_M(x))\le C(|x|\vee\eps)^{-4g}$ for $|x|\le1$ and
+$\Phi(4gG_M(x))\le Ce^{-4c|x|}$ for $|x|\ge1$. For $4g<2$ these bounds are summable uniformly in
+$\eps$, and the site $x=0$ contributes $O(\eps^{2-4g})$. By dominated convergence,
+\[
+  r_{\eps,L}\to\frac{M_g}{4g}\int_{\R^2}\Phi\big(4gK_0(m_g|x|)\big)\dd^2x
+    =\frac{2\pi M_g}{m_g^2}\cdot\frac1{4g}\int_0^\infty\Phi(4gK_0(\rho))\rho\dd\rho=r(g).\qedhere
+\]
+\end{proof}
+
+Expanding $\Phi$, $r(g)=\sum_{n\ge2}\frac{4^{2n-1}g^{2n-1}}{(2n)!}\int_0^\infty\rho K_0^{2n}\dd\rho$.
+With $\int_0^\infty\rho K_0^4\dd\rho=\frac78\zeta(3)$ \cite{BBBG} and
+$\int_0^\infty\rho K_0^6\dd\rho=7.2971\dots$ this gives \eqref{eq:r}. All coefficients are
+positive, so $r(g)/g^3$ is increasing.
+
+\begin{remark}[Why the bound loses a factor two]\label{rem:half}
+The proof gives the identity $K=\mu_\eps e^{2gG_M(0)}\la e^{-X}\ra_\nu$, and Jensen's inequality
+discards the fluctuations of $X$. To leading order these come from the cubic term of
+$\sinh(2b\varphi)\sinh(2bh)$: at the gap mass, $X\approx\frac43M_gg^{3/2}\int G\,
+\wick{\varphi^3}$, whose variance is $\frac{32}3M_g^2g^3\int G^3\,(G*G)=\frac73\zeta(3)g^3$ by the
+values of Section~\ref{sec:pt}. Thus $\log\la e^{-X}\ra=-\la X\ra+\frac12\Var(X)+\dots=-\frac73\zeta(3)g^3+
+\frac76\zeta(3)g^3+O(g^4)$, in agreement with the value $K/M_g=1-\frac76\zeta(3)g^3+O(g^4)$ of
+perturbation theory (Section~\ref{sec:pt}). One can also take $M=K_{\eps,L}$ in
+\eqref{eq:star}; using the upper bound of Theorem~\ref{th:K}(ii) to stay in a compact set of
+masses, this gives $\liminf K\ge e^{-r(g)/(1+g)}M_g$, which is slightly better and has the same
+leading term.
+\end{remark}
+
+\subsection{Dependence on \texorpdfstring{$\mu$}{mu}, the zero mode, and the proof of Theorem~\ref{th:F}}
+\begin{lemma}\label{lem:dmu}
+For fixed $\eps,L$: $\partial_\mu\cE_{\eps,L}(\mu)=K_{\eps,L}(\mu)/(4g\mu)$; the function
+$\mu\mapsto\cE_{\eps,L}(\mu)$ is concave, and $\mu\mapsto K_{\eps,L}(\mu)/\mu$ is non-increasing.
+\end{lemma}
+\begin{proof}
+$\partial_\mu\log Z_{\eps,L}(\mu)=-\frac{\eps^{2g}}{4g}\int\la\cosh(2b\varphi(x))\ra\dd x=
+-VK_{\eps,L}/(4g\mu)$, and $\mu\mapsto\log Z_{\eps,L}(\mu)$ is convex, being the logarithm of
+an integral of exponentials of functions that are affine in $\mu$.
+\end{proof}
+
+\begin{lemma}[Zero mode]\label{lem:zero}
+The identity \eqref{eq:zm} holds with
+$\varrho_{\eps,L}=\gamma_\eps(1)-\frac1{2V}\sum_{k\in\Lambda^*\setminus\{0\}}\log(1+1/\lambda_k)$,
+and $\mathsf M_\pm\ge V$. Consequently
+\begin{equation}\label{eq:anchor}
+  \cE_{\eps,L}(\mu)\ \ge\ \varrho_{\eps,L}-\frac1V\log\Big(1+\log_+\frac{4g}{\mu_\eps V}\Big)
+     -\frac1{2V}\log\frac{V}{2\pi g},
+\end{equation}
+and $\liminf\cE_{\eps,L}(\mu)\ge0$ for every $\mu>0$ if $L\to\infty$ and
+$L^{-2}\log\log(1/\eps)\to0$.
+\end{lemma}
+\begin{proof}
+Write $\varphi=c+\varphi^\perp$ with $c$ the mean of $\varphi$ and $\int\varphi^\perp=0$; then
+$\dd\varphi=\sqrt N\dd c\dd\varphi^\perp$, $N=V/\eps^2$, $(\varphi,A\varphi)=
+(\varphi^\perp,A\varphi^\perp)$ and
+$\int\cosh(2b\varphi)=\frac12(e^{2bc}\mathsf M_++e^{-2bc}\mathsf M_-)$ with
+$\mathsf M_\pm=\int e^{\pm2b\varphi^\perp}$. Since $\int_\R e^{-z\cosh t}\dd t=2K_0(z)$,
+\[
+  \int_\R\exp\Big[-\frac{\mu_\eps}{8g}\big(e^{2bc}\mathsf M_++e^{-2bc}\mathsf M_-\big)\Big]\dd c
+   =\frac1b\,K_0\Big(\frac{\mu_\eps}{4g}\sqrt{\mathsf M_+\mathsf M_-}\Big).
+\]
+The same decomposition for $Z^G(1)$ gives a factor $\int e^{-Vc^2/2}\dd c=(2\pi/V)^{1/2}$, and
+the ratio of the Gaussian integrals over $\varphi^\perp$ with and without the mass term is
+$\prod_{k\ne0}((\lambda_k+1)/\lambda_k)^{1/2}$. This proves \eqref{eq:zm}. By Jensen's inequality
+$\mathsf M_\pm\ge V\exp(\pm\frac{2b}{V}\int\varphi^\perp)=V$. Since $K_0$ is decreasing and
+$K_0(z)\le1+\log_+(1/z)$, \eqref{eq:anchor} follows. Finally $\varrho_{\eps,L}\to0$ by
+Lemma~\ref{lem:lat}(c), and $\log_+\frac{4g}{\mu_\eps V}\le\log_+\frac{4g}{\mu V}+2g\log\frac1\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:F}]
+(i) is Proposition~\ref{pr:var}. (ii): by Lemma~\ref{lem:dmu}, for $0<\mu_0<\mu$,
+\[
+  \cE_{\eps,L}(\mu)=\cE_{\eps,L}(\mu_0)+\frac1{4g}\int_{\mu_0}^\mu K_{\eps,L}(\mu')\frac{\dd\mu'}{\mu'} .
+\]
+By Lemma~\ref{lem:zero}, Fatou's lemma and Corollary~\ref{cor:Klow}, and since
+$M_g(\mu')=(\mu')^{1/(1+g)}(16/\pi)^p$,
+\[
+ \liminf\cE_{\eps,L}(\mu)\ \ge\ \frac{e^{-r(g)}}{4g}\int_{\mu_0}^\mu M_g(\mu')\frac{\dd\mu'}{\mu'}
+   =e^{-r(g)}\frac{1+g}{4g}\big[M_g(\mu)-M_g(\mu_0)\big]=e^{-r(g)}\big[\cE_1(\mu)-\cE_1(\mu_0)\big].
+\]
+Let $\mu_0\to0$. (iii): by (i) and (ii), $F_1-(1-e^{-r})\cE_1\le F\le F_1$, and
+$(1-e^{-r})\cE_1\le r(g)\frac{1+g}{4g}M_g\le g^2M_g$ for $g\le\frac15$, because
+$r(g)(1+g)/(4g^3)$ is increasing and equals $0.989$ at $g=\frac15$. The expression for $F_1$
+follows from $M_g=\mu e^{p\Lambda}$, and its expansion from
+$(1+g)e^{p\Lambda}=1+(1+\Lambda)g+\frac12\Lambda^2g^2+O(g^3)$.
+\end{proof}
+
+\subsection{Upper bounds for \texorpdfstring{$K$}{K}}
+\begin{proof}[Proof of Theorem~\ref{th:K}\textup{(ii)}]
+The lower bound is Corollary~\ref{cor:Klow}. For the upper bounds let $0<\mu_1<\mu$. By
+Lemma~\ref{lem:dmu}, $K_{\eps,L}(\mu')/\mu'\ge K_{\eps,L}(\mu)/\mu$ for $\mu'\le\mu$, hence
+\[
+  K_{\eps,L}(\mu)\ \le\ \frac{4g\mu}{\mu-\mu_1}\big[\cE_{\eps,L}(\mu)-\cE_{\eps,L}(\mu_1)\big].
+\]
+By Proposition~\ref{pr:var} and Lemma~\ref{lem:zero},
+$\limsup K_{\eps,L}(\mu)\le4g\mu\,\cE_1(\mu)/(\mu-\mu_1)$; letting $\mu_1\to0$ gives
+$\limsup K\le4g\cE_1=(1+g)M_g$. If $g<\frac12$ we use Theorem~\ref{th:F}(ii) for
+$\cE_{\eps,L}(\mu_1)$ instead. With $s=(\mu_1/\mu)^{1/(1+g)}\in(0,1)$ and
+$\cE_1(\mu_1)=s\,\cE_1(\mu)$,
+\[
+  \limsup K_{\eps,L}(\mu)\le(1+g)M_g\,\frac{1-e^{-r}s}{1-s^{1+g}}
+   \le M_g\,\frac{1+r/\delta}{1-g\delta},\qquad\delta=1-s\le\tfrac12,
+\]
+because $1-e^{-r}s\le\delta+r$ and $1-s^{1+g}\ge(1+g)\delta(1-g\delta)$ for $s\ge\frac12$. For
+$r\le\frac14$ choose $\delta=\sqrt r$; then $(1+\sqrt r)/(1-g\sqrt r)\le1+2(1+g)\sqrt r$.
+Finally $2(1+g)\sqrt{r(g)}\le4g^{3/2}$ for $g\le\frac1{10}$, since $(1+g)^2r(g)/g^3$ is
+increasing and $2(1+g)\sqrt{r(g)}=0.1187$, $4g^{3/2}=0.1265$ at $g=\frac1{10}$.
+\end{proof}
+
+\begin{remark}[Scaling]\label{rem:scaling}
+The dilation $x\mapsto sx$ identifies $\Lambda_{\eps,L}$ with $\Lambda_{s\eps,sL}$, and
+$\nu_{s\eps,sL}$ with coupling $\mu$ is $\nu_{\eps,L}$ with coupling $s^{2+2g}\mu$. Hence
+$K_{s\eps,sL}(\mu)=s^{-2}K_{\eps,L}(s^{2+2g}\mu)$ and $s^2\cE_{s\eps,sL}(\mu)=
+\cE_{\eps,L}(s^{2+2g}\mu)+o(1)$ as $L\to\infty$. If the limit $\cE(\mu)=\lim\cE_{\eps,L}(\mu)$
+exists along all sequences, it follows that $\cE(\mu)=\cE(1)\mu^{1/(1+g)}$, and then, by
+concavity, $K_{\eps,L}(\mu)\to4g\mu\,\cE'(\mu)=\frac{4g}{1+g}\cE(\mu)\le M_g$. In that case the
+bounds of Theorem~\ref{th:K} improve to $\bar K\le M_g$ and $\mph\le m_g$. The existence of the
+limit of the free energy is not proved in these notes or in \EX.
+\end{remark}
+
+\subsection{Covariance bounds and the mass}
+\begin{lemma}\label{lem:cov}
+For all $\eps,L$ and all $f:\Lambda\to\R$,
+\[
+  (f,(A+K_{\eps,L})^{-1}f)\ \le\ \Var_{\nu_{\eps,L}}(\varphi(f))\ \le\ (f,(A+\mu_\eps)^{-1}f).
+\]
+\end{lemma}
+\begin{proof}
+Let $H(\varphi)=\frac12(\varphi,A\varphi)+\frac{\mu_\eps}{4g}\int\cosh(2b\varphi)$ and let $D_v$ be
+the derivative in the direction $v\in\R^\Lambda$. Integration by parts gives
+$\la D_vH\ra=0$, $\la\varphi(f)D_vH\ra=(v,f)$ and $\la(D_vH)^2\ra=\la D_v^2H\ra=(v,Av)+
+\mu_\eps\int\la\cosh(2b\varphi)\ra v^2=(v,(A+K_{\eps,L})v)$. By the Cauchy--Schwarz inequality
+$(v,f)^2\le\Var(\varphi(f))\,(v,(A+K_{\eps,L})v)$, and $v=(A+K_{\eps,L})^{-1}f$ gives the lower
+bound; this is the Cram\'er--Rao inequality for the family of translates of $\nu$. The upper
+bound is the Brascamp--Lieb inequality \cite{BrL}, since the Hessian of $H$ is
+$A+\mu_\eps\cosh(2b\varphi)\ge A+\mu_\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:K}\textup{(i), (iii)}]
+(i) is Proposition~\ref{pr:star} and Lemma~\ref{lem:cov}.
+
+\emph{Step 1: bounds in Fourier space.} By \cite[Theorem~1]{E}, for $f$ in the class $\cT$ of
+test functions used there, $Q(f):=\int\varphi(f)^2\dd\nub=\lim\Var_{\nu_{\eps,L}}(\varphi(f))$
+along every sequence, and $Q(f)\le\chi_*\|f\|_{L^2}^2$. Being translation invariant and bounded
+on $L^2(\R^2)$, $Q(f)=\int|\hat f(k)|^2\hat S(k)\frac{\dd^2k}{(2\pi)^2}$ with a measurable function
+$0\le\hat S\le\chi_*$. Along the sequence of the theorem $K_{\eps,L}\le\bar K+\eta$ eventually,
+for every $\eta>0$, so Lemma~\ref{lem:cov} and the convergence of the lattice forms
+$(f,(A+M)^{-1}f)$ to $\int|\hat f|^2\frac{2\pi}{k^2+2\pi M}\frac{\dd^2k}{(2\pi)^2}$ give
+$Q(f)\ge\int|\hat f|^2\frac{2\pi}{k^2+2\pi\bar K}\frac{\dd^2k}{(2\pi)^2}$ for all $f\in\cT$. In
+the same way the upper bound of Lemma~\ref{lem:cov} gives
+$Q(f)\le\int|\hat f|^2\frac{2\pi}{k^2}\frac{\dd^2k}{(2\pi)^2}$ for $f\in\cT$ with $\int f=0$;
+here the term $k=0$ of the lattice form is $(\eps^2\sum_xf(x))^2/(V\mu_\eps)=
+O(\eps^{2-2g}L^{-2})\to0$. Since $f$ is arbitrary, \eqref{eq:Sbounds} follows.
+
+\emph{Step 2: time-zero fields.} Write $k=(k_0,k_1)$. By \eqref{eq:Sbounds} and
+$\hat S\le\chi_*$, $\sup_{k_1}\int\hat S(k_0,k_1)\dd k_0<\infty$. Hence for $u\in L^2(\R)$ the
+time-zero field $\varphi_0(u)=\lim_n\varphi(\eta_n\otimes u)$, with $\eta_n\to\delta_0$
+supported in $[0,1/n]$, exists in $L^2(\nub)$. Let $(\cH,H,\Omega)$ be the Hilbert space,
+Hamiltonian and vacuum reconstructed from the reflection positive measure $\nub$ \cite{GJ}.
+The class $[\varphi_0(u)]\in\cH$ is orthogonal to $\Omega$, and with $\sigma_u$ the spectral
+measure of $H$ in this vector,
+\[
+  S_u(t):=\int\varphi_0(u)\,\varphi_t(u)\dd\nub=\int_{[m_*,\infty)}e^{-|t|E}\dd\sigma_u(E),
+\]
+where $m_*>0$ is the mass gap of \EX. We define $\mph=\inf_u\inf\supp\sigma_u$; this is the
+largest $m$ such that $S_u(t)=O(e^{-m|t|})$ for all $u$. Taking the Fourier transform in $t$,
+for a.e.\ $k_0$,
+\begin{equation}\label{eq:spec}
+  \int_\R|\hat u(k_1)|^2\,\hat S(k_0,k_1)\frac{\dd k_1}{2\pi}=\int\frac{2E}{k_0^2+E^2}\dd\sigma_u(E),
+\end{equation}
+and by continuity the bounds below hold for all $k_0\ne0$.
+
+\emph{Step 3: Feynman--Bijl bound.} Let $\hat u$ be supported in $[-\delta,\delta]$ and
+$N_u=\int|\hat u|^2\dd k_1/(2\pi)$. Multiplying \eqref{eq:spec} by $k_0^2$, using the upper bound
+in \eqref{eq:Sbounds} and letting $k_0\to\infty$ gives the sum rule
+$\int2E\dd\sigma_u(E)\le2\pi N_u$. Letting $k_0\to0$ and using the lower bound in
+\eqref{eq:Sbounds} gives $\int\frac2E\dd\sigma_u(E)\ge2\pi N_u/(\delta^2+2\pi\bar K)$. If
+$\sigma_u$ is supported in $[E_u,\infty)$, then
+$\int\frac2E\dd\sigma_u\le E_u^{-2}\int2E\dd\sigma_u$. Therefore $E_u^2\le\delta^2+2\pi\bar K$,
+and $\delta\to0$ gives $\mph^2\le2\pi\bar K$. The remaining inequalities follow from (ii) and
+$2\pi M_g=m_g^2$, and $m_g^2\to2\pi\mu$ as $g\to0$.
+\end{proof}
+
+\begin{remark}[The variance at a point]\label{rem:varpoint}
+With $f$ the unit point mass at the origin, Lemma~\ref{lem:cov} gives
+$\la\varphi(0)^2\ra_{\nu_{\eps,L}}\ge G_{K_{\eps,L}}(0)$, and by Lemma~\ref{lem:lat}, along the
+sequences of Theorem~\ref{th:K}(ii),
+\[
+  \liminf\Big[\la\varphi(0)^2\ra_{\nu_{\eps,L}}-\log\frac1\eps-\clat\Big]\ \ge\
+   -\log\frac{(2\pi\bar K)^{1/2}}2-\gE\ \ge\ -\log\frac{m_g}2-\gE-\frac12\log(1+g).
+\]
+The left-hand side is the lower limit of the renormalised variance $\la\wick{\varphi^2}\ra$ of
+Proposition~\ref{pr:loops}, whose loop expansion is
+$-\log\frac{m_g}2-\gE+\frac7{12}\zeta(3)g^2+O(g^3)$. We have no upper bound of comparable
+precision: the upper bound of Lemma~\ref{lem:cov} degenerates as $\eps\to0$.
+\end{remark}
+
+\begin{remark}[Spectral representation]\label{rem:KL}
+By rotation invariance one also has the K\"all\'en--Lehmann form
+$\hat S(k)=2\pi\int\frac{\dd\rho(s)}{k^2+s}$ with a positive measure $\rho$ on
+$[\mph^2,\infty)$ \cite{GJ}. In these terms \eqref{eq:Sbounds} says that $\rho$ is a probability
+measure, the canonical normalisation, and that $\int s^{-1}\dd\rho(s)\ge(2\pi\bar K)^{-1}$.
+Formally, for $g<\frac12$, the equation of motion gives the sum rule
+$\int s\dd\rho(s)=2\pi K$, which implies both. The exact formulas give
+$2\pi K/\mph^2=\pi p/\sin\pi p=1+\frac{\pi^2}6g^2+\dots$, so the bound $\mph^2\le2\pi\bar K$ is
+saturated to first order in $g$: the excess is the weight of the states with three and more
+particles.
+\end{remark}
+
+\begin{remark}[Sine--Gordon side]
+Lemma~\ref{lem:no} and Proposition~\ref{pr:var} hold verbatim for $-1<g<0$, that is, for the
+sine--Gordon interaction $-\frac{\mu_\eps}{4\beta^2}\cos(2\beta\varphi)$ with $\beta^2=-g$ and
+$\mu_\eps=\mu\eps^{-2\beta^2}$: Jensen's inequality does not see the sign of $g$. Thus $F\le F_1$
+on both sides of $g=0$, with the same analytic function $F_1$. The other inequalities of this
+section use the convexity of $\cosh$ and have no counterpart for $g<0$.
+\end{remark}
+
+\section{Finite volume}\label{sec:fv}
+\begin{proof}[Proof of Proposition~\ref{pr:fv}]
+The identity \eqref{eq:zm} and $\mathsf M_\pm\ge V$ are Lemma~\ref{lem:zero}. Let the torus have
+one site, $L=\eps$. Then $A=0$, $V=\eps^2$ and
+$Z_{\eps,\eps}(\mu)=\int_\R e^{-z\cosh(2b\varphi)}\dd\varphi=K_0(z)/b$ with $z=\mu_\eps V/(4g)$, so
+\[
+   -\log Z_{\eps,\eps}(\mu)-\frac{\mu_\eps V}{4g}=-\log h(z)+\frac12\log\frac{\mu_\eps V}{2\pi},
+   \qquad h(z)=\Big(\frac{2z}\pi\Big)^{1/2}e^zK_0(z).
+\]
+The last term is an entire function of $g$. The classical expansion of $K_0$ at infinity is
+$h(z)\sim\sum_{k\ge0}a_kz^{-k}$, $a_k=(-1)^k((2k-1)!!)^2/(8^kk!)$, and
+$|a_k|\sim(k-1)!/(\pi2^k)$, so the series diverges for every $z$. The function $K_0$ extends
+analytically to the Riemann surface of the logarithm, and
+$K_0(ze^{\pm i\pi})=K_0(z)\mp i\pi I_0(z)$ for $z>0$. Hence
+\[
+   h(ze^{i\pi})-h(ze^{-i\pi})=2i\Big(\frac{2z}\pi\Big)^{1/2}e^{-z}K_0(z)=2i\,e^{-2z}h(z)\ne0 .
+\]
+As $g\mapsto1/z=4g/(\mu\eps^{2+2g})$ is biholomorphic near $g=0$, the function $g\mapsto h(z(g))$,
+defined for $g>0$, has two continuations to $g<0$, through the upper and through the lower
+half-plane, which differ by $2ie^{-2|z|}h(|z|)$. It is therefore not the restriction of a
+function analytic near $g=0$.
+\end{proof}
+
+\begin{remark}[General tori and lower dimensions]\label{rem:tori}
+For a torus with $N>1$ sites we do not prove that $\cE_{\eps,L}$ is not analytic at $g=0$, but
+the mechanism is visible in \eqref{eq:zm} and in the variable $\psi=b\varphi$: the function
+$\mathcal S(\psi)=\frac12(\psi,A\psi)+\frac{\mu_\eps}4\int\cosh2\psi$ has, besides its minimum
+$\psi\equiv0$, the complex critical point $\psi\equiv\frac{i\pi}2$ with
+$\mathcal S(\frac{i\pi}2)-\mathcal S(0)=-\frac12\mu_\eps V$. This is the minimum of the
+sine--Gordon action, and it produces the terms $e^{-\mu_\eps V/(2|g|)}$ above, which disappear as
+$V\to\infty$. In lower dimensions analyticity fails even in infinite volume. For the single
+integral this is the proposition. On a one-dimensional lattice the model is the quantum
+mechanics of a particle in the potential $\frac\mu{4g}\cosh(2bq)$, and the free energy per unit
+length is its ground state energy. Its expansion in $g$ is that of the Mathieu problem with
+$g\mapsto-g$, which is well known to diverge factorially, because instanton--anti-instanton
+pairs have finite action; see e.g.\ \cite{DU}. So analyticity of the free energy at $b=0$, if
+true, is a property of the two-dimensional model in infinite volume.
+\end{remark}
+
+\begin{remark}[Complex $b$]\label{rem:complex}
+For $b\in\C\setminus(\R\cup i\R)$ the integral \eqref{eq:nu} over real fields diverges, since
+$\re[\frac{\mu_\eps}{4b^2}\cosh(2b\varphi)]$ is unbounded below. In the variable $\psi=b\varphi$,
+\[
+   Z_{\eps,L}=g^{-N/2}\int_{\R^\Lambda}\exp\Big[-\frac1{2g}(\psi,A\psi)-\frac{\mu\,\eps^{2g}}{4g}
+     \int\cosh2\psi\dd x\Big]\dd\psi ,
+\]
+and the integral over real $\psi$ converges if and only if $\re(\eps^{2g}/g)>0$. Near the
+positive axis this is the region $|\arg g+2\im g\,\log(1/\eps)|<\frac\pi2$, which shrinks to
+$(0,\infty)$ as $\eps\to0$, because the Wick factor $\eps^{2g}$ rotates. One can compensate the
+rotation by a complex $\mu$. What remains is the complex Gaussian weight
+$e^{-(\psi,A\psi)/(2g)}$, for which the integral of the modulus exceeds the modulus of the
+integral by the factor $(\cos\arg g)^{-(N-1)/2}$, exponentially large in the number of sites. So the complexification of $b$ is of a different
+nature from the complexification of the coupling constant in $P(\varphi)_2$, where the Gaussian
+measure stays real \cite{EMS}: $b$ plays the role of Planck's constant, or of a temperature,
+and not that of a coupling.
+\end{remark}
+
+\section{The loop expansion}\label{sec:pt}
+This section is formal: it concerns the perturbation series in infinite volume and in the
+continuum, and it proves Proposition~\ref{pr:loops}.
+
+\subsection{The scheme of the gap equation}
+Take $M=M_g$ in Lemma~\ref{lem:no}. In the continuum limit $\mu_\eps e^{2gG_M(0)}\to M_g$ by
+\eqref{eq:wickM}, so the reordered interaction is
+\[
+  W=\frac{M_g}{4g}\int\wick{\cosh(2b\varphi)-1-2g\varphi^2}=\sum_{n\ge2}\frac{\lambda_{2n}}{(2n)!}
+    \int\wick{\varphi^{2n}},\qquad \lambda_{2n}=M_g\,(4g)^{n-1},
+\]
+where the Wick ordering is with respect to the free field of mass $m_g$, with propagator
+$G(x)=K_0(m_g|x|)$, $\hat G(k)=2\pi/(k^2+m_g^2)$. The measure is $e^{-W}\dd P_{M_g}$, normalised.
+There is no quadratic term, and no line may begin and end at the same vertex. A vertex of
+degree $2n$ is of order $g^{n-1}$, so a connected diagram with $E$ external legs and $\ell$
+loops is of order $g^{\ell-1+E/2}$. We use units with $m_g=1$; then $M_g=\frac1{2\pi}$,
+$\lambda_4=\frac{2g}\pi$ and $\lambda_6=\frac{8g^2}\pi$.
+
+The physical mass is the pole of the two-point function,
+\begin{equation}\label{eq:pole}
+  \mph^2=m_g^2-2\pi\,\Sigma\big(k^2=-\mph^2\big),
+\end{equation}
+where $\Sigma(k)$ is the sum of the one-particle irreducible amputated diagrams with two legs,
+so that the full propagator is $[\hat G^{-1}-\Sigma]^{-1}$. The free energy is
+$\cE=\cE_1-p_{\rm int}$, where $p_{\rm int}=\lim V^{-1}\log\E_{P_{M_g}}e^{-W}$ is the sum of the
+connected vacuum diagrams. The diagrams which contribute to the orders considered are listed
+in Table~\ref{tab:diag}; each carries the sign $(-1)^{\#\text{vertices}}$ and the weight
+$1/|\mathrm{Aut}|$. The weights were confirmed by enumerating all Wick pairings on a computer.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llccl}
+\toprule
+ & diagram (lines between vertices) & coupl. & weight & value at $m_g=1$\\
+\midrule
+$\Sigma$ & sunset: $x\equiv y$ triple line, legs at $x$ and $y$ & $\lambda_4^2$ & $+\frac16$ &
+   $\widehat{G^3}(k)$;\ $\frac{\pi^3}8$ on shell\\[2pt]
+$\Sigma$ & $x,y$ joined by four lines, both legs at $x$ & $\lambda_6\lambda_4$ & $+\frac1{24}$ &
+   $\int G^4=\frac{7\pi\zeta(3)}4$\\[2pt]
+$\Sigma$ & $x\!-\!y$, $x\!=\!z$, $y\!=\!z$, legs at $x$ and $y$ & $\lambda_4^3$ & $-\frac14$ &
+   $\widehat{G\,(G^2\!*G^2)}(k)$;\ $\frac{\pi^4}{12}$ on shell\\[2pt]
+$\Sigma$ & $x\!-\!y$, $x\!-\!z$, $y\equiv z$, both legs at $x$ & $\lambda_4^3$ & $-\frac1{12}$ &
+   $\int G^3\,(G*G)=\frac{7\pi^2\zeta(3)}8$\\[2pt]
+$p_{\rm int}$ & $x,y$ joined by four lines & $\lambda_4^2$ & $+\frac1{48}$ & $\int G^4$\\[2pt]
+$p_{\rm int}$ & triangle of double lines & $\lambda_4^3$ & $-\frac1{48}$ &
+   $\int\!\!\int G^2(x)G^2(y)G^2(x-y)=\frac{3\pi^2\zeta(3)}4$\\
+\bottomrule
+\end{tabular}
+\caption{Diagrams for the pole mass through order $g^3$ and for the vacuum energy through order
+$g^3$. A single, double, triple line is denoted by $-$, $=$, $\equiv$. ``On shell'' means
+$k^2=-1$.}\label{tab:diag}
+\end{table}
+
+\subsection{Building blocks}
+All the values in Table~\ref{tab:diag} are elementary. The one-loop bubble is
+\[
+  \widehat{G^2}(q)=\int\frac{\dd^2l}{(2\pi)^2}\hat G(l)\hat G(q-l)=
+     \frac{4\pi\asinh(q/2)}{q\sqrt{q^2+4}}=\frac{2\pi v}{\sinh2v},\qquad q=2\sinh v ,
+\]
+and for $k^2=-1$ the average of $\hat G(k-q)=2\pi/(q^2-2k\cdot q)$ over the direction of $q$ is
+$2\pi/(q\sqrt{q^2+4})=\pi/\sinh2v$. With $q\dd q=2\sinh2v\dd v$, and with
+$\int_0^\infty\frac{u\dd u}{\sinh u}=\frac{\pi^2}4$, $\int_0^\infty\frac{u^2\dd u}{\sinh u}=
+\frac72\zeta(3)$, $\int_0^\infty\frac{u^2\dd u}{\sinh^2u}=\frac{\pi^2}6$,
+$\int_0^\infty\frac{u^3\dd u}{\sinh^2u}=\frac32\zeta(3)$, one finds
+\begin{equation}\label{eq:blocks}
+\begin{aligned}
+ \widehat{G^3}\big|_{k^2=-1}&=2\pi\int_0^\infty\frac{v\dd v}{\sinh2v}=\frac{\pi^3}8, &
+ \int G^4&=4\pi\int_0^\infty\frac{v^2\dd v}{\sinh2v}=\frac{7\pi\zeta(3)}4,\\
+ \widehat{G\,(G^2\!*G^2)}\big|_{k^2=-1}&=4\pi^2\int_0^\infty\frac{v^2\dd v}{\sinh^22v}=\frac{\pi^4}{12}, &
+ \int\!\!\int G^2G^2G^2&=8\pi^2\int_0^\infty\frac{v^3\dd v}{\sinh^22v}=\frac{3\pi^2\zeta(3)}4,
+\end{aligned}
+\end{equation}
+and, since $(G*G)(x)=\pi|x|K_1(|x|)$ and $K_0'=-K_1$,
+$\int G^3\,(G*G)=2\pi^2\int_0^\infty\rho^2K_0^3K_1\dd\rho=\pi^2\int_0^\infty\rho K_0^4\dd\rho=
+\frac{7\pi^2\zeta(3)}8$. The first two values are equivalent to the Bessel moments
+$\int_0^\infty\rho I_0K_0^3\dd\rho=\frac{\pi^2}{16}$ and $\int_0^\infty\rho K_0^4\dd\rho=
+\frac78\zeta(3)$ of \cite{BBBG}. All of them were also checked by numerical integration in
+position space or in momentum space (Appendix~\ref{app:num}).
+
+\subsection{Results}
+\emph{Pole mass.} With the weights of Table~\ref{tab:diag},
+\[
+  \Sigma\big|_{k^2=-1}=\frac{\lambda_4^2}6\cdot\frac{\pi^3}8+\frac{\lambda_4\lambda_6}{24}\cdot
+   \frac{7\pi\zeta(3)}4-\frac{\lambda_4^3}4\cdot\frac{\pi^4}{12}-\frac{\lambda_4^3}{12}\cdot
+   \frac{7\pi^2\zeta(3)}8+O(g^4)
+   =\frac{\pi}{12}\,g^2+\Big(\frac{7\zeta(3)}{12\pi}-\frac\pi6\Big)g^3+O(g^4).
+\]
+The shift of the point of evaluation from $k^2=-1$ to $k^2=-\mph^2$ changes $\Sigma$ at order
+$g^4$ only. By \eqref{eq:pole}, $\mph^2/m_g^2=1-\frac{\pi^2}6g^2+(\frac{\pi^2}3-\frac76\zeta(3))g^3
++O(g^4)$.
+
+\emph{Vacuum energy.}
+$p_{\rm int}=\frac{\lambda_4^2}{48}\cdot\frac{7\pi\zeta(3)}4-\frac{\lambda_4^3}{48}\cdot
+\frac{3\pi^2\zeta(3)}4+O(g^4)=\frac{7\zeta(3)}{48\pi}g^2-\frac{\zeta(3)}{8\pi}g^3+O(g^4)$, that is,
+$p_{\rm int}/M_g=\frac{7\zeta(3)}{24}g^2-\frac{\zeta(3)}4g^3+O(g^4)$. There is no other diagram
+at these orders: a vacuum diagram with one vertex of degree six and vertices of degree four
+needs at least two vertices of degree four, or a second vertex of degree six, and is of order
+$g^4$. Since $\cE_1=(1+g)M_g/(4g)$,
+\begin{equation}\label{eq:Eratio}
+  \frac{\cE}{\cE_1}=1-\frac{4g}{1+g}\cdot\frac{p_{\rm int}}{M_g}
+   =1-\frac{7\zeta(3)}6\,g^3+\frac{13\zeta(3)}6\,g^4+O(g^5).
+\end{equation}
+
+\emph{Field variance and fourth cumulant.} To second order,
+$\la\varphi(0)^2\ra-G(0)=\frac{\lambda_4^2}6\int G^3\,(G*G)=\frac{7\zeta(3)}{12}g^2$. By
+Lemma~\ref{lem:lat}, $G(0)-\log\frac1\eps-\clat\to-\log m_g+c_*-\clat=-\log\frac{m_g}2-\gE$, and
+$\log m_g=\log\mph+\frac{\pi^2}{12}g^2+O(g^3)$. This gives the third line of
+Proposition~\ref{pr:loops}. At lowest order $\la\varphi(0)^4\ra_c=-\lambda_4\int G^4=
+-\frac{7\zeta(3)}2g$.
+
+\emph{A consistency check.} From the last two results,
+with the Wick ordering taken with respect to $P_{M_g}$,
+$K/M_g=\la\wick{\cosh2b\varphi}\ra=1+2g\la\wick{\varphi^2}\ra+\frac{2g^2}3\la\varphi^4\ra_c
++\dots=1+\frac{7\zeta(3)}6g^3-\frac{7\zeta(3)}3g^3+O(g^4)=1-\frac{7\zeta(3)}6g^3+O(g^4)$, in
+agreement with the scaling relation $K=\frac{4g}{1+g}\cE$ of Remark~\ref{rem:scaling} and with
+\eqref{eq:Eratio}.
+
+\section{The exact formulas in the present normalisation}\label{sec:exact}
+\subsection{Dictionary}
+The formulas of \cite{Zmass,DDV,Ztba,LZ,FLZZ} refer to the action
+$\int[\frac1{4\pi}(\partial\varphi)^2+2\mu_Z\cosh(2b\varphi)]\dd^2x$ with exponential fields
+normalised by the massless free field, $\la e^{2a\varphi}(x)e^{-2a\varphi}(0)\ra_0=|x|^{-4a^2}$,
+which corresponds to the covariance $-\log|x|$. On the lattice the massless Green function
+satisfies $G(0)-G(x)=\log\frac{|x|}\eps+\clat+o(1)$, so a field with covariance $-\log|x|$ at
+separated points has variance $\log\frac1\eps+\clat$ at a point. Hence
+$\wick{e^{2a\varphi}}=\lim_{\eps\to0}\eps^{2a^2}e^{-2a^2\clat}e^{2a\varphi_\eps}$, and
+\[
+  \frac{\mu_\eps}{4g}\cosh(2b\varphi)=2\mu_Z\wick{\cosh(2b\varphi)},\qquad
+  \mu_Z=\frac{\mu_c}{8g},\qquad \mu_c=\mu\,e^{2g\clat}.
+\]
+In these terms $m_g^{2+2g}=2\pi\mu_c\,(2e^{-\gE})^{2g}$ and $K=\mu_c\la\wick{e^{2b\varphi}}\ra$.
+
+\emph{Mass} \cite{Zmass}.
+\begin{equation}\label{eq:mass}
+\begin{aligned}
+  \mph&=\frac{4\sqrt\pi}{\Gamma\big(\frac{1-p}2\big)\Gamma\big(1+\frac p2\big)}
+   \Big[\frac{\pi\mu_c}8\cdot\frac{\Gamma(1+g)}{\Gamma(1-g)}\Big]^{\frac1{2+2g}},\\
+  \frac{\mph^2}{m_g^2}&=\frac{16\pi}{\Gamma\big(\frac{1-p}2\big)^2\Gamma\big(1+\frac p2\big)^2}
+   \Big[\frac{\Gamma(1+g)}{16\,\Gamma(1-g)}\Big]^{1-p}\Big(\frac{e^{\gE}}2\Big)^{2p}.
+\end{aligned}
+\end{equation}
+This is the relation $-\pi\mu_Z\Gamma(1+b^2)/\Gamma(-b^2)=[\mph\Gamma(\frac{1-p}2)\Gamma(1+\frac p2)/
+(4\sqrt\pi)]^{2+2b^2}$.
+
+\emph{Bulk energy} \cite{DDV,Ztba}.
+\begin{equation}\label{eq:bulk}
+  \cE=\frac{\mph^2}{8\sin\pi p},\qquad\text{hence}\qquad \frac{\cE}{\cE_1}=\frac{\mph^2}{m_g^2}\cdot
+   \frac{\pi p}{\sin\pi p} .
+\end{equation}
+
+\emph{One-point functions} \cite{LZ,FLZZ}. For $|\alpha|$ small enough (for $\alpha=b$: $g<1$),
+\begin{equation}\label{eq:vev}
+  \log\la\wick{e^{2\alpha\varphi}}\ra=-2\alpha^2\log\frac{\mph\,\Gamma\big(\tfrac{1-p}2\big)
+   \Gamma\big(1+\tfrac p2\big)}{4\sqrt\pi}+\int_0^\infty\Big[-\frac{\sinh^2(2\alpha bt)}
+   {2\sinh(gt)\sinh t\cosh((1+g)t)}+2\alpha^2e^{-2t}\Big]\frac{\dd t}t .
+\end{equation}
+The coefficient of $2\alpha^2$ is \eqref{eq:phi2}. At $g=0$ it is $-\log\frac{\mph}4-J(0)=
+-\log\frac{\mph}2-\gE$, the free value, because $J(0)=\int_0^\infty(\frac1{\sinh u}-
+\frac{e^{-u}}u)\dd u=\gE+\log2$.
+
+\subsection{Comparison with the loop expansion}
+Expanding \eqref{eq:mass} and \eqref{eq:bulk} with a computer algebra system gives
+\begin{align*}
+ \frac{\mph^2}{m_g^2}&=1-\frac{\pi^2}6g^2+\Big(\frac{\pi^2}3-\frac{7\zeta(3)}6\Big)g^3
+   +\Big(\frac{\pi^4}{120}-\frac{\pi^2}2+\frac{13\zeta(3)}6\Big)g^4\\
+  &\quad+\Big(\frac{2\pi^2}3-\frac{\pi^4}{30}-\frac{11\zeta(3)}3+\frac{7\pi^2\zeta(3)}{36}
+   -\frac{31\zeta(5)}{40}\Big)g^5+O(g^6),\\
+ \frac{\cE}{\cE_1}&=1-\frac{7\zeta(3)}6g^3+\frac{13\zeta(3)}6g^4-\Big(\frac{11\zeta(3)}3
+   +\frac{31\zeta(5)}{40}\Big)g^5\\
+  &\quad+\Big(\frac{49\zeta(3)^2}{72}+\frac{17\zeta(3)}3+\frac{91\zeta(5)}{40}
+   \Big)g^6+O(g^7).
+\end{align*}
+The terms of order $g^2,g^3$ of the first line and $g^3,g^4$ of the second are those of
+Section~\ref{sec:pt}. In particular there is no term of order $g$ in the mass ratio, which
+means that $m_g$ is the correct one-loop mass, and there are no terms of order $g,g^2$ in
+$\cE/\cE_1$, which means that $\cE_1$ contains the complete tree-level, one-loop and two-loop
+vacuum energy. The polynomial terms in $\pi^2$ cancel in
+$\cE/\cE_1$.
+
+For the one-point functions, the coefficient of $g^2$ in \eqref{eq:phi2} is
+$\frac7{12}\zeta(3)-\frac{\pi^2}{12}$, and the term of order $\alpha^4$ in \eqref{eq:vev} is
+$-\frac{8\alpha^4g}3\int_0^\infty\frac{t^2\dd t}{\sinh t\cosh t}(1+O(g))=-\frac73\zeta(3)\alpha^4g$,
+which is $\frac{(2\alpha)^4}{4!}\la\varphi^4\ra_c$ with $\la\varphi^4\ra_c=-\frac72\zeta(3)g$. Both
+agree with Proposition~\ref{pr:loops}. Finally, \eqref{eq:vev} at $\alpha=b$ and the relation
+$K=\frac{4g}{1+g}\cE$ of Remark~\ref{rem:scaling} require
+$\la\wick{e^{2b\varphi}}\ra=4g\cE/((1+g)\mu_c)$ with $\cE$ from \eqref{eq:bulk}; numerically the
+two sides agree to twenty digits at $g=0.1,0.3,0.7$. This proves the first statement of
+Proposition~\ref{pr:agree}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$g$ & $r(g)$ & $e^{-r(g)}$ & $\cE/\cE_1$ (exact formula) & $2\pi K/\mph^2=\pi p/\sin\pi p$\\
+\midrule
+0.02 & $2.247\cdot10^{-5}$ & 0.9999775 & 0.9999892 & 1.00063\\
+0.05 & $3.539\cdot10^{-4}$ & 0.9996462 & 0.9998395 & 1.00374\\
+0.10 & 0.002913 & 0.9970914 & 0.9988144 & 1.01372\\
+0.20 & 0.026379 & 0.9739663 & 0.9917444 & 1.04720\\
+0.30 & 0.114815 & 0.8915311 & 0.9751905 & 1.09329\\
+0.40 & 0.470059 & 0.6249657 & 0.9466190 & 1.14807\\
+0.45 & 1.242 & 0.2887 & 0.9271018 & 1.17795\\
+0.49 & 7.374 & 0.0006 & 0.9086875 & 1.20285\\
+\bottomrule
+\end{tabular}
+\caption{The rigorous bounds $e^{-r(g)}\le\cE/\cE_1\le1$ of Theorem~\ref{th:F} against the exact
+formula. For $g\ge\frac12$ only the upper bound is available; the exact ratio decreases from
+$0.904$ at $g=0.5$ to $0.161$ at $g=0.99$. The last column is the ratio in the mass bound of
+Theorem~\ref{th:K}.}\label{tab:sandwich}
+\end{table}
+
+The second statement of Proposition~\ref{pr:agree} is Table~\ref{tab:sandwich} together with
+$\pi p/\sin\pi p\ge1$. At small $g$ the exact value sits in the middle of the rigorous window,
+$\cE/\cE_1-e^{-r}\approx1-\cE/\cE_1\approx\frac76\zeta(3)g^3$, as explained in
+Remark~\ref{rem:half}.
+
+\begin{remark}[Status]
+The formulas \eqref{eq:mass}--\eqref{eq:vev} are conjectures in the mathematical sense, and so
+is their identification with the continuum limit of the lattice model \eqref{eq:nu}. Low-order
+perturbative tests of exact one-point functions are standard in the physics literature; see
+for instance \cite{ABKR} for two-loop tests in affine Toda theories, and \cite{KLM} for a
+discussion of the sinh--Gordon model, its Feynman diagrams and its relation with the
+sine--Gordon model. The three-loop mass and
+the four-loop vacuum energy above were computed independently for these notes; we have not
+searched the literature systematically for them.
+\end{remark}
+
+\section{Analytic structure: proofs}\label{sec:struct}
+\subsection{Mass and bulk energy}
+\begin{proof}[Proof of Proposition~\ref{pr:an}]
+The map $g\mapsto p=g/(1+g)$ sends the disc $|g|<1$ onto the half-plane $\re p<\frac12$. In
+\eqref{eq:mass}, $1/\Gamma(\frac{1-p}2)^2$ and $1/\Gamma(1+\frac p2)^2$ are entire functions of
+$p$, and $\Gamma(1+g)/\Gamma(1-g)$ is analytic and free of zeros in $|g|<1$, so its power
+$1-p$ is analytic there. Hence $\mph^2/m_g^2$ is analytic in $|g|<1$. As $g\to1$,
+$1/\Gamma(1-g)\sim1-g$ and $1-p\to\frac12$, so the ratio vanishes like $(1-g)^{1/2}$: there is a
+branch point at $g=1$. In the disc the ratio has double zeros at $p=-2j$, that is, at
+$g=-2j/(2j+1)$, $j\ge1$, and no others.
+
+By \eqref{eq:bulk}, $\cE=\mph^2/(8\sin\pi p)$. In $\re p<\frac12$ the zeros of $\sin\pi p$ are
+$p=0,-1,-2,\dots$. At $p=0$, $\cE=\frac{2\pi\mu}{8\pi g}(1+O(g))$, so $\cE-\mu/(4g)$ is regular. At
+$p=-2j$ the double zero of $\mph^2$ cancels the zero of the sine. At $p=-(2j+1)$, that is, at
+$g=-\frac12,-\frac34,-\frac56,\dots$, there are simple poles, because $\mph^2\ne0$ there. The
+nearest one is $g=-\frac12$, the free-fermion point $\beta^2=\frac12$ of the sine--Gordon model,
+where the bulk energy is known to require an additional logarithmic subtraction.
+\end{proof}
+Numerically, with $\mu_c=1$, the $n$-th Taylor coefficients $\tau_n$ of $\mph^2/m_g^2$ and of
+$\cE-1/(4g)$ have $|\tau_n|^{1/n}=1.16$ and $1.92$ at $n=40$, consistent with the radii $1$ and
+$\frac12$.
+
+\subsection{The decomposition of \texorpdfstring{$J$}{J}}
+\begin{lemma}\label{lem:series}
+For $t>0$ and $g>0$,
+\[
+  \frac{gt}{\sinh gt}\cdot\frac1{\sinh t\,\cosh((1+g)t)}=8gt\sum_{(j,k)\in\mathsf S}e^{-2(jg+k)t},
+  \qquad \mathsf S=\{(j,k)\in\N^2:\ \min(j,k)\text{ is odd}\}.
+\]
+\end{lemma}
+\begin{proof}
+Expand $1/\sinh(gt)=2\sum_{a\ge0}e^{-(2a+1)gt}$, $1/\sinh t=2\sum_{c\ge0}e^{-(2c+1)t}$ and
+$1/\cosh((1+g)t)=2\sum_{l\ge0}(-1)^le^{-(2l+1)(1+g)t}$. The product is
+$8\sum_{a,c,l}(-1)^le^{-2[(a+l+1)g+(c+l+1)]t}$. For fixed $j=a+l+1$ and $k=c+l+1$ the index $l$
+runs from $0$ to $\min(j,k)-1$, and $\sum_l(-1)^l$ is $1$ if $\min(j,k)$ is odd and $0$
+otherwise.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:vev}\textup{(i)}]
+Let $g>0$ and $\phi(x)=(1+x)e^{-x}$. Since $\int_\delta^\infty8gt\,e^{-2\omega t}\dd t=
+\frac{2g}{\omega^2}\phi(2\omega\delta)$ and $\int_\delta^\infty e^{-2t}\frac{\dd t}t=
+\log\frac1{2\delta}-\gE+O(\delta)$, Lemma~\ref{lem:series} gives
+\begin{equation}\label{eq:Jdelta}
+  J(g)=\lim_{\delta\to0}\Big[\sum_{(j,k)\in\mathsf S}\frac{2g}{(jg+k)^2}\,\phi\big(2(jg+k)\delta\big)
+     -\log\frac1{2\delta}+\gE\Big].
+\end{equation}
+Let $\mathsf T=\{(j,k):k\text{ odd}\}$. Then $\mathsf S\setminus\mathsf T=\{k\text{ even},\ j
+\text{ odd},\ j<k\}$ and $\mathsf T\setminus\mathsf S=\{k\text{ odd},\ j\text{ even},\ j<k\}$, so
+the sum over $\mathsf S$ is the sum over $\mathsf T$ plus
+$\sum_{k\ge2}(-1)^kR_k^\delta(g)$, where $R^\delta_k(g)=\sum_{j<k,\,j+k\text{ odd}}
+\frac{2g}{(jg+k)^2}\phi(2(jg+k)\delta)$.
+
+\emph{The sum over $\mathsf T$.} For fixed odd $k$ the function
+$f_k(x)=\frac{2g}{(xg+k)^2}\phi(2(xg+k)\delta)$ is positive and decreasing on $[0,\infty)$, and
+$\int_0^\infty f_k(x)\dd x=\int_k^\infty2\phi(2u\delta)u^{-2}\dd u=\frac2ke^{-2k\delta}$. Hence
+$-\frac{2g}{k^2}\le\sum_{j\ge1}f_k(j)-\frac2ke^{-2k\delta}\le0$. Moreover
+$\sum_{k\text{ odd}}\frac2ke^{-2k\delta}=\log\coth\delta=\log\frac1\delta+O(\delta^2)$. By dominated
+convergence,
+\[
+  \lim_{\delta\to0}\Big[\sum_{\mathsf T}-\log\frac1\delta\Big]=\sum_{k\text{ odd}}\Big[\sum_{j\ge1}
+   \frac{2g}{(jg+k)^2}-\frac2k\Big]=\sum_{k\text{ odd}}\Big[\frac2g\psi'\Big(1+\frac kg\Big)-\frac2k\Big]
+   =\Jsing(g).
+\]
+
+\emph{The remaining sum.} Pair $k=2i$ with $k=2i+1$:
+$R^\delta_{2i}-R^\delta_{2i+1}=2g\sum_{l=1}^i[\Theta((2l-1)g+2i)-\Theta(2lg+2i+1)]$ with
+$\Theta(x)=x^{-2}\phi(2x\delta)$. Since $|\Theta'(x)|\le2x^{-3}+4\delta^2x^{-1}e^{-2x\delta}$ and
+$x\ge2i$, the paired terms are bounded by $C(i^{-2}+\delta^2e^{-4i\delta})$, and
+$\sum_i\delta^2e^{-4i\delta}=O(\delta)$. Hence the limit $\delta\to0$ may be taken term by term,
+and it equals $\sum_{k\ge2}(-1)^kR_k(g)=\Jreg(g)$, summed in the order of $k$. With
+$-\log\frac1{2\delta}+\log\frac1\delta=\log2$, \eqref{eq:Jdelta} becomes
+$J=\gE+\log2+\Jreg+\Jsing$ for $g>0$.
+
+\emph{Analyticity.} For $g$ in a compact subset of $\C\setminus(-\infty,-1]$ there is $c>0$ with
+$|jg+k|\ge ck$ for all $1\le j<k$. The same pairing gives
+$|R_{2i}(g)-R_{2i+1}(g)|\le Ci^{-2}$ and $|R_k(g)|\le C/k$ uniformly on such a set, so $\Jreg$ is
+analytic in $\C\setminus(-\infty,-1]$, in particular in $|g|<1$. For $g$ in a compact subset of
+$\C\setminus(-\infty,0]$ the points $k/g$ stay in a sector $|\arg z|\le\pi-\delta'$, where
+$\psi'(1+z)=z^{-1}+O(|z|^{-2})$; the terms of $\Jsing$ are $O(|g|k^{-2})$ and $\Jsing$ is
+analytic there. Both sides of the decomposition are analytic in $\re g>0$, so it holds there.
+\end{proof}
+
+The Taylor coefficients of $\Jreg$ are
+\[
+  a_n=2n(-1)^{n-1}\sum_{k\ge2}\frac{(-1)^k}{k^{n+1}}\sum_{\substack{1\le j<k\\ j+k\text{ odd}}}j^{n-1},
+\]
+in particular $a_1=\frac{\pi^2}8-\log2$, $a_2=\log2-\frac78\zeta(3)$ and
+$a_3=\frac34\zeta(3)-\log2$.
+Together with the coefficients $-\frac{\pi^2}8$, $\frac7{24}\zeta(3)$, $0$ of $\Jsing$ this gives
+$c_1=-\log2$, $c_2=\log2-\frac7{12}\zeta(3)$, $c_3=\frac34\zeta(3)-\log2$, in agreement with a
+direct expansion of the integral and with Section~\ref{sec:pt}.
+
+By \eqref{eq:mass}, $\mph\Gamma(\frac{1-p}2)\Gamma(1+\frac p2)/(4\sqrt\pi)=
+[\frac{\pi\mu_c}8\Gamma(1+g)/\Gamma(1-g)]^{(1-p)/2}$, so the formula \eqref{eq:phi2} can be written
+\begin{equation}\label{eq:phi2dec}
+  \la\wick{\varphi^2}\ra=\underbrace{-\frac{1-p}2\log\Big[\frac{\pi\mu_c}8\cdot
+   \frac{\Gamma(1+g)}{\Gamma(1-g)}\Big]-\gE-\log2-\Jreg(g)}_{\text{analytic in }|g|<1}\ -\ \Jsing(g) .
+\end{equation}
+All the non-analyticity of $\la\wick{\varphi^2}\ra$ at $b=0$ is in the explicit series $\Jsing$.
+
+\subsection{Divergence and Borel summability}
+\begin{proof}[Proof of Proposition~\ref{pr:vev}\textup{(ii)}]
+For $\re z>-1$, $\psi'(1+z)=\int_0^\infty\frac{t\,e^{-zt}}{e^t-1}\dd t$, and
+$\frac t{e^t-1}=\sum_{n\ge0}B_n\frac{t^n}{n!}$ for $|t|<2\pi$, with $B_1=-\frac12$. By Watson's
+lemma, $\psi'(1+z)=\sum_{n=0}^{N-1}B_nz^{-n-1}+O(|z|^{-N-1})$ uniformly in $|\arg z|\le\pi-\delta$,
+$|z|\ge1$. With $z=k/g$ and $|g|\le1$,
+$\frac2g\psi'(1+\frac kg)-\frac2k=\sum_{n=1}^{N-1}2B_n\,g^nk^{-n-1}+O(|g|^Nk^{-N-1})$ uniformly in
+$k$, and since $\sum_{k\text{ odd}}k^{-s}=(1-2^{-s})\zeta(s)$,
+\[
+  \Jsing(g)=\sum_{n=1}^{N-1}2B_n\big(1-2^{-n-1}\big)\zeta(n+1)\,g^n+O(|g|^N)\qquad(g\to0,\
+   |\arg g|\le\pi-\delta).
+\]
+Adding the Taylor series of $\Jreg$ gives the expansion of $J$ and the formula for $c_n$; its
+radius of convergence is at least $1$, so $\limsup|a_n|^{1/n}\le1$. As
+$|B_{2l}|\sim2(2l)!/(2\pi)^{2l}$, the series $\sum c_ng^n$ has radius of convergence zero. If $J$
+had an analytic continuation to a neighbourhood of $0$, its Taylor series at $0$ would be an
+asymptotic expansion along the positive axis and would therefore coincide with $\sum c_ng^n$,
+which is impossible.
+
+The substitution $t=u/k$ in the integral for $\psi'$ gives
+$\frac2g\psi'(1+\frac kg)=\frac1g\int_0^\infty e^{-u/g}\frac2k\cdot\frac{u/k}{e^{u/k}-1}\dd u$, and
+$\frac2k=\frac1g\int_0^\infty e^{-u/g}\frac2k\dd u$. Summing over odd $k$, with the bound
+$|\frac x{e^x-1}-1|\le\frac x2$ for $x\ge0$, gives the Borel representation with
+$\mathcal B(u)=\sum_{k\text{ odd}}\frac2k[\frac{u/k}{e^{u/k}-1}-1]=\sum_{n\ge1}2B_n(1-2^{-n-1})
+\zeta(n+1)\frac{u^n}{n!}$. The $k$-th term has simple poles at $u=2\pi ink$, $n\ne0$, with residue
+$4\pi in$; at $u=2\pi iN$ the residues add up to $4\pi iN\sum_{k\mid N,\ k\text{ odd}}k^{-1}\ne0$.
+\end{proof}
+
+\subsection{Continuation across the imaginary axis}
+\begin{proof}[Proof of Proposition~\ref{pr:vev}\textup{(iii)}]
+Let $\theta_0>0$ be small and let $J^{\theta}(g)$ denote the integral \eqref{eq:phi2} along the
+ray $\arg t=-\theta$. The integrand has poles at $t_n=i\pi n/g$, at $i\pi n$ and at
+$i\pi(n+\frac12)/(1+g)$. For $0\le\arg g<\frac\pi2$ the poles $t_n$, $n\ge1$, lie above the
+positive axis, no pole lies in the sector $-\theta_0\le\arg t\le0$, and $J_+=J^{\theta_0}$. The function $J^{\theta_0}$ is analytic as long as no pole lies on its ray,
+so it continues $J_+$ to $\frac\pi2\le\arg g<\frac\pi2+\theta_0$. There the poles $t_n$, $n\ge1$,
+lie between the ray and the positive axis, and no other pole does. Hence
+$J^{\theta_0}(g)-J_-(g)=2\pi i\sum_{n\ge1}\mathrm{Res}_{t=t_n}$. Near $t_n$,
+$\sinh gt=(-1)^ng(t-t_n)+\dots$ and $\cosh((1+g)t_n)=(-1)^n\cosh t_n$, so the residue is
+$t_n/(\sinh t_n\cosh t_n)=2t_n/\sinh2t_n$. With $q=e^{-2\pi i/g}$, $|q|<1$, and
+$1/\sinh(2\pi in/g)=2\sum_{l\text{ odd}}q^{nl}$,
+\[
+  J_+(g)-J_-(g)=2\pi i\sum_{n\ge1}\frac{2\pi in/g}{\sinh(2\pi in/g)}
+   =-\frac{8\pi^2}g\sum_{n\ge1}\sum_{l\text{ odd}}n\,q^{nl}=-\frac{8\pi^2}g\sum_{N\ge1}\sigma_o(N)q^N .
+\]
+The right-hand side of \eqref{eq:lambert} is analytic in $\{-1<\re g<0,\ \im g>0\}$ and is
+therefore the continuation of $J_+$ to this region.
+
+Let $g\to g_0=-c/a$ along $g=g_0+i\eta$, $\eta\downarrow0$, where $0<c<a$ are coprime and $c$ is
+odd. Then $|q|=e^{-2\pi\eta/|g|^2}$ and $q\to e^{2\pi ia/c}$, a primitive $c$-th root of unity.
+In $\sum_N\sigma_o(N)q^N=\sum_{l\text{ odd}}q^l/(1-q^l)^2$ the terms with $c\mid l$ have
+$|1-q^l|\approx2\pi\eta la^2/c^2$ and add up to $\frac{c^2}{32a^4\eta^2}(1+o(1))$, while the
+other terms add up to $O(\eta^{-1})$. Thus
+$J_+(g_0+i\eta)=\frac{\pi^2c}{4a^3\eta^2}(1+o(1))$. The points $-c/a$ with $c$ odd are dense in
+$(-1,0)$, so $J_+$ cannot be continued across any subinterval.
+\end{proof}
+
+\begin{remark}[The sine--Gordon function]
+By the reflection formula $\psi'(1+z)+\psi'(-z)=\pi^2/\sin^2\pi z$ and
+$\pi^2/\sin^2\pi z=-4\pi^2\sum_{n\ge1}n\,e^{-2\pi inz}$ for $\im z<0$, the series $\Jsing$ equals
+$\tilde J(g)-\frac{8\pi^2}g\sum_N\sigma_o(N)q^N$ in the second quadrant, where
+$\tilde J(g)=-\sum_{k\text{ odd}}[\frac2g\psi'(-\frac kg)+\frac2k]$ is analytic in
+$\C\setminus[0,\infty)$. Comparing with \eqref{eq:lambert},
+\[
+   J_-(g)=\gE+\log2+\Jreg(g)+\tilde J(g)\qquad(-1<\re g<0).
+\]
+So the sinh--Gordon and the sine--Gordon functions have the same regular part and the same
+asymptotic series, and differ in the way the divergent part is resummed: $\Jsing$ and
+$\tilde J$ are the Borel sums of the same series in the directions $g>0$ and $g<0$. The Lambert
+series is the Stokes jump between them. For $g=-\beta^2$ the terms of $\tilde J$ are
+$\frac2{\beta^2}\psi'(\frac k{\beta^2})-\frac2k$.
+\end{remark}
+
+\subsection{General exponents}
+\begin{proof}[Proof of Proposition~\ref{pr:vev}\textup{(iv)}]
+Let $\alpha=ab$ with $a$ fixed, and let $I_a(g)$ be the integral in \eqref{eq:vev}; then
+$\sinh^2(2\alpha bt)=\sinh^2(2agt)$. The argument of the previous proof applies. The residue of
+the integrand at $t_n=i\pi n/g$ is
+$-\sinh^2(2agt_n)/(g\,t_n\sinh2t_n)=\sin^2(2\pi na)/(i\pi n\,\sinh(2\pi in/g))$, so the
+continuation of $I_a$ from $\re g>0$ and the function defined by the same integral for
+$\re g<0$ differ by $\sum_{n\ge1}2\sin^2(2\pi na)/(n\sinh(2\pi in/g))$. This vanishes for all $g$
+if and only if $\sin(2\pi na)=0$ for all $n$, that is, $2a\in\Z$. For fixed $\alpha$ the same
+computation gives the formula of the proposition; expanding it to second order in $\alpha$
+gives back \eqref{eq:lambert}.
+\end{proof}
+If $2a=\kappa\in\N$, then $\sinh^2(\kappa gt)/\sinh(gt)$ is an entire function of $gt$, the
+integrand has no poles that depend on $1/g$, and $I_a$ is analytic in the strip
+$-\frac1\kappa<\re g<\frac1{\kappa-1}$ (the whole half-plane $\re g>-1$ if $\kappa=1$). For
+$\kappa=2$, the field $\wick{e^{2b\varphi}}$ of the
+action, the strip is $-\frac12<\re g<1$, in agreement with Proposition~\ref{pr:an} and with
+$K=\frac{4g}{1+g}\cE$.
+
+\section{Discussion and open problems}\label{sec:disc}
+\subsection{Summary of the status}
+\begin{center}
+\small
+\begin{tabular}{p{3.6cm}p{4.2cm}p{7.2cm}}
+\toprule
+quantity & exact formulas at $b=0$ & proved in these notes\\
+\midrule
+$F=\cE-\mu/(4b^2)$ & analytic, $|b^2|<\frac12$ & $F(0)$ and $F'(0)$;\ \ $|F-F_1|\le M_gb^4$ for
+   $b^2\le\frac15$\\[3pt]
+$K=\mu\la\wick{\cosh2b\varphi}\ra$ & analytic, $|b^2|<\frac12$ & $e^{-r(b^2)}\le K/M_g\le1+4b^3$ for
+   $b^2\le\frac1{10}$\\[3pt]
+mass $\mph$ & analytic, $|b^2|<1$ & $\mph^2\le(1+4b^3)m_g^2$;\ \ no sharp lower bound\\[3pt]
+$\la\wick{\varphi^2}\ra$, $\la\wick{e^{2\alpha\varphi}}\ra$ & Borel summable, not analytic &
+   only the structure of the formula\\[3pt]
+two-point function & not known for $x\ne0$ & $\hat S(k)\ge2\pi/(k^2+2\pi\bar K)$\\[3pt]
+finite volume & not analytic & the one-site model\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here ``$K/M_g\le1+4b^3$'' and the bounds on $F$ and $\mph$ refer to limit points along sequences
+with $L^{-2}\log\log(1/\eps)\to0$, as in the theorems.
+
+\subsection{Why the free energy and the mass are special}
+The results of Section~\ref{sec:struct} rule out the most direct strategy. A convergent
+expansion around the free field of mass $m_g$, of cluster or renormalisation group type, would
+control the free energy together with the expectations of local fields, and would give
+analyticity of both. For instance, let $F(g,\delta)$ be the free energy of the model with the
+additional term $\delta\int\wick{\varphi^2}$ in the action. Then
+$\partial_\delta F(g,0)=\la\wick{\varphi^2}\ra$ is not analytic at $g=0$, so $F$ is not jointly
+analytic near $(0,0)$, although $F(g,0)$ is, according to \eqref{eq:bulk}. Analyticity of the
+free energy is a property of the interaction $\cosh(2b\varphi)$ alone.
+
+Two structures distinguish this interaction. The first is its period $i\pi/b$ in the field.
+By Proposition~\ref{pr:vev}(iv) the fields $e^{\kappa b\varphi}$, $\kappa\in\Z$, which are
+invariant up to a sign under $\varphi\mapsto\varphi+i\pi/b$, are exactly the exponential fields
+whose expectations have no Stokes terms. On the sine--Gordon side these are the fields of the
+compactified boson. The free energy is the integral of such an expectation
+(Lemma~\ref{lem:dmu}), and the mass should be the decay rate of the correlations of the
+invariant field $\sinh(2b\varphi)$. A natural question is whether the truncated correlation functions of
+$\wick{e^{\pm2b\varphi}}$ at non-coinciding points are analytic at $b=0$. We have no evidence
+beyond the one-point function.
+
+The second structure is integrability. The bootstrap programme defines the correlation
+functions of the sinh--Gordon theory by form factor series; their convergence for
+space-like separated two-point functions was proved by Kozlowski \cite{Koz}, see also
+\cite{KS}. In that framework
+the mass is a parameter and the dependence on $b$ enters through explicit functions of $p$, so
+the analyticity of $\mph(b)$ is the content of the mass formula \eqref{eq:mass}, which relates
+the bootstrap theory to the Lagrangian coupling $\mu$. A proof along these lines would require
+identifying the measure $\nub$ of \EX\ with the bootstrap theory, which is open. Constructions
+of the sinh--Gordon model by multiplicative chaos, as in \cite{GGV} on the cylinder, are a
+natural setting for this question.
+
+For Conjecture~\ref{conj}(b) the obstacle is described in Remark~\ref{rem:complex}: there is no
+evident definition of the regularised model for complex $b$, even in finite volume, with
+bounds that are uniform in the cutoff.
+
+\subsection{The sine--Gordon side}
+Under $g\mapsto-\beta^2$ the functions $F_1$, \eqref{eq:mass} and \eqref{eq:bulk} become the
+corresponding sine--Gordon quantities: $\mph$ becomes the mass $m_1$ of the first breather and
+$\cE$ becomes $-m_1^2/(8\sin\pi\xi)$ with $\xi=\beta^2/(1-\beta^2)$, the Destri--De~Vega formula
+\cite{DDV}. So the conjectured analyticity of $F$ and $\mph$ at $b=0$ says that the
+sinh--Gordon and sine--Gordon models are two real sections of one analytic family, in their
+vacuum sector. This cannot extend to all correlation functions. By the form factor picture
+the sine--Gordon two-point function of $\varphi$ contains contributions of
+soliton--antisoliton states, of size $e^{-2M_s|x|}$, and the soliton mass
+$M_s=m_1/(2\sin\frac{\pi\xi}2)\approx m_1/(\pi\beta^2)$ diverges as $\beta\to0$. These terms are
+smaller than any power of $\beta^2$ and are not analytic at $\beta=0$. Hence, if the
+sinh--Gordon two-point function at a fixed $x\ne0$ is analytic at $b=0$, its continuation to
+$b^2<0$ is not the sine--Gordon function. We do not know whether it is analytic. What is clear
+from \eqref{eq:phi2} is that no such statement can be uniform as $x\to0$, and that the radius
+of analyticity, if positive, must shrink to zero with $|x|$. These remarks are heuristic.
+
+\subsection{Open problems}
+\begin{enumerate}
+\item \emph{A sharp lower bound for the mass.} Show that
+$\liminf_{b\to0}\mph(b)\ge(2\pi\mu)^{1/2}$, or at least that the mass gap is bounded below
+uniformly for $b\in(0,b_0]$ at fixed $\mu$. By Lemma~\ref{lem:cov} it would suffice to bound the
+averaged Green function $\la(A+\mu_\eps\cosh2b\varphi)^{-1}\ra_\nu$ of a Schr\"odinger operator
+whose random potential is the measure $\mu\wick{\cosh2b\varphi}$; for small $b$ this measure is
+close to the constant $K$ on scales above $1/m_g$, with relative variance $O(b^2)$.
+\item \emph{Existence of the limits} of $\cE_{\eps,L}$ and of $K_{\eps,L}$. By
+Remark~\ref{rem:scaling} this would give $K=\frac{4g}{1+g}\cE\le M_g$ and $\mph\le m_g$.
+\item \emph{The second derivative.} Show that $F=F_1-\frac7{24}\zeta(3)M_gg^2+o(g^2)$. By
+Remark~\ref{rem:half} this amounts to controlling the variance of $X$ in the proof of
+Proposition~\ref{pr:star}.
+\item \emph{Asymptotic expansions to all orders} for $F$, $K$, $\mph$ and the Schwinger
+functions; then Borel summability, Conjecture~\ref{conj}(b).
+\item \emph{Analyticity of $F$ and $\mph$ at $b=0$}, Conjecture~\ref{conj}(a).
+\item \emph{Fixed separation.} Is the two-point function at fixed $x\ne0$ analytic at $b=0$?
+Are the truncated correlation functions of $\wick{e^{\pm2b\varphi}}$?
+\item \emph{Finite volume.} Prove that $\cE_{\eps,L}$ is not analytic at $b=0$ for every finite
+torus, and determine whether the obstruction is $e^{-\mu_\eps V/(2b^2)}$ as for one site.
+\end{enumerate}
+
+\appendix
+\section{Numerical checks}\label{app:num}
+The following scripts accompany these notes, in the archive of checks; all use \texttt{mpmath}
+with 30 digits unless stated otherwise, and their outputs are in the corresponding
+\texttt{.log} files. The module \texttt{exact.py} contains the formulas of
+Section~\ref{sec:exact}.
+\begin{itemize}
+\item \texttt{check\_bessel.py}: the Bessel moments and elementary integrals of
+Section~\ref{sec:pt} to 30 digits, and the lattice constant:
+$G^\eps_M(0)-\log\frac1{m\eps}=1.7328679512$ at $m\eps=10^{-5}$, against
+$\frac52\log2=1.7328679514$.
+\item \texttt{check\_wick.py}: enumeration of all Wick pairings without self-contractions; the
+counts $192$, $720$, $20736$, $6912$, $24$, $1728$ give the weights $\frac16$, $\frac1{24}$,
+$\frac14$, $\frac1{12}$, $\frac1{48}$, $\frac1{48}$ of Table~\ref{tab:diag}.
+\item \texttt{check\_threeloop.py}: the bubble and the on-shell angular average; the values
+\eqref{eq:blocks} in position and in momentum space; the coefficients $-1.644934066848$ and
+$1.887468413344$ of $g^2,g^3$ in $\mph^2/m_g^2$ from the diagrams and from \eqref{eq:mass};
+the coefficients of $\cE/\cE_1$ from \eqref{eq:bulk}.
+\item \texttt{series\_exact.py}: the closed forms of Section~\ref{sec:exact} with \texttt{sympy}.
+\item \texttt{check\_vev.py}: \eqref{eq:vev} at $\alpha=b$ against \eqref{eq:bulk}, to 20 digits;
+the coefficients $c_n$ of $J$ for $n\le24$, for example $c_{24}=-173160.50628581$ against
+$2B_{24}=-173160.50622711$; the two-loop coefficient $-0.12126717324768$ of
+$\la\wick{\varphi^2}\ra$.
+\item \texttt{check\_structure.py}, \texttt{check\_more.py}: the jump of $J$ across the imaginary
+axis; \eqref{eq:lambert} at $g=-0.3+0.25i$, $-0.5+0.1i$, $-0.2+0.3i$ to 12 digits; the growth of
+$J_+$ near $-\frac12$, $-\frac13$, $-\frac23$; the radii of convergence in
+Proposition~\ref{pr:an}; Table~\ref{tab:sandwich}; the function $h$ of
+Proposition~\ref{pr:fv}; the triangle diagram; the constant $\frac M4$ of
+Lemma~\ref{lem:lat}(c) ($0.2625$, $0.2546$, $0.2515$ at $\eps=0.2,0.1,0.05$ for $M=1$).
+\item \texttt{check\_final.py}: the constants used in the proofs of Theorems~\ref{th:F}
+and~\ref{th:K}; the decomposition of Proposition~\ref{pr:vev}(i) at $g=0.4$, $1$, $0.2+0.6i$
+and the formula for $J_-$ at $g=-1/\pi$, $-1/\sqrt3$, with differences below $10^{-8}$; the
+coefficients $a_n$; the Borel representation.
+\item \texttt{check\_stokes.py}: the Stokes term of Proposition~\ref{pr:vev}(iv) for
+$a=0.3,0.5,0.8,1$ at two complex values of $g$, to 10 digits (it vanishes for $a=\frac12,1$); the
+limit $\eta^2J_+(-\frac ca+i\eta)\to\frac{\pi^2c}{4a^3}$ for $\frac ca=\frac12,\frac13,\frac34,
+\frac35$.
+\item \texttt{check\_lattice.py}: a Metropolis simulation of \eqref{eq:nu} on tori with $8^2$
+and $16^2$ sites (double precision). For example, for $16^2$ sites, $L=4$, $\mu=1$, $g=0.2$:
+$K=1.2669\pm0.0050$, lattice gap mass $M_{\eps,L}=1.2719$, and $M_{\eps,L}e^{-r_{\eps,L}}=1.2339$;
+the right-hand side of \eqref{eq:star} is $0.890$, $1.235$, $1.146$ for
+$M=0.3M_{\eps,L}$, $M_{\eps,L}$, $3M_{\eps,L}$. For the zero mode, $V\Var(\bar\varphi)=
+0.737\pm0.046$ for $16^2$ sites, $L=6$, $g=0.4$, between the bounds $1/K=0.695$ and
+$1/\mu_\eps=2.19$ of Lemma~\ref{lem:cov}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem[S]{S} \emph{A susceptibility deficit for the two-dimensional sinh--Gordon field},
+manuscript supplied with the question (file \texttt{shgcrit.tex}).
+\bibitem[E]{E} \emph{The continuum sinh--Gordon field for all $b>0$: existence of the limit,
+Euclidean invariance, non-Gaussianity, and freezing for $b>1$}, working notes, 4 December 2026
+(file \texttt{sinh\_gordon\_existence\_all\_b.pdf}).
+\bibitem{ABBD} O.~Abdelghani, R.~Bauerschmidt, T.~Bodineau and B.~Dagallier,
+\emph{Log-Sobolev inequality for the sinh-Gordon model}, arXiv:2609.28091.
+\bibitem{ABKR} C.~Ahn, P.~Baseilhac, C.~Kim and C.~Rim, \emph{Perturbative test of exact vacuum
+expectation values of local fields in affine Toda theories}, Phys. Rev. D \textbf{64} (2001),
+046002; arXiv:hep-th/0102024.
+\bibitem{BBBG} D.~H.~Bailey, J.~M.~Borwein, D.~Broadhurst and M.~L.~Glasser, \emph{Elliptic
+integral evaluations of Bessel moments and applications}, J. Phys. A \textbf{41} (2008), 205203.
+\bibitem{BrL} H.~J.~Brascamp and E.~H.~Lieb, \emph{On extensions of the Brunn--Minkowski and
+Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an
+application to the diffusion equation}, J. Funct. Anal. \textbf{22} (1976), 366--389.
+\bibitem{DDV} C.~Destri and H.~J.~de~Vega, \emph{New exact results in affine Toda field
+theories: free energy and wave-function renormalizations}, Nucl. Phys. B \textbf{358} (1991),
+251--294.
+\bibitem{DU} G.~V.~Dunne and M.~\"Unsal, \emph{Uniform WKB, multi-instantons, and resurgent
+trans-series}, Phys. Rev. D \textbf{89} (2014), 105009; arXiv:1401.5202.
+\bibitem{EMS} J.-P.~Eckmann, J.~Magnen and R.~S\'en\'eor, \emph{Decay properties and Borel
+summability for the Schwinger functions in $P(\phi)_2$ theories}, Comm. Math. Phys. \textbf{39}
+(1975), 251--271.
+\bibitem{FLZZ} V.~Fateev, S.~Lukyanov, A.~Zamolodchikov and Al.~Zamolodchikov, \emph{Expectation
+values of local fields in the Bullough--Dodd model and integrable perturbed conformal field
+theories}, Nucl. Phys. B \textbf{516} (1998), 652--674; arXiv:hep-th/9709034.
+\bibitem{GJ} J.~Glimm and A.~Jaffe, \emph{Quantum physics. A functional integral point of
+view}, 2nd ed., Springer, 1987.
+\bibitem{GGV} C.~Guillarmou, T.~S.~Gunaratnam and V.~Vargas, \emph{2d sinh-Gordon model on the
+infinite cylinder}, arXiv:2405.04076.
+\bibitem{KLM} R.~Konik, M.~L\'ajer and G.~Mussardo, \emph{Approaching the self-dual point of the
+sinh-Gordon model}, J. High Energy Phys. 2021, no.~1, 014; arXiv:2007.00154.
+\bibitem{Koz} K.~K.~Kozlowski, \emph{On convergence of form factor expansions in the infinite
+volume quantum sinh-Gordon model in 1+1 dimensions}, Invent. Math. \textbf{233} (2023),
+725--827; arXiv:2007.01740.
+\bibitem{KS} K.~K.~Kozlowski and A.~Simon, \emph{Wightman axiomatics of the bootstrap
+construction of the 1+1 dimensional sinh-Gordon model}, arXiv:2511.10800.
+\bibitem{LL} G.~F.~Lawler and V.~Limic, \emph{Random walk: a modern introduction}, Cambridge
+University Press, 2010.
+\bibitem{LZ} S.~Lukyanov and A.~Zamolodchikov, \emph{Exact expectation values of local fields in
+quantum sine-Gordon model}, Nucl. Phys. B \textbf{493} (1997), 571--587.
+\bibitem{Zmass} Al.~B.~Zamolodchikov, \emph{Mass scale in the sine-Gordon model and its
+reductions}, Int. J. Mod. Phys. A \textbf{10} (1995), 1125--1150.
+\bibitem{Ztba} Al.~B.~Zamolodchikov, \emph{On the thermodynamic Bethe ansatz equation in the
+sinh-Gordon model}, J. Phys. A \textbf{39} (2006), 12863--12887; arXiv:hep-th/0005181.
+\end{thebibliography}
+\end{document}

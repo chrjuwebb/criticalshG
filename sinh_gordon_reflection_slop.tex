@@ -1,0 +1,767 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fd}{\mathfrak d}
+\newcommand{\gE}{\gamma_{\mathrm E}}
+\newcommand{\Rr}{\mathsf R}
+\newcommand{\mup}{\mu_+}
+\newcommand{\mum}{\mu_-}
+\newcommand{\EX}{\textup{[X]}}
+\newcommand{\AN}{\textup{[A]}}
+\newcommand{\IN}{\textup{[I]}}
+\newcommand{\BG}{\textup{[BGKRV]}}
+\title{Reflection relations for the sinh--Gordon one-point function,\\ derived from the Markov property and Liouville scattering theory}
+\author{Working notes (sequel to \EX)}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Of the three inputs of the conjectured exact solution of the sinh--Gordon model that were named as
+missing in \EX\ (factorised scattering, reflection relations continued in the charge, equivalence
+with the integrable lattice model), this note derives the second. Let
+$G(\alpha)=\la{:}e^{\alpha\phi(0)}{:}\ra$ be the one-point function of the continuum
+sinh--Gordon measure with interaction $\mup{:}e^{\gamma\phi}{:}+\mum{:}e^{-\gamma\phi}{:}$,
+$\gamma\in(0,2)$, on a disc with Dirichlet boundary condition, possibly modified arbitrarily
+away from the origin. \textbf{Theorem~\ref{th:fin}}: $G$, defined for real $|\alpha|<Q$, continues
+analytically across the Seiberg bound $\alpha=Q$ and satisfies $G(\alpha)=R(\alpha)G(2Q-\alpha)$,
+where $R$ is the Liouville (DOZZ) reflection coefficient with cosmological constant $\mup$; the
+coefficient does not depend on $\mum$, on the volume or on the outer modification. The proof
+is complete given one published theorem on Liouville theory (analyticity in $\alpha$ and
+reflection of the Liouville eigenfunctions $\Psi_\alpha$, Baverez--Guillarmou--Kupiainen--Rhodes--Vargas);
+everything else is the Markov property of the free field and Gaussian estimates.
+\textbf{Theorem~\ref{th:inf}} passes to infinite volume (the limit of the disc one-point
+functions exists and inherits everything), given a continuum form of Griffiths' second inequality
+(hypothesis (L)). Consequences that are now theorems: the continued
+one-point function has exactly the zeros of the Fateev--Lukyanov--Zamolodchikov--Zamolodchikov
+(FLZZ) formula on $|a|<3Q/2$; a universal law for the approach to the Seiberg bound; and
+$G=G_{\rm FLZZ}\cdot p$ with $p$ even and $Q$-periodic. What is \emph{not} obtained: $p\equiv1$.
+This cannot follow from any local argument, because $p\not\equiv 1$ on small discs although the
+reflection relations hold there. The exact free energy is therefore reduced to the
+single statement $p(b)=1$ for the infinite-volume state; the mass formula needs, in addition, the
+scattering theory.
+\end{abstract}
+
+\section{Results}\label{s:res}
+\paragraph{Conventions.} Throughout $\gamma\in(0,2)$, $Q=\frac\gamma2+\frac2\gamma$,
+$\Delta_\alpha=\frac\alpha2\big(Q-\frac\alpha2\big)$, so that $\Delta_\alpha=\Delta_{2Q-\alpha}$ and
+$\gamma Q=2+\frac{\gamma^2}2$. $D_r=\{|x|<r\}$, $C_r=\partial D_r$, $\D=D_1$. $X$ is the Gaussian
+free field on $D_R$ with Dirichlet boundary condition and covariance
+$G_R(x,y)=\log\frac{|R^2-x\bar y|}{R|x-y|}$ (this is the normalisation $A=-\Delta/2\pi$ of the
+earlier notes), $X_\eps(x)$ is its average over the circle of radius $\eps$ about $x$, and
+\[
+M^{\pm}(\dd x)=\lim_{\eps\to0}\eps^{\gamma^2/2}e^{\pm\gamma X_\eps(x)}\dd x
+\]
+are the two Gaussian multiplicative chaos measures (the limit exists in probability for
+$\gamma<2$; $\E M^\pm(\dd x)=((R^2-|x|^2)/R)^{\gamma^2/2}\dd x$). Exponential fields are normalised
+in the same way, ${:}e^{\alpha X(0)}{:}=\lim\eps^{\alpha^2/2}e^{\alpha X_\eps(0)}$ (``plane
+normalisation''). The Liouville reflection coefficient with cosmological constant $\mup$ is
+\begin{equation}\label{R}
+R(\alpha)=-\Big(\pi\mup\frac{\Gamma(\gamma^2/4)}{\Gamma(1-\gamma^2/4)}\Big)^{\frac{2(Q-\alpha)}{\gamma}}
+\frac{\Gamma\big(-\frac\gamma2(Q-\alpha)\big)\,\Gamma\big(-\frac2\gamma(Q-\alpha)\big)}
+{\Gamma\big(\frac\gamma2(Q-\alpha)\big)\,\Gamma\big(\frac2\gamma(Q-\alpha)\big)} .
+\end{equation}
+It is meromorphic, $R(\alpha)R(2Q-\alpha)=1$, $R(Q)=-1$, its poles are the points
+$Q-\frac{n\gamma}2$, $Q-\frac{2n}\gamma$ and its zeros the points $Q+\frac{n\gamma}2$,
+$Q+\frac{2n}\gamma$ $(n\ge1)$, and
+\begin{equation}\label{rho}
+R(Q-s)=-\big(1+\varrho\,s+O(s^2)\big),\qquad
+\varrho=\frac2\gamma\log\Big(\pi\mup\frac{\Gamma(\gamma^2/4)}{\Gamma(1-\gamma^2/4)}\Big)+2\gE Q .
+\end{equation}
+
+\paragraph{Finite volume.} Fix $0<r_0<R$, $\mup>0$, $\mum\ge0$, and let $\cW$ be any
+measurable functional of the restriction of $X$ to $D_R\setminus\overline{D_{r_0}}$ with
+$0\le\cW\le1$. ($\cW\equiv1$ is the sinh--Gordon model on the disc; a general $\cW$ covers other
+boundary conditions, extra insertions and arbitrary changes of the interaction outside $D_{r_0}$.)
+For real $\alpha$ put
+\begin{equation}\label{Lam}
+\Lambda(\alpha)=\lim_{\eps\to0}\E\Big[\eps^{\alpha^2/2}e^{\alpha X_\eps(0)}\;\cW\;
+e^{-\mup M^+(D_R)-\mum M^-(D_R)}\Big].
+\end{equation}
+The limit exists; $\Lambda(\alpha)=0$ for $\alpha\ge Q$ (and for $\alpha\le-Q$ if $\mum>0$), which is
+the Seiberg bound. The normalised one-point function is $G_R(\alpha)=\Lambda(\alpha)/\Lambda(0)$.
+Let
+\begin{equation}\label{U}
+\cU=\big\{\alpha=x+iy:\ y^2<4+2\gamma\min(x,\,2Q-x)\big\},
+\end{equation}
+a neighbourhood of the real interval $(-\frac2\gamma,\,2Q+\frac2\gamma)$, symmetric under
+$\alpha\mapsto2Q-\alpha$.
+
+\begin{theorem}[reflection relation in finite volume]\label{th:fin}
+Assume the Liouville input \textup{(T1), (T2)} of Section~\ref{s:liou} (a theorem of \BG). Then:
+\begin{enumerate}
+\item[(i)] The restriction of $\Lambda$ to $(-\frac2\gamma,Q)$ extends to a holomorphic function
+on $\cU$, again denoted $\Lambda$.
+\item[(ii)] $\Lambda(\alpha)=R(\alpha)\,\Lambda(2Q-\alpha)$ for $\alpha\in\cU$, with $R$ given by
+\eqref{R}. In particular $\Lambda(Q)=0$ and $\Lambda(Q+\frac{n\gamma}2)=\Lambda(Q+\frac{2n}\gamma)=0$
+for all $n\ge1$ for which these points lie in $\cU$.
+\item[(iii)] $\Lambda(Q-s)=C\,s\,\big(1+\frac\varrho2 s\big)+O(s^3)$ as $s\to0$, with
+$C=-\Lambda'(Q)\ge0$ and $\varrho$ from \eqref{rho}.
+\end{enumerate}
+If $\mum>0$ the same holds with the roles of $\pm$ exchanged: $\Lambda$ extends to $-\cU$, and
+there
+\[
+\Lambda(\alpha)=R_{\mum}(-\alpha)\,\Lambda(-2Q-\alpha),
+\]
+where $R_{\mum}$ is \eqref{R} with $\mum$ in place of $\mup$. Hence $\Lambda$ is real analytic
+on $(-Q,Q)$ and extends to a meromorphic function on a neighbourhood of $\R$ (apply the two
+relations alternately).
+\end{theorem}
+Three features deserve emphasis. First, $R$ contains only $\mup$: the relation is the same for
+Liouville on the disc ($\mum=0$), for sinh--Gordon, and for any outer functional $\cW$. Second,
+the relation is \emph{not} a statement about infinite volume; it is a local operator identity
+``${:}e^{\alpha\phi}{:}=R(\alpha){:}e^{(2Q-\alpha)\phi}{:}$'', valid in every state. Third,
+(iii) is a statement about the physical function only: the first correction to the linear vanishing
+of the one-point function at the Seiberg bound is universal.
+
+\paragraph{Infinite volume.} Let $\mup=\mum=\bar\mu$ and $\cW\equiv1$, and write $G_R$ for the
+normalised one-point function on $D_R$. For a measurable $B\subset D_R$ let
+$\nu_B\propto e^{-\bar\mu(M^++M^-)(B)}\dd\PP_R$.
+\begin{itemize}
+\item[(L)] (Griffiths' second inequality in the continuum.) Let $r<R$ and $a\in\R$.
+\textup{(L1)} For annuli or discs $B'\subset B''\subset D_R$ centred at $0$:
+$\E_{\nu_{B''}}[\cosh(a\,X_r(0))]\le\E_{\nu_{B'}}[\cosh(a\,X_r(0))]$.
+\textup{(L2)} The expectation of $\cosh(a\,X_r(0))$ under the sinh--Gordon measure on the
+Dirichlet disc $D_R$ is non-decreasing in $R$.
+\end{itemize}
+For the lattice approximations (discrete Dirichlet free field, interaction $\cosh(\gamma\phi_x)$ on
+the sites of $B$) both are Griffiths' second inequality in Ginibre's form: adding an even
+interaction with non-negative Taylor coefficients decreases the expectation of
+$\cosh(a\sum_xc_x\phi_x)$, $c_x\ge0$, and in (L2) the Dirichlet condition on the smaller disc is
+the limit of an infinitely strong pinning $\lambda\phi_x^2$ outside it. (L) follows if the
+lattice chaos converges jointly with the field, which is elementary for $\gamma<\sqrt2$ and is
+covered by the general convergence theory of multiplicative chaos for $\gamma<2$. I have not
+written this step out, hence the explicit hypothesis.
+
+\begin{theorem}[infinite volume]\label{th:inf}
+Assume \textup{(T1), (T2)} and \textup{(L)}, and let $R_0=32r_0$. For every compact
+$K\subset\cU$,
+\[
+\sup_{R\ge R_0}\ \sup_{\alpha\in K}|G_R(\alpha)|<\infty .
+\]
+For real $\alpha\in(-Q,Q)$, $G_R(\alpha)$ is non-decreasing in $R$; hence
+$G_\infty(\alpha)=\lim_{R\to\infty}G_R(\alpha)$ exists, $G_\infty\ge G_{R_0}>0$ on $(-Q,Q)$, the
+convergence is locally uniform on $\cU$, and the limit is holomorphic on $\cU$, even, and satisfies
+\begin{equation}\label{refinf}
+G_\infty(\alpha)=R(\alpha)\,G_\infty(2Q-\alpha),\qquad G_\infty(\alpha)=G_\infty(-\alpha),\qquad
+G_\infty(0)=1,
+\end{equation}
+together with (ii), (iii) of Theorem~\ref{th:fin}.
+\end{theorem}
+The argument is local (Markov property in a fixed disc plus moment bounds for the trace of the
+field on a circle), so it applies equally to the torus construction of the measure $\nu_{b,\mu}$
+used in the earlier notes; I have written it only for discs.
+
+\paragraph{Translation to the lattice model of the earlier notes.} There the action is
+$\frac12(\phi,A\phi)+\frac{\mu_\eps}{4b^2}\sum\eps^2\cosh(2b\phi_x)$, $\mu_\eps=\mu\eps^{2b^2}$,
+$g=b^2$. Since the lattice field has variance $\log\frac1\eps+c_{\rm lat}+o(1)$
+$(c_{\rm lat}=\gE+\frac32\log2)$, the dictionary is
+\begin{equation}\label{dict}
+\gamma=2b,\qquad \alpha=2a,\qquad \mup=\mum=\frac{\mu\,e^{2gc_{\rm lat}}}{8g},\qquad
+G(a):=\lim_{\eps\to0}e^{-2a^2c_{\rm lat}}\eps^{2a^2}\la e^{2a\phi_0}\ra ,
+\end{equation}
+$Q=b+\frac1b$, and \eqref{refinf} reads
+\begin{equation}\label{refa}
+\begin{gathered}
+G(a)=\Rr(a)\,G(Q-a),\qquad G(a)=G(-a),\\
+\Rr(a)=-\Big(\frac{\pi\mu e^{2gc_{\rm lat}}\Gamma(1+g)}{8g^2\,\Gamma(1-g)}\Big)^{\frac{Q-2a}{b}}
+\frac{\Gamma(1-b(Q-2a))\,\Gamma(1-\frac{Q-2a}b)}{\Gamma(1+b(Q-2a))\,\Gamma(1+\frac{Q-2a}b)},
+\end{gathered}
+\end{equation}
+valid on $\{(\im a)^2<1+2b\min(\re a,Q-\re a)\}$ and then, by continuation, near all of $\R$.
+
+\begin{corollary}[structure of the one-point function]\label{co:str}
+Under the hypotheses of Theorem~\ref{th:inf}, let $G$ be the continued one-point function
+$G_\infty$ of the infinite-volume model (or $G_R$ of a disc, with $\mup=\mum$), in the variables
+\eqref{dict}.
+\begin{enumerate}
+\item[(a)] On $(-\frac{3Q}2,\frac{3Q}2)$ the zeros of $G$ are exactly the points
+$\pm\frac12\big(Kb+\frac Lb\big)$ with $\min(K,L)=1$, i.e.\ exactly the zeros of the FLZZ function
+$G_{\rm FLZZ}$ there (\EX, Proposition 9).
+\item[(b)] $G(\frac Q2-\sigma)=C\sigma\big(1+\varrho\,\sigma+O(\sigma^2)\big)$ with
+$\varrho=\frac1b\log\frac{\pi\mu e^{2gc_{\rm lat}}\Gamma(1+g)}{8g^2\Gamma(1-g)}+2\gE Q$.
+\item[(c)] $G_{\rm FLZZ}$ (with the mass expressed through $\mu$ by Zamolodchikov's formula)
+satisfies \eqref{refa}; this is checked to 30 digits in Section~\ref{s:num}. Hence
+$p:=G/G_{\rm FLZZ}$ is real analytic on $\R$, even and $Q$-periodic, and positive on
+$(-\frac Q2,\frac Q2)$: $p(a)=1+\sum_{n\ge1}p_n\big(\cos\frac{2\pi na}Q-1\big)$.
+\item[(d)] On discs, $p_R\not\equiv1$ for all sufficiently small $R$.
+\item[(e)] The conjectured bulk energy $\cE=m_{\rm ex}^2/\big(8\sin\frac{\pi g}{1+g}\big)$ of \EX\
+holds if and only if $p_\infty(b)=1$.
+\end{enumerate}
+\end{corollary}
+\paragraph{Status.} Proved here: Theorem~\ref{th:fin} (given \BG), Theorem~\ref{th:inf} (given in
+addition (L)), Corollary~\ref{co:str}. Checked: the normalisation of \eqref{refa} against the FLZZ formula (30 digits), the mechanism in
+an explicitly solvable radial model, and, in the field theory itself, the exact cancellation of
+the first perturbative pole at $\alpha=\frac2\gamma$ against the reflected term
+(Section~\ref{s:num}). Not proved: $p_\infty\equiv1$, i.e.\ the exact one-point function and free
+energy; the mass formula; factorised scattering. Part (d) shows what kind of argument is still
+missing: the reflection relations hold identically in every volume, but the ``minimal'' solution
+is selected only in infinite volume, so the selection must come from a global property of the
+vacuum state. The Monte Carlo data of \EX\ give $p(b)=1.0000(4)$, $1.0008(5)$, $1.0048(8)$ at
+$g=0.2,0.3,0.4$ (improved estimator at correlation length $16$; lattice artefacts are of the size
+of the last deviation), so $|p(b)-1|\lesssim5\cdot10^{-3}$ numerically. Section~\ref{s:rem}
+lists what a proof of $p\equiv1$ could use.
+
+\section{The Liouville input}\label{s:liou}
+Let $\Omega_\T$ be the space of real distributions $\varphi=\sum_{n\ne0}\varphi_ne^{in\theta}$
+on the unit circle with the Gaussian measure $\PP_\T$ under which the $\varphi_n$, $n\ge1$, are
+independent complex Gaussians with $\E|\varphi_n|^2=\frac1{2n}$; $P\varphi$ is the harmonic
+extension to $\D$, $X_\D$ an independent Dirichlet free field on $\D$ and $M_\D$ its chaos
+measure, normalised as above. Then $P\varphi+X_\D$ has covariance $\log\frac1{|x-y|}$ on $\D$. For
+real $\alpha<Q$ define, for $(c,\varphi)\in\R\times\Omega_\T$,
+\begin{equation}\label{Psi}
+\Psi_\alpha(c,\varphi)=e^{(\alpha-Q)c}\;
+\E\Big[\exp\Big(-\mup e^{\gamma c}\int_\D|u|^{-\gamma\alpha}e^{\gamma P\varphi(u)}M_\D(\dd u)\Big)\Big].
+\end{equation}
+These are the generalised eigenfunctions of the Liouville Hamiltonian
+$H=H^0+\mup e^{\gamma c}V$ on $L^2(\R\times\Omega_\T,\dd c\otimes\PP_\T)$ with eigenvalue
+$2\Delta_\alpha$ (the states created by the vertex operator $V_\alpha(0)$). For $\beta\ge0$ let
+$\cH_\beta=e^{-\beta c_-}L^2(\R\times\Omega_\T)$, $c_-=\min(c,0)$, with norm
+$\|F\|_\beta=\|e^{\beta c_-}F\|_{L^2}$; its dual under the pairing $\la\cO,F\ra=\int\cO F\dd c\dd\PP_\T$
+is the space of $\cO$ with $\|\cO\|_{-\beta}:=\|e^{-\beta c_-}\cO\|_{L^2}<\infty$.
+
+\begin{itemize}
+\item[(T1)] $\alpha\mapsto\Psi_\alpha$ extends from $(-\infty,Q)$ to an entire function in the
+following sense: for every $\beta>0$ it is a holomorphic map from the strip
+$\{|\re\alpha-Q|<\beta\}$ into $\cH_\beta$.
+\item[(T2)] $\Psi_\alpha=R(\alpha)\Psi_{2Q-\alpha}$ for all $\alpha$ outside the discrete set
+$Q\pm(\frac2\gamma\N_0+\frac\gamma2\N_0)$, with $R$ given by \eqref{R}.
+\end{itemize}
+Both are contained in \BG, Theorem 1.2 (parts (1) and (4)), for all $\gamma\in(0,2)$; formula
+\eqref{Psi} is \BG, (1.7). The continuation to $\re\alpha\le Q$ away from the points
+$Q\pm i\sqrt{2j}$ goes back to the spectral analysis of $H$ in \textup{[GKRV]}, and the
+identification of the scattering coefficient with the DOZZ reflection coefficient to
+\textup{[KRV]}. I use (T1), (T2) exactly in the form stated and have not re-derived them;
+the precise functional-analytic form of (T1) (holomorphy as an $\cH_\beta$-valued map on the
+strip) is my reading of that theorem and should be compared with the paper before the result is
+relied on. Two consequences: $\Psi_Q=0$, and, writing $\Psi_{Q+\delta}=\delta A_1+\delta^2A_2+O(\delta^3)$ in
+$\cH_\beta$, the relation (T2) with \eqref{rho} gives $A_2=-\frac\varrho2A_1$, i.e.
+\begin{equation}\label{PsiQ}
+\Psi_{Q-s}=-sA_1\big(1+\tfrac\varrho2s\big)+O(s^3)\qquad\text{in }\cH_\beta .
+\end{equation}
+
+\section{Proof of Theorem~\ref{th:fin}}\label{s:pf}
+The idea is to cut the disc along a small circle around the insertion point. Inside, the term
+$\mum M^-$ is treated as a perturbation of Liouville theory; because $e^{-\gamma\phi}$ has
+dimension $2\gamma Q>2$ relative to the Liouville background charge, the perturbation is switched
+off exponentially fast towards the insertion (in $t=\log\frac1{|x|}$), and the state seen on any
+circle is a superposition of the Liouville states $\Psi_\alpha$, with the charge entering only
+through $\Psi_\alpha$ and through factors $\rho^{-2\Delta_\alpha}$.
+
+\subsection{The trace on a circle and the inner amplitude}
+For $\rho<R$ let $\cF^{\rm out}_\rho$ be the $\sigma$-field of the restriction of $X$ to
+$D_R\setminus D_\rho$ (it contains the trace on $C_\rho$). Write the trace as
+$X|_{C_\rho}=c+\varphi$, $c$ the circle average and $\varphi=\sum_{n\ne0}\varphi_ne^{in\theta}$.
+\begin{lemma}\label{l:trace}
+\textup{(a)} $c$ and $\varphi$ are independent; $c\sim N(0,\log\frac R\rho)$, with density
+$\fg_\rho$; the $\varphi_n$, $n\ge1$, are independent complex Gaussians with
+$\E|\varphi_n|^2=\frac{1-q^{2n}}{2n}$, $q=\rho/R$. The law of $\varphi$ has a density
+$\fd_\rho$ with respect to $\PP_\T$, and $\fd_\rho\le\bar D(q):=\prod_{n\ge1}(1-q^{2n})^{-1}$.\\
+\textup{(b)} Conditionally on $\cF^{\rm out}_\rho$, $X(\rho u)=c+P\varphi(u)+X_\D(u)$ for
+$u\in\D$, with $X_\D$ a Dirichlet free field on $\D$ independent of $\cF^{\rm out}_\rho$, and
+$M^\pm(\dd x)=\rho^{\gamma Q}e^{\pm\gamma(c+P\varphi(u))}M^\pm_\D(\dd u)$ on $D_\rho$ $(x=\rho u)$.
+\end{lemma}
+\begin{proof}
+$G_R(\rho e^{i\theta},\rho e^{i\theta'})=\log\frac R\rho+\sum_{n\ge1}\frac{1-q^{2n}}n\cos n(\theta-\theta')$
+gives (a); the ratio of the densities of a complex Gaussian of variance $\sigma^2(1-q^{2n})$ and
+one of variance $\sigma^2$ is at most $(1-q^{2n})^{-1}$. (b) is the domain Markov property; the
+factor $\rho^{\gamma Q}=\rho^{2}\rho^{\gamma^2/2}$ comes from $\dd x=\rho^2\dd u$ and from
+$\eps^{\gamma^2/2}=\rho^{\gamma^2/2}(\eps/\rho)^{\gamma^2/2}$.
+\end{proof}
+\begin{lemma}[inner amplitude]\label{l:inner}
+For real $\alpha<Q$ and $\rho<R$, with $c'=c+Q\log\rho$,
+\[
+\lim_{\eps\to0}\E\Big[\eps^{\alpha^2/2}e^{\alpha X_\eps(0)}e^{-\mup M^+(D_\rho)}\,\Big|\,\cF^{\rm out}_\rho\Big]
+=\rho^{-2\Delta_\alpha}\,e^{Qc'}\,\Psi_\alpha(c',\varphi).
+\]
+The convergence is monotone (decreasing for $\alpha\ge0$, increasing for $\alpha<0$).
+\end{lemma}
+\begin{proof}
+For $\eps<\rho$, $X_\eps(0)=c+X^{\rm in}_\eps(0)$ with $X^{\rm in}=X_\D(\cdot/\rho)$, and
+$\E e^{\alpha X^{\rm in}_\eps(0)}=(\rho/\eps)^{\alpha^2/2}$. By the Cameron--Martin formula the
+tilt by $e^{\alpha X^{\rm in}_\eps(0)}$ shifts $X^{\rm in}(x)$ by
+$\alpha\log\frac\rho{\max(|x|,\eps)}$. With Lemma~\ref{l:trace}(b) the conditional expectation
+equals
+\[
+\rho^{\alpha^2/2}e^{\alpha c}\;\E\Big[\exp\Big(-\mup\rho^{\gamma Q}e^{\gamma c}\int_\D
+\max(|u|,\eps/\rho)^{-\gamma\alpha}e^{\gamma P\varphi(u)}M_\D(\dd u)\Big)\Big],
+\]
+which converges monotonically to $\rho^{\alpha^2/2}e^{\alpha c}e^{-(\alpha-Q)c'}\Psi_\alpha(c',\varphi)$
+by \eqref{Psi}. Finally $\alpha c=\alpha c'-\alpha Q\log\rho$ and
+$\frac{\alpha^2}2-\alpha Q=-2\Delta_\alpha$.
+\end{proof}
+
+\subsection{Radial Duhamel expansion}
+For $0\le r\le R$ let $W_r=\exp\big(-\mup M^+(D_R)-\mum M^-(D_R\setminus D_r)\big)$: Liouville
+inside $D_r$, sinh--Gordon outside. $W_0$ is the weight in \eqref{Lam}.
+\begin{lemma}\label{l:duh}
+Almost surely $r\mapsto M^-(D_r)$ is continuous, and for every $r_*\in(0,R]$
+\[
+W_0=W_{r_*}-\mum\int_{D_{r_*}}W_{|x|}\,M^-(\dd x).
+\]
+\end{lemma}
+\begin{proof}
+By the formula for the rooted measure, for every $\eta>0$,
+\[
+\E\int M^-(\dd x)\,M^-\big(C_{|x|}\setminus B(x,\eta)\big)=\int\E M^-(\dd x)\;
+\E\Big[\int_{C_{|x|}\setminus B(x,\eta)}e^{\gamma^2G_R(y,x)}M^-(\dd y)\Big]=0,
+\]
+since a circle is Lebesgue-null and the weight is bounded off $B(x,\eta)$; as $M^-$ has
+no atoms, $M^-(C_{|x|})=0$ for $M^-$-almost every $x$, almost surely, which excludes atoms of the
+radial measure $m(\dd r)=\mum M^-(\{|x|\in\dd r\})$. For a continuous non-decreasing $m$,
+$e^{m(0)}-e^{m(r_*)}=-\int_0^{r_*}e^{m(r)}\dd m(r)$; multiply by $e^{-\mup M^+(D_R)-m(R)}$.
+\end{proof}
+Now fix $r_*=r_0/2$ and the dyadic shells and gluing radii
+\[
+S_k=\{2^{-k-1}r_*\le|x|<2^{-k}r_*\},\qquad\rho_k=2^{-k-2}r_*\qquad(k\ge0),
+\]
+so that $2\rho_k\le|x|<4\rho_k$ on $S_k$. Define the outer amplitudes, as functions of the trace
+$(c,\varphi)$ on $C_{r_*}$, respectively on $C_{\rho_k}$,
+\begin{align*}
+\cA_*(c,\varphi)&=\E\big[\cW\,e^{-\mup M^+(D_R\setminus D_{r_*})-\mum M^-(D_R\setminus D_{r_*})}\,\big|\,c,\varphi\big],\\
+\cA_k(c,\varphi)&=\E\Big[\cW\int_{S_k}e^{-\mup M^+(D_R\setminus D_{\rho_k})-\mum M^-(D_R\setminus D_{|x|})}M^-(\dd x)\,\Big|\,c,\varphi\Big],
+\end{align*}
+and the corresponding functions on $\R\times\Omega_\T$ (with $\rho=r_*$, resp.\ $\rho=\rho_k$)
+\begin{equation}\label{O}
+\cO(c',\varphi)=e^{Qc'}\,\fg_\rho(c'-Q\log\rho)\,\fd_\rho(\varphi)\,\cA(c'-Q\log\rho,\varphi).
+\end{equation}
+\begin{proposition}[representation]\label{p:rep}
+For real $\alpha\in(-\frac2\gamma,Q)$ the limit \eqref{Lam} exists and
+\begin{equation}\label{rep}
+\Lambda(\alpha)=r_*^{-2\Delta_\alpha}\la\cO_*,\Psi_\alpha\ra-\mum\sum_{k\ge0}\rho_k^{-2\Delta_\alpha}\la\cO_k,\Psi_\alpha\ra ,
+\end{equation}
+all pairings being non-negative and the series convergent.
+\end{proposition}
+\begin{proof}
+For fixed $\eps$ insert Lemma~\ref{l:duh} into \eqref{Lam}; all terms are finite because
+$\E[e^{\alpha X_\eps(0)}M^-(D_R)]<\infty$. In the term with $W_{r_*}$ condition on
+$\cF^{\rm out}_{r_*}$, in the term with $x\in S_k$ on $\cF^{\rm out}_{\rho_k}$. In both cases
+the only factor that is not measurable with respect to the outer $\sigma$-field is
+$\eps^{\alpha^2/2}e^{\alpha X_\eps(0)}e^{-\mup M^+(D_\rho)}$: indeed $\cW$ depends on the field
+outside $D_{r_0}\supset D_\rho$, and for $x\in S_k$ the weight $W_{|x|}$ contains $\mum M^-$ only
+on $D_R\setminus D_{|x|}\subset D_R\setminus D_{\rho_k}$. For fixed $k$ and $\eps<\rho_k$, Lemma~\ref{l:inner} evaluates the
+conditional expectation, and its monotone convergence gives the limit $\eps\to0$ of the $k$-th
+term. The sum over $k$ is controlled by dominated convergence: by the Cameron--Martin formula
+the $k$-th term is at most
+$\E[\eps^{\alpha^2/2}e^{\alpha X_\eps(0)}M^-(S_k)]=R^{\alpha^2/2}\int_{S_k}
+\big(\max(|x|,\eps)/R\big)^{\gamma\alpha}\,\E M^-(\dd x)\le C\rho_k^{2+\gamma\min(\alpha,0)}$,
+uniformly in $\eps$, which is summable for $\alpha>-\frac2\gamma$. Finally $\E[\cA(c,\varphi)e^{Qc'}\Psi_\alpha(c',\varphi)]=\la\cO,\Psi_\alpha\ra$ by
+Lemma~\ref{l:trace}(a).
+\end{proof}
+Formula \eqref{rep} is exact. Its first term is the one-point function of the ``hybrid'' theory
+(Liouville in $D_{r_*}$, sinh--Gordon outside), and the $k$-th term collects the configurations in
+which the innermost point of the $\mum$-expansion lies in $S_k$.
+
+\subsection{Bounds on the outer amplitudes}
+\begin{lemma}\label{l:bound}
+For every $\beta\ge0$, $\|\cO_*\|_{-\beta}<\infty$, and there is $C=C(\gamma,\beta,R,r_0)$ such
+that for all $k\ge0$, with $t_k=\log\frac1{\rho_k}$,
+\[
+\|\cO_k\|_{-\beta}\le C\,\rho_k^{\gamma Q}\sum_{a\in\{Q,\,Q-\beta\}}
+\exp\Big(t_k\big[-aQ+\tfrac12(a-\gamma)^2\big]\Big).
+\]
+Consequently, for $\alpha=x+iy$ and every $\beta\ge0$,
+\begin{equation}\label{decay}
+\big|\rho_k^{-2\Delta_\alpha}\big|\,\|\cO_k\|_{-\beta}\le 2C\,e^{t_k\,\mathfrak b(\alpha,\beta)},\qquad
+\mathfrak b(\alpha,\beta)=\frac{y^2}2-\Big(4+\frac{\gamma^2}2\Big)+\gamma\beta+\frac{\beta^2-(x-Q)^2}2 ,
+\end{equation}
+and $\mathfrak b(\alpha,|x-Q|)=\frac{y^2}2-2-\gamma\min(x,2Q-x)$, which is negative exactly on $\cU$.
+\end{lemma}
+\begin{proof}
+Since $0\le\cA_*\le1$ and $\int\fd_\rho^2\dd\PP_\T\le\bar D(q)$,
+$\|\cO_*\|_{-\beta}^2\le\bar D\int e^{2Qc'-2\beta c'_-}\fg_{r_*}(c'-Q\log r_*)^2\dd c'<\infty$.
+For $\cO_k$ write $\rho=\rho_k$, $T=\log\frac R\rho$, and let $A=D_R\setminus\overline{D_\rho}$.
+Dropping $\cW\le1$ and the exponential weights, and using that on $A$ the field is the harmonic
+extension of the boundary values $(c+\varphi$ on $C_\rho$, $0$ on $C_R)$ plus an independent
+Dirichlet field,
+\[
+\cA_k(c,\varphi)\le\E[M^-(S_k)\,|\,c,\varphi]=\int_{S_k}e^{-\gamma(c\,\ell(x)+P^{\rm out}\varphi(x))}\,
+\mathfrak c(x)^{\gamma^2/2}\dd x,\qquad \ell(x)=\frac{\log(R/|x|)}{\log(R/\rho)},
+\]
+where $\mathfrak c(x)\le(|x|^2-\rho^2)/\rho\le16\rho$ (monotonicity of Green functions in the
+domain, $A\subset\C\setminus\overline{D_\rho}$) and
+$P^{\rm out}\varphi(x)=\sum_{n\ne0}\varphi_nh_{|n|}(|x|)e^{in\theta}$ with
+$0\le h_n(s)\le(\rho/s)^n(1-q^{2n})^{-1}$. For $x\in S_k$,
+$\Var(P^{\rm out}\varphi(x))\le\frac43\sum_{n\ge1}\frac{4^{-n}}n<0.39$ and
+$1-\frac{\log4}T\le\ell(x)\le1$. By Minkowski's inequality in $L^2(\fd_\rho\dd\PP_\T)$,
+\[
+\Big(\int\cA_k(c,\varphi)^2\fd_\rho\dd\PP_\T\Big)^{1/2}\le C_1\rho^{2+\gamma^2/2}\,
+e^{-\gamma c+\gamma|c|\log4/T},\qquad C_1=16\pi\,16^{\gamma^2/2}e^{0.39\gamma^2}.
+\]
+Hence, bounding $e^{2Qc'-2\beta c'_-}\le e^{2Qc'}+e^{2(Q-\beta)c'}$ and
+$e^{2\lambda|c|}\le e^{2\lambda c}+e^{-2\lambda c}$, with $c=c'+Qt_k$,
+\begin{align*}
+\|\cO_k\|_{-\beta}^2&\le\bar DC_1^2\rho^{4+\gamma^2}\sum_{a,\pm}\int e^{2a(c-Qt_k)}
+e^{-2\gamma(1\mp\frac{\log 4}T)c}\,\frac{e^{-c^2/T}}{2\pi T}\dd c\\
+&=\bar DC_1^2\rho^{4+\gamma^2}\sum_{a,\pm}\frac{1}{2\sqrt{\pi T}}\exp\Big(-2aQt_k+\big(a-\gamma\pm\gamma\tfrac{\log4}T\big)^2T\Big),
+\end{align*}
+and $(a-\gamma\pm\gamma\frac{\log4}T)^2T\le(a-\gamma)^2T+C_2$, $T=t_k+\log R$. This is the first
+claim ($\rho^{2+\gamma^2/2}=\rho^{\gamma Q}$). For \eqref{decay} use
+$2\re\Delta_\alpha=\frac{Q^2}2-\frac{(x-Q)^2-y^2}2$: for $a=Q-\beta$,
+$2\re\Delta_\alpha-\gamma Q-aQ+\tfrac12(a-\gamma)^2=\mathfrak b(\alpha,\beta)$, and the value for
+$a=Q$ is smaller by $\gamma\beta+\frac{\beta^2}2$. Finally
+$4+\frac{\gamma^2}2-\gamma|x-Q|=2+\gamma(Q-|x-Q|)=2+\gamma\min(x,2Q-x)$.
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{th:fin}]
+Let $\alpha_0=x_0+iy_0\in\cU$. Since $\mathfrak b$ is continuous and
+$\mathfrak b(\alpha_0,|x_0-Q|)<0$, there is $\delta>0$ such that, with $\beta:=|x_0-Q|+2\delta$,
+$\mathfrak b(\alpha,\beta)\le-\delta$ for all $|\alpha-\alpha_0|\le\delta$.
+On this disc $|\re\alpha-Q|<\beta$, so by (T1) $\alpha\mapsto\Psi_\alpha\in\cH_\beta$
+is holomorphic and bounded, each function $\alpha\mapsto\rho^{-2\Delta_\alpha}\la\cO,\Psi_\alpha\ra$
+is holomorphic ($\cO$ lies in the dual space by Lemma~\ref{l:bound}), and by \eqref{decay} and
+$t_k=(k+3)\log2-\log r_0$ the series in \eqref{rep} converges uniformly. Thus the right-hand side
+of \eqref{rep} defines a holomorphic function on $\cU$, which equals $\Lambda$ on
+$(-\frac2\gamma,Q)$ by Proposition~\ref{p:rep}. This is (i).
+
+(ii) $\cU$ is invariant under $\alpha\mapsto2Q-\alpha$, $\Delta_\alpha=\Delta_{2Q-\alpha}$, the
+pairing is bilinear, and the functions $\cO_*,\cO_k$ do not depend on $\alpha$. Applying (T2)
+inside every pairing of \eqref{rep} gives $\Lambda(\alpha)=R(\alpha)\Lambda(2Q-\alpha)$ off the
+exceptional set, hence as an identity of meromorphic functions on $\cU$. Since $\Lambda$ is
+holomorphic, $\Lambda(2Q-\alpha)$ vanishes at the poles of $R$, and $\Lambda(Q)=0$ because
+$R(Q)=-1$.
+
+(iii) Insert \eqref{PsiQ} into \eqref{rep}; the prefactors $\rho^{-2\Delta_{Q-s}}=\rho^{-Q^2/2+s^2/2}$
+are even in $s$, so $\Lambda(Q-s)=Cs(1+\frac\varrho2s)+O(s^3)$ with
+$C=-r_*^{-Q^2/2}\la\cO_*,A_1\ra+\mum\sum_k\rho_k^{-Q^2/2}\la\cO_k,A_1\ra=-\Lambda'(Q)$, and
+$C\ge0$ because $\Lambda\ge0$ on $(-\frac2\gamma,Q)$.
+
+The mirror statement follows by applying the result to $-X$, which exchanges $M^\pm$ and maps
+$\alpha$ to $-\alpha$. The two continuations agree on the connected set $\cU\cap(-\cU)$, which
+contains $(-\frac2\gamma,\frac2\gamma)$; on $2Q+\cU=2Q-(-\cU)$ the function
+$R(\alpha)\Lambda(2Q-\alpha)$ continues $\Lambda$, and so on.
+\end{proof}
+\begin{remark}\label{r:region}
+\textup{(1)} The shape of $\cU$ reflects the method, not the truth: the norm bound \eqref{decay}
+ignores the oscillation of $\Psi_\alpha$ in $c$ and loses the factor $e^{y^2t/2}$. On the real
+axis the bound is sharp: the $k$-th term is of order $\rho_k^{2+\gamma\alpha}$, the size of
+$\int_{S_k}|x|^{\gamma\alpha}\dd x$, and the expansion in $\mum$ around Liouville theory
+converges exactly for $\alpha>-\frac2\gamma$. For $-Q<\alpha\le-\frac2\gamma$ the one-point
+function is still finite and analytic (mirror representation) although \eqref{rep} diverges.
+\textup{(2)} Nothing in the proof uses that the outer weight is a sinh--Gordon weight: only
+$0\le\cW\le1$ and measurability with respect to the field outside $D_{r_0}$.
+\textup{(3)} I do not claim $C>0$. It is equivalent to $\PP(\int_\D|u|^{-\gamma(Q-s)}
+e^{\gamma P\varphi}M_\D(\dd u)\le1)\ge\mathrm{const}\cdot s$, which is expected (and explicit in
+the radial model of Section~\ref{s:num}).
+\end{remark}
+
+\section{Proof of Theorem~\ref{th:inf}}\label{s:pfinf}
+By scaling take $r_0=1$, so $r_*=\frac12$, $\rho_k=2^{-k-3}$, $R\ge32$; $\bar\mu$ is arbitrary.
+Let $V_{\rm far}=\bar\mu(M^++M^-)(D_R\setminus D_4)$,
+$\tilde\nu_R=e^{-V_{\rm far}}\dd\PP_R/\tilde Z_R$, and $Z_R=\Lambda_R(0)$.
+
+\paragraph{Step 1: reduction.} With $\cW\equiv1$, dropping the interaction in $D_4$ gives
+$0\le\cA_*\le\E[e^{-V_{\rm far}}|c,\varphi]$ and $0\le\cA_k\le\E[M^-(S_k)e^{-V_{\rm far}}|c,\varphi]$.
+Hence $\cO_k/Z_R\le(\tilde Z_R/Z_R)\,e^{Qc'}\mathfrak p_k$, where $\mathfrak p_k(c,\varphi)$ is the
+density with respect to $\dd c\otimes\PP_\T$ of the measure
+$B\mapsto\E_{\tilde\nu_R}[M^-(S_k);\,(c,\varphi)\in B]$ on traces on $C_{\rho_k}$ (similarly for
+$\cO_*$, without $M^-(S_k)$). By \eqref{rep},
+\begin{equation}\label{GRb}
+|G_R(\alpha)|\le\frac{\tilde Z_R}{Z_R}\Big[|r_*^{-2\Delta_\alpha}|\,\|e^{Qc'}\mathfrak p_*\|_{-\beta}
++\bar\mu\sum_k|\rho_k^{-2\Delta_\alpha}|\,\|e^{Qc'}\mathfrak p_k\|_{-\beta}\Big]\,\|\Psi_\alpha\|_\beta .
+\end{equation}
+\paragraph{Step 2: conditioning on $C_4$.} Let $\xi=\bar\xi+\tilde\xi$ be the trace of $X$ on
+$C_4$ (mean and fluctuation). Under $\tilde\nu_R$, conditionally on the field outside $D_4$, the
+field in $D_4$ is the harmonic extension $H_\xi$ plus an independent Dirichlet field on $D_4$,
+because $e^{-V_{\rm far}}$ is measurable with respect to the outside. So
+$\mathfrak p_k=\E_{\tilde\nu_R}[\mathfrak p_k^\xi]$, where $\mathfrak p^\xi_k$ is the same density
+for the \emph{free} field on $D_4$ with boundary value $\xi$, and by Minkowski's inequality
+$\|e^{Qc'}\mathfrak p_k\|_{-\beta}\le\E_{\tilde\nu_R}\|e^{Qc'}\mathfrak p_k^\xi\|_{-\beta}$.
+\paragraph{Step 3: the free computation.} $\mathfrak p_k^\xi$ is explicit: the trace on
+$C_\rho$ $(\rho=\rho_k)$ of $H_\xi+X^{(4)}$ has $c\sim N(\bar\xi,\log\frac4\rho)$ and $\varphi$
+Gaussian with mean $s_\xi=\sum\tilde\xi_n(\rho/4)^{|n|}e^{in\theta}$ and variances
+$\frac{1-(\rho/4)^{2n}}{2n}$, and $\E[M^-(S_k)|c,\varphi,\xi]$ is as in the proof of
+Lemma~\ref{l:bound} with $R$ replaced by $4$ and an additional harmonic term bounded on $S_k$ by
+$|\bar\xi|\frac{\log4}{\log(4/\rho)}+\mathfrak h(\xi)$, $\mathfrak h(\xi)=2\sum_{n\ne0}|\tilde\xi_n|8^{-|n|}$.
+The only new point is the density $\fd^\xi$ of the shifted Gaussian law of $\varphi$ with respect
+to $\PP_\T$; a direct computation mode by mode gives
+$\|\fd^\xi\|_{L^4(\PP_\T)}\le C\exp(\mathfrak q(\xi))$,
+$\mathfrak q(\xi)=6\sum_{n\ge1}n\,32^{-2n}|\tilde\xi_n|^2$. Using H\"older with exponents $(4,4)$
+in $\varphi$ and repeating the Gaussian integral in $c$ (now centred at $\bar\xi$),
+\begin{equation}\label{pxi}
+\|e^{Qc'}\mathfrak p_k^\xi\|_{-\beta}\le C\rho_k^{\gamma Q}\sum_{a\in\{Q,Q-\beta\}}
+e^{t_k[-aQ+\frac12(a-\gamma)^2]}\cdot\exp\big((Q+\beta+2\gamma)|\bar\xi|+\gamma\mathfrak h(\xi)+\mathfrak q(\xi)\big),
+\end{equation}
+with $C=C(\gamma,\beta)$ independent of $R$ and $k$; for $\mathfrak p_*^\xi$ the same bound holds
+with the factor in front of the last exponential replaced by a constant.
+\paragraph{Step 4: moments of the trace under $\tilde\nu_R$.} By Cauchy--Schwarz it suffices to
+bound, uniformly in $R\ge32$, $\E_{\tilde\nu_R}[e^{a|\bar\xi|}]$ for all $a$ and
+$\E_{\tilde\nu_R}[e^{2\gamma\mathfrak h+2\mathfrak q}]$. The second is the expectation of a convex
+function of the centred Gaussian family $(\tilde\xi_n)$ under a measure that has an even
+log-concave density $e^{-V_{\rm far}}$ with respect to the Gaussian $\PP_R$; by Harg\'e's inequality
+\textup{[Ha]} (applied to regularisations of $V_{\rm far}$) it is at most its value under
+$\PP_R$, which is finite and independent of $R$ because $\E_{\PP_R}|\tilde\xi_n|^2\le\frac1{2n}$
+and $12n\,32^{-2n}\cdot\frac1{2n}<1$. The zero mode is not controlled by the Gaussian measure
+(its variance is $\log\frac R4$), and this is where the interaction and (L) enter.
+\begin{lemma}\label{l:zero}
+Assume \textup{(L)}. For every $a$, $\sup_{R\ge32}\E_{\tilde\nu_R}[\cosh(a\bar\xi)]<\infty$.
+\end{lemma}
+\begin{proof}
+By (L1) with $B''=D_R\setminus D_4$ and $B'=B:=D_8\setminus D_4$,
+$\E_{\tilde\nu_R}\cosh(a\bar\xi)\le\E_{\nu_B}\cosh(a\bar\xi)$. Decompose the free field on
+$C_{16}$: $X|_{D_{16}}=c_0+Y$, where $c_0\sim N(0,T)$, $T=\log\frac R{16}$, is the average on
+$C_{16}$ and $Y$ (harmonic extension of the fluctuating part of the trace plus a Dirichlet field
+on $D_{16}$) is independent of $c_0$, with a law whose density with respect to its $R=\infty$
+version is at most $\bar D(\frac12)$. Then $M^\pm(B)=e^{\pm\gamma c_0}\mathfrak M^\pm$ with
+$\mathfrak M^\pm$ functions of $Y$, and $\bar\xi=c_0+\eta$, $\eta\sim N(0,\log4)$. Therefore
+\[
+\E_{\nu_B}\cosh(a\bar\xi)=\frac{\int\fg_T(c_0)\,\E\big[\cosh(a(c_0+\eta))\,e^{-\bar\mu e^{\gamma c_0}\mathfrak M^+-\bar\mu e^{-\gamma c_0}\mathfrak M^-}\big]\dd c_0}
+{\int\fg_T(c_0)\,\E\big[e^{-\bar\mu e^{\gamma c_0}\mathfrak M^+-\bar\mu e^{-\gamma c_0}\mathfrak M^-}\big]\dd c_0}.
+\]
+In the numerator use $\fg_T\le(2\pi T)^{-1/2}$, $e^{-x}\le N!\,x^{-N}$ and the finiteness of all
+negative moments of the chaos masses $\mathfrak M^\pm$: the integrand is at most
+$C_Ne^{a|c_0|}e^{-N\gamma|c_0|/2}$, integrable for $N\gamma>2a$. In the denominator restrict to
+$|c_0|\le1$ and use Jensen with $\E\mathfrak M^\pm\le16^{\gamma^2/2}|B|$: it is at least
+$c\,(2\pi T)^{-1/2}$ with $c>0$ independent of $R$. The factors $(2\pi T)^{-1/2}$ cancel.
+\end{proof}
+\begin{lemma}\label{l:Z}
+Assume \textup{(L)}. Then $\sup_{R\ge32}\tilde Z_R/Z_R<\infty$.
+\end{lemma}
+\begin{proof}
+By Jensen, $Z_R/\tilde Z_R=\E_{\tilde\nu_R}[e^{-\bar\mu(M^++M^-)(D_4)}]\ge
+\exp(-\bar\mu\,\E_{\tilde\nu_R}(M^++M^-)(D_4))$, and by Step 2,
+$\E_{\tilde\nu_R}M^\pm(D_4)=\int_{D_4}\E_{\tilde\nu_R}[e^{\pm\gamma H_\xi(x)}]\,\mathrm{cr}(x)^{\gamma^2/2}\dd x$,
+$\mathrm{cr}(x)=\frac{16-|x|^2}4$. Write $H_\xi(x)=\bar\xi+\tilde H_\xi(x)$ and use H\"older with
+$q=1+\gamma^{-2}$, Lemma~\ref{l:zero} for the factor with $\bar\xi$, and Harg\'e's inequality for
+the linear functional $\tilde H_\xi(x)$, whose variance under $\PP_R$ is at most
+$\log\frac4{\mathrm{cr}(x)}$:
+$\E_{\tilde\nu_R}[e^{\pm\gamma H_\xi(x)}]\le C\,\mathrm{cr}(x)^{-q\gamma^2/2}$. The integrand is
+bounded by $C\,\mathrm{cr}(x)^{-1/2}$, integrable over $D_4$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{th:inf}]
+Insert \eqref{pxi}, Step 4 and Lemmas~\ref{l:zero}, \ref{l:Z} into \eqref{GRb}: the exponents in
+$t_k$ are those of Lemma~\ref{l:bound}, so for $\alpha$ in a small disc inside $\cU$ and a
+suitable $\beta$ the sum over $k$ converges, with a bound independent of $R\ge32$; $\|\Psi_\alpha\|_\beta$
+is bounded on the disc by (T1). This is the uniform bound. By the symmetry $X\to-X$,
+$\eps^{\alpha^2/2}\E_{\nu_R}[e^{\alpha X_\eps(0)}]=\eps^{\alpha^2/2}\E_{\nu_R}[\cosh(\alpha X_\eps(0))]$,
+which is non-decreasing in $R$ by (L2); letting $\eps\to0$, $G_R(\alpha)$ is non-decreasing in $R$
+for real $\alpha\in(-Q,Q)$. It is bounded for $\alpha\in(-\frac2\gamma,Q)$ by the uniform bound and
+for $\alpha\in(-Q,\frac2\gamma)$ by evenness, so the limit exists on $(-Q,Q)$ and is at least
+$G_{R_0}>0$. Vitali's theorem upgrades this to locally uniform convergence on $\cU$, and the
+limit of holomorphic functions satisfying $G_R(\alpha)=R(\alpha)G_R(2Q-\alpha)$ and
+$G_R(\alpha)=G_R(-\alpha)$ (on $\cU\cap(-\cU)$) satisfies the same relations.
+\end{proof}
+
+\section{Consequences: proof of Corollary~\ref{co:str}}\label{s:cor}
+\paragraph{The dictionary \eqref{dict}.} The lattice interaction is
+$\frac{\mu}{8g}\sum_x\eps^2\,\eps^{2g}(e^{2b\phi_x}+e^{-2b\phi_x})$ and
+$\eps^{\gamma^2/2}e^{\pm\gamma\phi_x}=e^{2gc_{\rm lat}}\cdot e^{\pm\gamma\phi_x-\frac{\gamma^2}2\Var\phi_x}(1+o(1))$,
+which is $e^{2gc_{\rm lat}}$ times the density of $M^\pm$ in the plane normalisation; likewise
+$\eps^{2a^2}e^{2a\phi_0}\to e^{2a^2c_{\rm lat}}{:}e^{\alpha X(0)}{:}$. The reflection coefficient
+\eqref{R} becomes $\Rr(a)$ in \eqref{refa} by $\Gamma(-z)/\Gamma(z)=-\Gamma(1-z)/\Gamma(1+z)$ and
+$\pi\mup\Gamma(g)/\Gamma(1-g)=\pi\mu e^{2gc_{\rm lat}}\Gamma(1+g)/(8g^2\Gamma(1-g))$. Note that
+$\Rr(a)\propto\mu^{(Q-2a)/b}$, which is exactly the $\mu$-dependence forced by scaling,
+$G_\infty(a)\propto\mu^{-2a^2/(2+2g)}$ (\AN, Remark 18): $-2a^2+2(Q-a)^2=2Q(Q-2a)$ and
+$2Q/(2+2g)=1/b$. So the two exact structures are compatible, as they must be.
+
+\paragraph{(a).} $G>0$ on $(-\frac Q2,\frac Q2)$, being the expectation of a positive variable
+(the chaos integrals with the insertion are finite almost surely for $|a|<\frac Q2$). For
+$a\in(\frac Q2,\frac{3Q}2)$ the continuation is $G(a)=\Rr(a)G(Q-a)=\Rr(a)G(a-Q)$ with
+$a-Q\in(-\frac Q2,\frac Q2)$, so the zeros of $G$ there are the zeros of $\Rr$, namely the poles
+of $\Gamma(1+b(Q-2a))\Gamma(1+\frac{Q-2a}b)$: $a=\frac Q2+\frac n{2b}$ and $a=\frac Q2+\frac{nb}2$,
+$n\ge1$ (the poles of $\Rr$ lie to the left of $\frac Q2$). Together with $G(\frac Q2)=0$ these are
+the points $\frac12(Kb+\frac Lb)$ with $\min(K,L)=1$; evenness gives the negative ones.
+\paragraph{(b)} is Theorem~\ref{th:fin}(iii) with $s=2\sigma$.
+\paragraph{(c).} $G_{\rm FLZZ}$ is even and satisfies the same relation \eqref{refa} (this is how
+it was found; I verified the normalisation numerically, Section~\ref{s:num}). So $p=G/G_{\rm FLZZ}$
+satisfies $p(a)=p(Q-a)=p(a-Q)$ near $\R$; it is analytic at the common zeros (same order, by the
+argument in (a), and order at least one at $\pm\frac Q2$) and positive on $(-\frac Q2,\frac Q2)$.
+\paragraph{(d).} $\Lambda_R(\alpha)\le R^{\alpha^2/2}$ (Cameron--Martin: the tilted weight is at
+most one) and $\Lambda_R(0)\to1$ as $R\to0$, so $G_R(\alpha)\to0$ for every real $\alpha\ne0$,
+whereas $G_{\rm FLZZ}$ does not depend on $R$. Thus $p_R\not\equiv1$ at least for all small $R$
+(and there is no reason for it to hold at any finite $R$): the reflection relations and the
+analyticity are satisfied by infinitely many functions that actually occur as one-point functions.
+This matches the physics picture for the cylinder, where the conjectured one-point functions
+depend on thermodynamic Bethe ansatz data \textup{[NeS2]}, while the reflection property is a
+local operator identity.
+\paragraph{(e).} $K=\mu\la{:}\cosh2b\phi{:}\ra=\mu e^{2gc_{\rm lat}}G(b)$ and
+$\cE=\frac{1+g}{4g}K$ (\EX, Section 3), while $\mu e^{2gc_{\rm lat}}G_{\rm FLZZ}(b)$ equals the
+conjectured value of $K$ (\EX, check to 25 digits). Hence $\cE/\cE_{\rm exact}=p(b)$.
+
+\begin{remark}[how much freedom is left]\label{r:free}
+$p$ is a positive, even, $Q$-periodic real-analytic function with $p(0)=1$; the unknowns are the
+numbers $p_n$, $n\ge1$. The rigorous bounds of \EX\ (Corollary 3 there) say
+$1-\frac76\zeta(3)g^3(1+o(1))\le p(b)\le1+o(g^3)$ as $g\to0$ (for the torus-limit state), i.e.
+$\sum_np_n\big(1-\cos\frac{2\pi ng}{1+g}\big)=O(g^3)$: at the one point $a=b$ the periodic part,
+if present, is small for small coupling. The Monte Carlo values quoted in Section~\ref{s:res}
+bound it by about $5\cdot10^{-3}$ for $g\le0.4$.
+\end{remark}
+
+\section{Numerical checks}\label{s:num}
+\paragraph{1. Normalisation of the reflection relation.} Script \texttt{check\_reflection.py}
+evaluates the FLZZ integral formula for $G_{\rm FLZZ}(a)$, $|a|<\frac Q2$ (as in \EX, with the mass
+expressed by Zamolodchikov's formula), and its analytic continuation to
+$\frac Q2<a<\frac Q2+\frac b2$ obtained by subtracting the leading exponential, and compares
+$G(a)$ with $\Rr(a)G(Q-a)$ for $\Rr$ as in \eqref{refa}. For $g\in\{0.1,0.2,0.3,0.4,0.7\}$,
+two values of $\mu$ and two values of $a$ the relative difference is below $4\cdot10^{-30}$ at
+30 digits working precision. This confirms that the constant $\mup=\mu e^{2gc_{\rm lat}}/(8g)$ and
+the normalisations of \eqref{R} and of the fields fit together (and that the mass--coupling
+relation enters the FLZZ formula exactly through the combination in \eqref{refa}). The slope in
+Corollary~\ref{co:str}(b) is reproduced to 8 digits (in the variable $s=Q-\alpha$, where it is
+$\varrho/2$: $-3.16284288$ against $-3.16284292$ for $g=0.2$, $-2.86026371$ against $-2.86026373$
+for $g=0.4$, at $\mu\eps^{2+2g}=10^{-3}$).
+
+\paragraph{2. The mechanism in a solvable radial model.} Keep only the circle averages
+$B_t=X_{e^{-t}}(0)$, a Brownian motion in $t=\log\frac1{|x|}$, and replace the chaos mass of the
+circle of radius $e^{-t}$ by its mean. With $R=1$, boundary value $y_0$ and
+$y_t=y_0+B_t-(Q-\alpha)t$, the analogue of \eqref{Lam} is
+\[
+\Lambda^{\rm rad}(\alpha)=e^{\alpha y_0}\,\E\exp\Big(-\int_0^\infty\big[\mup e^{\gamma y_t}+\mum e^{-\gamma y_t-2\gamma Qt}+w(t,y_t)\big]\dd t\Big),
+\]
+where $w$ is an arbitrary extra potential supported in $t<1$ (the analogue of $\cW$). The factor
+$e^{-2\gamma Qt}$ is the switching-off of the $\mum$-term mentioned at the beginning of
+Section~\ref{s:pf}. For $\mum=w=0$ the expectation is explicit (Dufresne's identity):
+$\Psi^{\rm rad}_\alpha(y)=e^{(\alpha-Q)y}\frac2{\Gamma(\kappa)}z^\kappa K_\kappa(2z)$,
+$z=\frac{\sqrt{2\mup}}\gamma e^{\gamma y/2}$, $\kappa=\frac2\gamma(Q-\alpha)$. This function is
+entire in $\alpha$, vanishes at $\alpha=Q$, and $K_\kappa=K_{-\kappa}$ gives
+$\Psi^{\rm rad}_\alpha=R^{\rm rad}(\alpha)\Psi^{\rm rad}_{2Q-\alpha}$ with
+$R^{\rm rad}(\alpha)=(2\mup/\gamma^2)^\kappa\,\Gamma(-\kappa)/\Gamma(\kappa)$, the minisuperspace
+limit of \eqref{R}. The proof of Theorem~\ref{th:fin} applies verbatim, so for all $\mum$, $y_0$,
+$w$:
+\[
+\Lambda^{\rm rad}(Q-s)=Cs\big(1+\tfrac{\varrho^{\rm rad}}2s+O(s^2)\big),\qquad
+\tfrac{\varrho^{\rm rad}}2=\frac{2\gE+\log(2\mup/\gamma^2)}{\gamma}.
+\]
+Script \texttt{toy\_seiberg.py} solves the backward equation for $\Lambda^{\rm rad}$ directly
+(Strang splitting with a Crank--Nicolson step, no use of the Liouville eigenfunctions except as
+terminal condition at $t=5$) for $\gamma=1$, $Q=\frac52$, $\mup=1$ and extracts $C$ and the
+slope from $s\in[0.01,0.1]$. Prediction: $\varrho^{\rm rad}/2=1.847579$.
+\begin{center}\small
+\begin{tabular}{rrr|ll}
+\toprule
+$\mum$ & $y_0$ & $w$ amplitude & $C$ & fitted slope\\
+\midrule
+0 & 0 & 0 & 0.169567 & 1.84759\\
+0.3 & 0 & 0 & 0.154436 & 1.84759\\
+3 & 0 & 0 & 0.069546 & 1.84759\\
+3 & 1 & 0 & 0.173742 & 1.84759\\
+0.3 & $-1$ & 2 & 0.038799 & 1.84759\\
+30 & 0.5 & 5 & 0.000227 & 1.84758\\
+\bottomrule
+\end{tabular}
+\end{center}
+The amplitude $C$ varies by three orders of magnitude with the outer data, the slope does not
+(the fit itself has a truncation error of $10^{-5}$, measured on the exact Liouville values; the
+solver reproduces the exact value at $\mum=0$ to $6\cdot10^{-7}$).
+
+\paragraph{3. A check in the field theory: the first resonance.} Take $\mum=0$, $\cW\equiv1$
+(Liouville on the Dirichlet disc). To first order in $\mup$,
+$\Lambda(\alpha)=R^{\alpha^2/2}-\mup R^{\alpha^2/2}\int_{D_R}(R/|x|)^{\gamma\alpha}
+\big(\tfrac{R^2-|x|^2}R\big)^{\gamma^2/2}\dd x+\dots$, and the coefficient of $\mup$ has a simple
+pole at $\alpha=\frac2\gamma<Q$, with residue $+\frac{2\pi}\gamma R^{E}$,
+$E=\frac2{\gamma^2}+2+\frac{\gamma^2}2$, although $\Lambda$ itself is finite and analytic there.
+The reflection relation says where the compensating term comes from: the image
+$R(\alpha)R^{(2Q-\alpha)^2/2}$ of the zeroth-order term is of order $\mup^{2(Q-\alpha)/\gamma}$,
+which is $\mup^1$ exactly at $\alpha=\frac2\gamma=Q-\frac\gamma2$, the first pole of $R$. From
+\eqref{R}, with $\Gamma(-1+\epsilon)\approx-\frac1\epsilon$ and
+$\frac{\Gamma(\gamma^2/4)}{\Gamma(1-\gamma^2/4)}\frac{\Gamma(-\gamma^2/4)}{\Gamma(\gamma^2/4)}=-\frac4{\gamma^2}$,
+the residue of $R$ at $\alpha=\frac2\gamma$ is $-\frac{2\pi}\gamma\mup$, and
+$(2Q-\frac2\gamma)^2/2=E$. The two poles cancel exactly, for every $R$, with the constant
+$\pi\mup\Gamma(\frac{\gamma^2}4)/\Gamma(1-\frac{\gamma^2}4)$ of \eqref{R} and the normalisation
+$\eps^{\gamma^2/2}e^{\gamma X_\eps}$ of the chaos. This is the familiar resonance mechanism of
+Liouville theory, here in finite volume with a non-conformal boundary condition; it is a
+non-trivial test of the volume-independence of $R$ and of all normalisations in
+Theorem~\ref{th:fin}. (For $\mum>0$ the mirror resonance sits at $\alpha=-\frac2\gamma$, the
+left end of $\cU$.)
+
+\section{What is still missing, and where it could come from}\label{s:rem}
+\paragraph{1. Minimality, $p\equiv1$ (needed for the one-point function and the free energy).}
+By Corollary~\ref{co:str}(d) no argument that works in every volume can give it. One more relation
+suffices: if $p(a+b)=p(a)$, then for irrational $g$ (so that $b/Q=g/(1+g)$ is irrational) the
+continuous function $p$ has two incommensurable periods and is constant. In the physics
+literature the corresponding statement, a formula for the ratio of one-point functions whose
+charges differ by one unit of the coupling, is conjectured from the fermionic basis of the
+integrable structure \textup{[NeS1, NeS2]}; on the cylinder it involves Bethe ansatz data, and
+in infinite volume it must reduce to the FLZZ ratio. So the remaining input for the free energy is
+of the same nature as the input for the mass: it requires the integrable structure of the
+infinite-volume state, not only the local Liouville structure. A second possible route is a
+direct bound: if $G_\infty$ extends to the strip $0\le\re a\le Q$ with
+$|G_\infty(a)|\le Ce^{c|\im a|}|G_{\rm FLZZ}(a)|$, $c<\frac{2\pi}Q$, then $p\equiv1$; this needs
+the continuation in the full strip (Remark~\ref{r:region}(1)) and asymptotics of the Liouville
+spectral transform of the vacuum's outer amplitude to relative accuracy $e^{o(|\im a|)}$, which I
+do not know how to obtain.
+\paragraph{2. The mass.} With $p\equiv1$ the free energy $\cE(\mu)$ is known as a function of
+$\mu$, without the scattering theory. The mass then follows from the relation
+$\im\cE(e^{i\pi}\mu)=m_{\rm ph}^2/8$ of \EX\ (Proposition 8), or from the thermodynamic Bethe
+ansatz; both need the factorised $S$-matrix.
+\paragraph{3. Factorised scattering and the integrable lattice model.} No progress here. A
+derivation of factorisation needs a scattering theory for $\nu_{b,\mu}$ (isolated one-particle
+shell, Haag--Ruelle) and the action of the spin-3 charge of \IN\ on asymptotic states; the
+equivalence with the Bytsko--Teschner lattice model needs a universality statement between two
+different lattice regularisations. Neither follows from the methods of this note.
+\paragraph{4. What the present method can still give.} (i) Reflection relations for descendant
+fields: \BG\ prove the analogues of (T1), (T2) for all descendant states
+$\Psi_{\alpha,\nu,\tilde\nu}$ with the same coefficient $R(\alpha)$, and the outer part of the
+proof above does not see which Liouville state sits inside; what has to be added is the
+probabilistic definition of the descendant insertion. (ii) The full strip instead of $\cU$, by
+using the oscillation of $\Psi_\alpha$ in $c$. (iii) A proof of (L) and of $C>0$.
+
+\appendix
+\section{Files}
+\texttt{check\_reflection.py}, \texttt{check\_reflection.log}: FLZZ function, its continuation
+across $a=\frac Q2$, the reflection relation \eqref{refa} and the Seiberg-bound slope.
+\texttt{toy\_seiberg.py}, \texttt{toy\_seiberg.log}: the radial model. \texttt{check\_resonance.py},
+\texttt{check\_resonance.log}: the two residues of check 3. \texttt{exact\_lattice.py}:
+the conjectured exact formulas in the lattice normalisation (from \EX).
+
+\begin{thebibliography}{99}
+\bibitem[X]{X} \emph{Towards the exact solution of the sinh--Gordon model}, working notes,
+6 December 2026 (file \texttt{sinh\_gordon\_exact\_solution.pdf}).
+\bibitem[A]{A} \emph{Is the sinh--Gordon model analytic in $b$ at $b=0$?}, working notes,
+6 December 2026 (file \texttt{sinh\_gordon\_analyticity\_b0.pdf}).
+\bibitem[I]{I} \emph{Integrability of the sinh--Gordon model: what can be proved}, working notes,
+6 December 2026 (file \texttt{sinh\_gordon\_integrability.pdf}).
+\bibitem[BGKRV]{BGKRV} G.~Baverez, C.~Guillarmou, A.~Kupiainen, R.~Rhodes and V.~Vargas,
+\emph{The Virasoro structure and the scattering matrix for Liouville conformal field theory},
+Probab. Math. Phys. \textbf{5} (2024), 269--320; arXiv:2204.02745.
+\bibitem[GKRV]{GKRV} C.~Guillarmou, A.~Kupiainen, R.~Rhodes and V.~Vargas, \emph{Conformal
+bootstrap in Liouville theory}, Acta Math. \textbf{233} (2024), 33--194; arXiv:2005.11530.
+\bibitem[KRV]{KRV} A.~Kupiainen, R.~Rhodes and V.~Vargas, \emph{Integrability of Liouville
+theory: proof of the DOZZ formula}, Ann. of Math. \textbf{191} (2020), 81--166.
+\bibitem[FLZZ]{FLZZ} V.~Fateev, S.~Lukyanov, A.~Zamolodchikov and Al.~Zamolodchikov,
+\emph{Expectation values of local fields in the Bullough--Dodd model and integrable perturbed
+conformal field theories}, Nucl. Phys. B \textbf{516} (1998), 652--674; arXiv:hep-th/9709034.
+\bibitem[LZ]{LZ} S.~Lukyanov and A.~Zamolodchikov, \emph{Exact expectation values of local fields
+in quantum sine-Gordon model}, Nucl. Phys. B \textbf{493} (1997), 571--587.
+\bibitem[NeS1]{NeS1} S.~Negro and F.~Smirnov, \emph{Reflection equation and fermionic basis},
+arXiv:1304.1860.
+\bibitem[NeS2]{NeS2} S.~Negro and F.~Smirnov, \emph{On one-point functions for sinh-Gordon model
+at finite temperature}, arXiv:1306.1476.
+\bibitem[Ha]{Ha} G.~Harg\'e, \emph{A convex/log-concave correlation inequality for Gaussian
+measure and an application to abstract Wiener spaces}, Probab. Theory Related Fields
+\textbf{130} (2004), 415--440.
+\bibitem[Z]{Z} Al.~B.~Zamolodchikov, \emph{Mass scale in the sine-Gordon model and its
+reductions}, Int. J. Mod. Phys. A \textbf{10} (1995), 1125--1150.
+\end{thebibliography}
+\end{document}
